@@ -1,813 +1,566 @@
-export type Locale = "en" | "vi";
-
-export interface PinNote {
-  id: number;
-  xPercent: number;
-  yPercent: number;
-  label: string;
-  author: string;
-  note: string;
-  status: string;
-}
+export type Locale = "vi" | "en";
 
 export interface PortfolioContent {
   skipToContent: string;
   brandName: string;
   githubUrl: string;
+  githubHandle: string;
   nav: {
-    caseStudy: string;
-    services: string;
-    workflow: string;
-    cta: string;
+    about: string;
+    focus: string;
+    projects: string;
+    contact: string;
+    githubLabel: string;
     menuOpen: string;
     menuClose: string;
   };
   hero: {
-    eyebrow: string;
-    h1: string;
-    subtitle: string;
-    factStrip: string[];
+    status: string;
+    greeting: string;
+    name: string;
+    headline: string;
+    bio: string;
     primaryCta: string;
     secondaryCta: string;
-  };
-  inspector: {
-    title: string;
-    tabs: {
-      id: "proof" | "security" | "ops";
+    snapshotTitle: string;
+    snapshotGithubLabel: string;
+    snapshot: {
       label: string;
+      value: string;
     }[];
-    proof: {
-      badge: string;
-      heading: string;
-      steps: { label: string; detail: string; state: string }[];
-      toggleAction: string;
-      lockedMessage: string;
-    };
-    security: {
-      badge: string;
-      heading: string;
-      checks: { label: string; detail: string }[];
-    };
-    ops: {
-      badge: string;
-      heading: string;
-      items: { key: string; value: string }[];
-    };
   };
-  caseStudy: {
-    eyebrow: string;
+  about: {
+    index: string;
+    label: string;
     title: string;
-    summary: string;
-    viewToggleLabel: string;
-    views: {
-      id: "proof" | "ops";
-      label: string;
-    }[];
-    proofMock: {
-      docTitle: string;
-      versionTag: string;
-      hint: string;
-      pins: PinNote[];
-      signLabel: string;
-      signedLabel: string;
-      signAction: string;
-    };
-    opsMock: {
-      heading: string;
-      rows: {
-        orderCode: string;
-        stage: string;
-        payment: string;
-        integrity: string;
-      }[];
-      streamNote: string;
-    };
-    pillars: {
-      title: string;
-      body: string;
-      tag: string;
-    }[];
-    architectureTitle: string;
-    architectureNodes: {
-      step: string;
+    paragraphs: string[];
+    principlesTitle: string;
+    principles: {
       title: string;
       detail: string;
     }[];
-    stackLabel: string;
-    stack: string[];
   };
-  services: {
-    eyebrow: string;
+  focus: {
+    index: string;
+    label: string;
     title: string;
-    subtitle: string;
-    items: {
-      index: string;
-      title: string;
-      summary: string;
-      deliverables: string[];
-    }[];
-  };
-  workflow: {
-    eyebrow: string;
-    title: string;
-    steps: {
+    areas: {
       number: string;
       title: string;
       detail: string;
     }[];
     stackTitle: string;
-    stackGroups: {
+    stackRows: {
       group: string;
       tools: string[];
     }[];
   };
-  closing: {
-    eyebrow: string;
+  projects: {
+    index: string;
+    label: string;
     title: string;
-    subtitle: string;
+    intro: string;
+    featured: {
+      badge: string;
+      name: string;
+      tagline: string;
+      summary: string;
+      highlights: {
+        title: string;
+        detail: string;
+      }[];
+      expandLabel: string;
+      collapseLabel: string;
+      architectureTitle: string;
+      architectureSteps: {
+        step: string;
+        title: string;
+        detail: string;
+      }[];
+      stackLabel: string;
+      stack: string[];
+    };
+    moreOnGithubLabel: string;
+  };
+  contact: {
+    index: string;
+    label: string;
+    title: string;
+    body: string;
+    note: string;
     githubCta: string;
     copyCta: string;
     copiedCta: string;
+    meta: {
+      label: string;
+      value: string;
+    }[];
   };
   footer: {
-    name: string;
-    role: string;
-    location: string;
-    githubLabel: string;
+    copyright: string;
+    backToTop: string;
   };
 }
 
 export const CONTENT: Record<Locale, PortfolioContent> = {
-  en: {
-    skipToContent: "Skip to main content",
-    brandName: "Nguyen Tan Tai",
-    githubUrl: "https://github.com/giovotam2491",
-    nav: {
-      caseStudy: "Case Study",
-      services: "Capabilities",
-      workflow: "Workflow",
-      cta: "View GitHub",
-      menuOpen: "Open navigation menu",
-      menuClose: "Close navigation menu",
-    },
-    hero: {
-      eyebrow: "Full-Stack & AI-Native Product Engineer · Ho Chi Minh City",
-      h1: "Production SaaS MVPs built with Next.js, TypeScript, and PostgreSQL.",
-      subtitle:
-        "I ship web applications from zero to live deployment and harden AI-generated prototypes so auth, database security, payments, and file pipelines hold up in real use.",
-      factStrip: [
-        "Next.js App Router",
-        "React 19",
-        "TypeScript",
-        "Node.js",
-        "PostgreSQL",
-        "Stripe & payOS",
-      ],
-      primaryCta: "Inspect ChốtMẫu Case Study",
-      secondaryCta: "Open GitHub Profile",
-    },
-    inspector: {
-      title: "Production Readiness Checklist",
-      tabs: [
-        { id: "proof", label: "Proof Flow" },
-        { id: "security", label: "Security & Data" },
-        { id: "ops", label: "Production Ops" },
-      ],
-      proof: {
-        badge: "ChốtMẫu Workflow",
-        heading: "Single-link approval to locked print job",
-        steps: [
-          {
-            label: "01. Pin & Annotate",
-            detail: "Client taps PDF pages or artwork directly via share link",
-            state: "Verified",
-          },
-          {
-            label: "02. Signature Lock",
-            detail: "Hand-drawn approval freezes revision hash before production",
-            state: "Locked",
-          },
-          {
-            label: "03. Deposit Webhook",
-            detail: "payOS VietQR webhook reconciles deposit idempotently",
-            state: "Paid",
-          },
-        ],
-        toggleAction: "Simulate Lock Check",
-        lockedMessage: "Revision locked & deposit state verified.",
-      },
-      security: {
-        badge: "Hardening Layer",
-        heading: "What changes after an AI prototype",
-        checks: [
-          {
-            label: "Ownership & Access Boundaries",
-            detail: "Strict tenant/upload ownership checks and PostgreSQL RLS rules",
-          },
-          {
-            label: "OTP & Bot Protection",
-            detail: "OTP verification paired with Cloudflare Turnstile on public routes",
-          },
-          {
-            label: "Upload Backpressure",
-            detail: "Streaming file responses and backpressure-safe media ingestion",
-          },
-          {
-            label: "Server-Only Secrets",
-            detail: "Payment keys and DB credentials isolated from client bundles",
-          },
-        ],
-      },
-      ops: {
-        badge: "Deployment Stack",
-        heading: "Containerized shipping & automated QA",
-        items: [
-          { key: "Runtime", value: "Node.js + TypeScript ESM" },
-          { key: "Database", value: "PostgreSQL (pg) + snapshot backups" },
-          { key: "Edge & TLS", value: "Docker Compose + Caddy HTTPS" },
-          { key: "Verification", value: "node:test + Playwright E2E + Sentry" },
-        ],
-      },
-    },
-    caseStudy: {
-      eyebrow: "Flagship Case Study",
-      title: "ChốtMẫu — Proof Approval, Production Lock & VietQR Billing SaaS",
-      summary:
-        "Built for print and signage studios where costly misprints happen over messy chat threads. Shops send one proof link: customers pin edits on multi-page PDFs or artwork, sign to freeze the print revision, and pay VietQR deposits automatically.",
-      viewToggleLabel: "Switch product view",
-      views: [
-        { id: "proof", label: "Client Proof Link" },
-        { id: "ops", label: "Order & payOS Deposit" },
-      ],
-      proofMock: {
-        docTitle: "STOREFRONT-SIGNAGE-V3.PDF",
-        versionTag: "Rev 03 · 300 DPI",
-        hint: "Select any pin on the proof sheet to inspect revision notes.",
-        pins: [
-          {
-            id: 1,
-            xPercent: 24,
-            yPercent: 32,
-            label: "Header Contrast",
-            author: "Client Review",
-            note: "Increase storefront logo contrast against brushed aluminum backing.",
-            status: "Resolved in Rev 03",
-          },
-          {
-            id: 2,
-            xPercent: 68,
-            yPercent: 48,
-            label: "Dimension Spec",
-            author: "Production Lead",
-            note: "Confirmed 240cm x 90cm bleed margin before CNC cut.",
-            status: "Approved",
-          },
-          {
-            id: 3,
-            xPercent: 46,
-            yPercent: 74,
-            label: "QR Placement",
-            author: "Client Review",
-            note: "Keep payment QR bottom-right with 12mm quiet zone.",
-            status: "Locked for Print",
-          },
-        ],
-        signLabel: "Awaiting customer signature",
-        signedLabel: "Revision Rev 03 signed & locked",
-        signAction: "Toggle Sign-off Preview",
-      },
-      opsMock: {
-        heading: "Production Queue & Webhook Verification",
-        rows: [
-          {
-            orderCode: "CM-2026-104",
-            stage: "Revision Locked (Signed)",
-            payment: "payOS VietQR · Settled",
-            integrity: "Webhook verified",
-          },
-          {
-            orderCode: "CM-2026-105",
-            stage: "Multi-page PDF Proofing",
-            payment: "Deposit Link Active",
-            integrity: "Turnstile guarded",
-          },
-          {
-            orderCode: "CM-2026-106",
-            stage: "Artwork Streaming Ready",
-            payment: "0 VND Receipt Issued",
-            integrity: "Ownership checked",
-          },
-        ],
-        streamNote:
-          "Large PDFs and print assets stream with backpressure handling rather than buffering whole files in memory.",
-      },
-      pillars: [
-        {
-          title: "PDF & Artwork Proofing",
-          body: "Interactive multi-page PDF inspection powered by pdfjs-dist, coordinate-pinned revision comments, Three.js preview surface, and signature lock before print.",
-          tag: "React 19 · pdfjs-dist · Three.js",
-        },
-        {
-          title: "Billing & Webhook Integrity",
-          body: "Integrated @payos/node VietQR deposit checkout with signature validation, idempotent ledger updates, and printable 0 VND receipt records.",
-          tag: "@payos/node · PostgreSQL",
-        },
-        {
-          title: "Security & Streaming Uploads",
-          body: "OTP authentication, admin access controls, Cloudflare Turnstile spam protection, upload ownership verification, and backpressure-safe file streaming.",
-          tag: "Auth · Turnstile · Node Streams",
-        },
-        {
-          title: "Operations & Automated Testing",
-          body: "PostgreSQL backup script, Docker Compose with Caddy reverse proxy, Sentry error monitoring, node:test API suites, and Playwright browser specs.",
-          tag: "Docker · Caddy · Playwright · Sentry",
-        },
-      ],
-      architectureTitle: "System Architecture Flow",
-      architectureNodes: [
-        {
-          step: "01",
-          title: "Proof Client",
-          detail: "React 19 + Vite UI + PDF.js canvas",
-        },
-        {
-          step: "02",
-          title: "API & Auth",
-          detail: "Node.js TypeScript + OTP + Turnstile",
-        },
-        {
-          step: "03",
-          title: "Data & Streams",
-          detail: "PostgreSQL (pg) + chunked file streams",
-        },
-        {
-          step: "04",
-          title: "Payments & Alerts",
-          detail: "payOS VietQR webhooks + Sentry",
-        },
-        {
-          step: "05",
-          title: "Hosting & QA",
-          detail: "Docker + Caddy + Playwright & node:test",
-        },
-      ],
-      stackLabel: "Verified Stack in Production Codebase",
-      stack: [
-        "React 19",
-        "TypeScript",
-        "Vite",
-        "Node.js",
-        "PostgreSQL",
-        "@payos/node",
-        "pdfjs-dist",
-        "Three.js",
-        "GSAP",
-        "Cloudflare Turnstile",
-        "Docker & Caddy",
-        "Sentry",
-        "Playwright & node:test",
-      ],
-    },
-    services: {
-      eyebrow: "Freelance & Contract Capabilities",
-      title: "How I help founders and product teams ship",
-      subtitle:
-        "Focused engineering engagements with clear milestones, clean repositories you own completely, and production verification.",
-      items: [
-        {
-          index: "01",
-          title: "0-to-1 SaaS & Web App MVP",
-          summary:
-            "Take product specs from architecture to deployed MVP using Next.js App Router, React, TypeScript, and PostgreSQL/Supabase.",
-          deliverables: [
-            "Relational schema & strict auth boundaries",
-            "Core workflows, dashboards & responsive UI",
-            "Stripe / payOS billing & webhook handling",
-          ],
-        },
-        {
-          index: "02",
-          title: "AI Prototype Rescue & Hardening",
-          summary:
-            "Audit and stabilize apps drafted in Lovable, Bolt, Cursor, or Claude so real users cannot break auth, leak data, or double-spend.",
-          deliverables: [
-            "Database security & RLS policy audit",
-            "Race-condition & payment webhook fixes",
-            "Clean GitHub repo + Vercel/Docker deploy",
-          ],
-        },
-        {
-          index: "03",
-          title: "Admin CMS, APIs & Deployment",
-          summary:
-            "Build operator-friendly admin tools, bulk CSV pipelines, third-party API integrations, automated backups, and end-to-end test suites.",
-          deliverables: [
-            "Role-based admin panels & moderation queues",
-            "Streaming media handling & PDF workflows",
-            "Playwright / API tests + handover runbook",
-          ],
-        },
-      ],
-    },
-    workflow: {
-      eyebrow: "Execution & Tooling",
-      title: "Structured delivery without agency overhead",
-      steps: [
-        {
-          number: "01",
-          title: "Scope & Code Audit",
-          detail:
-            "Map business requirements, inspect existing repos or DB schemas, and flag security or scaling risks before writing code.",
-        },
-        {
-          number: "02",
-          title: "Data & Security First",
-          detail:
-            "Design PostgreSQL tables, transactional locks, ownership checks, and environment isolation before wiring UI flows.",
-        },
-        {
-          number: "03",
-          title: "Iterative Live Builds",
-          detail:
-            "Ship working vertical slices to staging early using AI-assisted velocity paired with manual architectural review.",
-        },
-        {
-          number: "04",
-          title: "Tested Handover",
-          detail:
-            "Deliver automated API/browser checks, clean TypeScript builds, backup scripts, and full ownership of all accounts.",
-        },
-      ],
-      stackTitle: "Core Technical Stack",
-      stackGroups: [
-        {
-          group: "Frontend",
-          tools: ["Next.js (App Router)", "React 19", "TypeScript", "Tailwind CSS", "Vite", "PDF.js / Three.js"],
-        },
-        {
-          group: "Backend & Data",
-          tools: ["Node.js", "PostgreSQL", "Supabase (Auth/RLS/Storage)", "REST APIs", "File Streams"],
-        },
-        {
-          group: "Auth & Payments",
-          tools: ["Stripe Webhooks", "payOS VietQR", "OTP Auth", "Cloudflare Turnstile", "OAuth / RBAC"],
-        },
-        {
-          group: "Infra & QA",
-          tools: ["Vercel", "Docker Compose", "Caddy HTTPS", "Playwright", "node:test", "Sentry"],
-        },
-      ],
-    },
-    closing: {
-      eyebrow: "Available for Freelance & Contract Projects",
-      title: "Need a production SaaS MVP or an AI-built codebase hardened?",
-      subtitle:
-        "Review my public codebase work on GitHub or share this portfolio link directly with your hiring brief.",
-      githubCta: "Open GitHub Profile",
-      copyCta: "Copy Portfolio Link",
-      copiedCta: "Portfolio Link Copied",
-    },
-    footer: {
-      name: "Nguyen Tan Tai",
-      role: "Full-Stack & AI-Native Product Engineer",
-      location: "Ho Chi Minh City, Vietnam · Remote Worldwide",
-      githubLabel: "github.com/giovotam2491",
-    },
-  },
   vi: {
     skipToContent: "Chuyển tới nội dung chính",
     brandName: "Nguyễn Tấn Tài",
     githubUrl: "https://github.com/giovotam2491",
+    githubHandle: "github.com/giovotam2491",
     nav: {
-      caseStudy: "Dự án tiêu biểu",
-      services: "Năng lực",
-      workflow: "Quy trình",
-      cta: "Xem GitHub",
+      about: "Về tôi",
+      focus: "Chuyên môn",
+      projects: "Dự án",
+      contact: "Liên hệ",
+      githubLabel: "GitHub",
       menuOpen: "Mở menu điều hướng",
       menuClose: "Đóng menu điều hướng",
     },
     hero: {
-      eyebrow: "Kỹ sư Sản phẩm Full-Stack & AI-Native · TP. Hồ Chí Minh",
-      h1: "Xây dựng SaaS MVP chuẩn Production với Next.js, TypeScript và PostgreSQL.",
-      subtitle:
-        "Phát triển ứng dụng web hoàn chỉnh từ ý tưởng đến triển khai thật, đồng thời chuẩn hóa bảo mật, thanh toán và dữ liệu cho các sản phẩm dựng bằng AI.",
-      factStrip: [
-        "Next.js App Router",
-        "React 19",
-        "TypeScript",
-        "Node.js",
-        "PostgreSQL",
-        "Stripe & payOS",
-      ],
-      primaryCta: "Xem Case Study ChốtMẫu",
-      secondaryCta: "Mở trang GitHub",
-    },
-    inspector: {
-      title: "Kiểm soát chất lượng Production",
-      tabs: [
-        { id: "proof", label: "Luồng duyệt mẫu" },
-        { id: "security", label: "Bảo mật & Dữ liệu" },
-        { id: "ops", label: "Vận hành" },
-      ],
-      proof: {
-        badge: "Luồng xử lý ChốtMẫu",
-        heading: "Từ 1 đường link duyệt mẫu tới lệnh sản xuất khóa cứng",
-        steps: [
-          {
-            label: "01. Ghim chỗ sửa",
-            detail: "Khách mở link xem PDF nhiều trang hoặc ảnh và chạm ghim trực tiếp",
-            state: "Đã xác nhận",
-          },
-          {
-            label: "02. Ký khóa bản in",
-            detail: "Chữ ký tay khóa phiên bản cuối trước khi xưởng xuống máy in",
-            state: "Đã khóa",
-          },
-          {
-            label: "03. Webhook đặt cọc",
-            detail: "payOS VietQR đối soát giao dịch tự động, chống ghi nhận trùng",
-            state: "Đã thanh toán",
-          },
-        ],
-        toggleAction: "Kiểm tra trạng thái khóa",
-        lockedMessage: "Phiên bản đã khóa & trạng thái cọc đã đối soát.",
-      },
-      security: {
-        badge: "Chuẩn hóa mã nguồn AI",
-        heading: "Những điểm xử lý sau bước tạo mẫu nhanh",
-        checks: [
-          {
-            label: "Phân quyền & sở hữu dữ liệu",
-            detail: "Kiểm tra quyền sở hữu upload/tenant chặt chẽ và rule PostgreSQL RLS",
-          },
-          {
-            label: "OTP & chống spam form",
-            detail: "Xác thực OTP kết hợp Cloudflare Turnstile trên các điểm vào công khai",
-          },
-          {
-            label: "Upload có Backpressure",
-            detail: "Stream file lớn theo luồng để không tràn RAM khi nhiều người tải lên",
-          },
-          {
-            label: "Cô lập khóa bí mật",
-            detail: "Khóa thanh toán và DB chỉ chạy phía server, không lộ ra client bundle",
-          },
-        ],
-      },
-      ops: {
-        badge: "Hạ tầng triển khai",
-        heading: "Đóng gói container & kiểm thử tự động",
-        items: [
-          { key: "Runtime", value: "Node.js + TypeScript ESM" },
-          { key: "Cơ sở dữ liệu", value: "PostgreSQL (pg) + script backup" },
-          { key: "Proxy & HTTPS", value: "Docker Compose + Caddy HTTPS" },
-          { key: "Kiểm thử & Log", value: "node:test + Playwright E2E + Sentry" },
-        ],
-      },
-    },
-    caseStudy: {
-      eyebrow: "Dự án hoàn chỉnh tiêu biểu",
-      title: "ChốtMẫu — Hệ thống Duyệt Maket, Khóa Bản In & Thu Cọc VietQR",
-      summary:
-        "Giải quyết tình trạng sai đơn in ấn và bảng hiệu khi trao đổi rời rạc qua tin nhắn. Xưởng gửi một đường link duyệt mẫu: khách ghim sửa trực tiếp trên PDF nhiều trang hoặc ảnh, ký tay khóa bản in và thanh toán cọc qua VietQR.",
-      viewToggleLabel: "Chuyển góc nhìn sản phẩm",
-      views: [
-        { id: "proof", label: "Link khách duyệt" },
-        { id: "ops", label: "Đơn hàng & payOS" },
-      ],
-      proofMock: {
-        docTitle: "BANG-HIEU-MAT-TIEN-V3.PDF",
-        versionTag: "Bản 03 · 300 DPI",
-        hint: "Bấm từng điểm ghim trên bản vẽ để xem ghi chú chỉnh sửa.",
-        pins: [
-          {
-            id: 1,
-            xPercent: 24,
-            yPercent: 32,
-            label: "Độ tương phản chữ",
-            author: "Khách duyệt",
-            note: "Tăng độ đậm logo mặt tiền trên nền alu xước để dễ đọc ban ngày.",
-            status: "Đã sửa ở Bản 03",
-          },
-          {
-            id: 2,
-            xPercent: 68,
-            yPercent: 48,
-            label: "Kích thước cắt CNC",
-            author: "Kỹ thuật xưởng",
-            note: "Xác nhận kích thước 240cm x 90cm và chừa mép cắt 5mm.",
-            status: "Đã duyệt",
-          },
-          {
-            id: 3,
-            xPercent: 46,
-            yPercent: 74,
-            label: "Vị trí mã QR",
-            author: "Khách duyệt",
-            note: "Đặt mã QR góc phải dưới và giữ vùng trống tối thiểu 12mm.",
-            status: "Đã khóa bản in",
-          },
-        ],
-        signLabel: "Chờ khách ký xác nhận",
-        signedLabel: "Bản 03 đã ký tay & khóa sản xuất",
-        signAction: "Thử trạng thái ký khóa",
-      },
-      opsMock: {
-        heading: "Điều phối sản xuất & Đối soát Webhook",
-        rows: [
-          {
-            orderCode: "CM-2026-104",
-            stage: "Đã khóa bản in (Có chữ ký)",
-            payment: "payOS VietQR · Đã nhận cọc",
-            integrity: "Webhook hợp lệ",
-          },
-          {
-            orderCode: "CM-2026-105",
-            stage: "Đang duyệt PDF nhiều trang",
-            payment: "Đang mở link thanh toán",
-            integrity: "Có Turnstile bảo vệ",
-          },
-          {
-            orderCode: "CM-2026-106",
-            stage: "Sẵn sàng stream file gốc",
-            payment: "Đã xuất phiếu thu 0đ",
-            integrity: "Đã kiểm tra quyền sở hữu",
-          },
-        ],
-        streamNote:
-          "File thiết kế và PDF dung lượng lớn được stream trực tiếp kèm kiểm soát backpressure để giữ ổn định bộ nhớ server.",
-      },
-      pillars: [
-        {
-          title: "Duyệt PDF nhiều trang & Maket",
-          body: "Tách và hiển thị PDF trực tiếp bằng pdfjs-dist, cho phép ghim tọa độ sửa lỗi, xem trước bề mặt với Three.js và ký tay khóa phiên bản.",
-          tag: "React 19 · pdfjs-dist · Three.js",
-        },
-        {
-          title: "Thanh toán VietQR & Toàn vẹn Webhook",
-          body: "Tích hợp @payos/node tạo link cọc VietQR, kiểm tra chữ ký webhook, cập nhật sổ cái an toàn và xuất phiếu thu 0đ.",
-          tag: "@payos/node · PostgreSQL",
-        },
-        {
-          title: "Bảo mật & Stream File Backpressure",
-          body: "Xác thực OTP, phân quyền quản trị, chặn spam Cloudflare Turnstile, kiểm tra quyền sở hữu tệp tải lên và stream dữ liệu chống nghẽn.",
-          tag: "Auth · Turnstile · Node Streams",
-        },
-        {
-          title: "Vận hành Docker & Kiểm thử Tự động",
-          body: "Script backup PostgreSQL định kỳ, đóng gói Docker Compose + Caddy HTTPS, theo dõi lỗi bằng Sentry, test API (node:test) và E2E Playwright.",
-          tag: "Docker · Caddy · Playwright · Sentry",
-        },
-      ],
-      architectureTitle: "Sơ đồ luồng kiến trúc hệ thống",
-      architectureNodes: [
-        {
-          step: "01",
-          title: "Giao diện duyệt",
-          detail: "React 19 + Vite + PDF.js",
-        },
-        {
-          step: "02",
-          title: "API & Xác thực",
-          detail: "Node.js TypeScript + OTP + Turnstile",
-        },
-        {
-          step: "03",
-          title: "Dữ liệu & Stream",
-          detail: "PostgreSQL (pg) + stream file",
-        },
-        {
-          step: "04",
-          title: "Thanh toán & Cảnh báo",
-          detail: "payOS VietQR webhook + Sentry",
-        },
-        {
-          step: "05",
-          title: "Triển khai & QA",
-          detail: "Docker + Caddy + Playwright & node:test",
-        },
-      ],
-      stackLabel: "Công nghệ thực tế trong mã nguồn dự án",
-      stack: [
-        "React 19",
-        "TypeScript",
-        "Vite",
-        "Node.js",
-        "PostgreSQL",
-        "@payos/node",
-        "pdfjs-dist",
-        "Three.js",
-        "GSAP",
-        "Cloudflare Turnstile",
-        "Docker & Caddy",
-        "Sentry",
-        "Playwright & node:test",
+      status: "TP. Hồ Chí Minh · Sẵn sàng cho cơ hội mới & hợp tác",
+      greeting: "Xin chào, tôi là",
+      name: "Nguyễn Tấn Tài.",
+      headline:
+        "Kỹ sư sản phẩm Full-Stack & AI-Native — tôi biến ý tưởng và bản mẫu thành ứng dụng web vận hành bền vững.",
+      bio: "Hằng ngày tôi trực tiếp thiết kế kiến trúc và viết mã xuyên suốt từ giao diện, API đến cơ sở dữ liệu bằng Next.js, TypeScript, Node.js và PostgreSQL. Tôi vừa xây dựng sản phẩm web mới từ đầu, vừa chuẩn hóa các ứng dụng dựng nhanh bằng AI để sẵn sàng phục vụ người dùng thật.",
+      primaryCta: "Đọc thêm về tôi",
+      secondaryCta: "Xem GitHub",
+      snapshotTitle: "Hồ sơ nhanh",
+      snapshotGithubLabel: "GitHub",
+      snapshot: [
+        { label: "Vai trò", value: "Full-Stack & AI-Native Engineer" },
+        { label: "Địa điểm", value: "TP. Hồ Chí Minh (GMT+7)" },
+        { label: "Hợp tác", value: "Full-time Remote · Dự án sản phẩm" },
+        { label: "Công nghệ chính", value: "Next.js · TypeScript · PostgreSQL" },
+        { label: "Ngôn ngữ", value: "Tiếng Việt · English" },
       ],
     },
-    services: {
-      eyebrow: "Dịch vụ Freelance & Hợp đồng",
-      title: "Giải pháp kỹ thuật cho Startup và Doanh nghiệp",
-      subtitle:
-        "Triển khai theo từng mốc rõ ràng, bàn giao toàn bộ mã nguồn sạch trên GitHub của khách và kiểm thử trước khi lên production.",
-      items: [
+    about: {
+      index: "01",
+      label: "Về tôi",
+      title: "Tôi là ai và đang tập trung vào điều gì",
+      paragraphs: [
+        "Tôi làm việc theo hướng kỹ sư sản phẩm toàn diện (end-to-end): từ lúc phác thảo luồng người dùng, thiết kế bảng dữ liệu cho tới khi đóng gói và đưa hệ thống lên server chạy ổn định. Điều tôi quan tâm nhất không phải là một bản demo nhìn bắt mắt trong vài phút, mà là ứng dụng có giữ được sự chính xác và tin cậy khi có người dùng và giao dịch thật hay không.",
+        "Với sự hỗ trợ của các công cụ AI hiện nay, tốc độ dựng giao diện hay bản mẫu ban đầu đã nhanh hơn rất nhiều. Nhưng phần quyết định một sản phẩm có sống được ở môi trường production hay không vẫn nằm ở nền tảng kỹ thuật: ranh giới phân quyền dữ liệu, xử lý webhook thanh toán không trùng lặp, luồng tải tệp an toàn và bộ kiểm thử để tự tin thay đổi về sau.",
+        "Hiện tôi sinh sống tại TP. Hồ Chí Minh, làm việc linh hoạt theo múi giờ Việt Nam và quốc tế. Tôi đang tìm kiếm cơ hội đồng hành dài hạn ở vị trí Full-Stack / Product Engineer (Remote hoặc tại TP. HCM), đồng thời nhận hợp tác phát triển MVP hoặc nâng cấp các codebase cần gia cố chuẩn production.",
+      ],
+      principlesTitle: "Cách tôi làm việc",
+      principles: [
         {
-          index: "01",
-          title: "Xây dựng SaaS & Web App MVP từ 0 đến 1",
-          summary:
-            "Hoàn thiện sản phẩm từ bản đặc tả đến lúc chạy thật bằng Next.js App Router, React, TypeScript và PostgreSQL/Supabase.",
-          deliverables: [
-            "Thiết kế schema PostgreSQL & phân quyền rõ ràng",
-            "Luồng nghiệp vụ cốt lõi, dashboard & UI responsive",
-            "Tích hợp thanh toán Stripe / payOS & webhook chuẩn",
-          ],
+          title: "Dữ liệu & bảo mật đi trước giao diện",
+          detail:
+            "Tôi luôn chốt cấu trúc PostgreSQL, ràng buộc giao dịch và phân quyền sở hữu dữ liệu (RLS/ownership checks) trước khi nối sâu vào tầng UI.",
         },
         {
-          index: "02",
-          title: "Cứu & Chuẩn hóa Prototype AI (Vibe Code)",
-          summary:
-            "Kiểm tra, sửa lỗi và gia cố bảo mật cho sản phẩm dựng nhanh từ Lovable, Bolt, Cursor hoặc Claude để sẵn sàng đón người dùng thật.",
-          deliverables: [
-            "Rà soát bảo mật DB, RLS và quyền truy cập API",
-            "Xử lý race condition, trừ credit và webhook trùng",
-            "Dọn sạch repo GitHub + deploy lên Vercel hoặc Docker",
-          ],
+          title: "Mã nguồn rõ ràng, dễ bàn giao",
+          detail:
+            "Tôi ưu tiên TypeScript chặt chẽ, tách biệt cấu trúc sạch sẽ và viết sẵn kiểm thử tự động (node:test, Playwright) để đội ngũ kế tiếp dễ tiếp quản.",
         },
         {
-          index: "03",
-          title: "Admin CMS, Tích hợp API & Triển khai",
-          summary:
-            "Xây dựng trang quản trị dễ dùng cho người không chuyên code, import dữ liệu lớn, xử lý PDF/file và bộ test tự động.",
-          deliverables: [
-            "Trang admin phân quyền, duyệt nội dung & CSV import",
-            "Xử lý file stream, PDF nhiều trang & biểu mẫu bảo mật",
-            "Bộ test Playwright/API + tài liệu hướng dẫn bàn giao",
-          ],
+          title: "Tốc độ từ AI, kiểm chứng bằng kỹ thuật",
+          detail:
+            "Tôi tận dụng AI để tăng tốc triển khai các lát cắt tính năng, nhưng mọi quyết định về kiến trúc, bảo mật và hiệu năng đều được rà soát và kiểm chứng thủ công.",
         },
       ],
     },
-    workflow: {
-      eyebrow: "Quy trình làm việc & Công nghệ",
-      title: "Tốc độ triển khai nhanh nhưng giữ chuẩn kỹ sư",
-      steps: [
+    focus: {
+      index: "02",
+      label: "Chuyên môn",
+      title: "Những bài toán tôi làm tốt nhất",
+      areas: [
         {
           number: "01",
-          title: "Khảo sát & Audit mã nguồn",
+          title: "Xây dựng SaaS & Web App từ 0 đến Production",
           detail:
-            "Chốt bài toán nghiệp vụ, rà soát repo hoặc schema hiện có và chỉ ra các rủi ro bảo mật trước khi bắt tay vào sửa.",
+            "Tôi phụ trách trọn vẹn vòng đời phát triển một sản phẩm web: thiết kế kiến trúc Next.js App Router, React 19, TypeScript, API Node.js và cơ sở dữ liệu PostgreSQL hoặc Supabase cho đến lúc chạy thật.",
         },
         {
           number: "02",
-          title: "Ưu tiên dữ liệu & bảo mật",
+          title: "Chuẩn hóa & gia cố mã nguồn dựng bằng AI",
           detail:
-            "Thiết kế bảng PostgreSQL, transaction khóa dữ liệu, kiểm tra quyền sở hữu và tách biến môi trường ngay từ đầu.",
+            "Tôi kiểm tra và tái cấu trúc các ứng dụng tạo nhanh từ Lovable, Bolt, Cursor hoặc Claude: rà soát bảo mật DB/RLS, vá lỗ hổng phân quyền API, xử lý race condition thanh toán, dọn sạch repo và cấu hình deploy ổn định.",
         },
         {
           number: "03",
-          title: "Bàn giao từng phần chạy thật",
+          title: "Luồng nghiệp vụ phức tạp, thanh toán & vận hành",
           detail:
-            "Kết hợp tốc độ của công cụ AI với kiểm duyệt kiến trúc thủ công để đẩy bản staging chạy thật sớm theo từng tuần.",
-        },
-        {
-          number: "04",
-          title: "Kiểm thử & Chuyển giao",
-          detail:
-            "Chạy kiểm thử tự động API/trình duyệt, build sạch TypeScript, kèm script sao lưu và bàn giao toàn quyền sở hữu.",
+            "Tôi xử lý các bài toán thực tế như đối soát webhook Stripe và payOS VietQR an toàn, stream tệp và PDF dung lượng lớn, xây công cụ quản trị nội bộ, đóng gói Docker/Caddy, giám sát Sentry và kiểm thử Playwright/node:test.",
         },
       ],
-      stackTitle: "Bộ công nghệ sử dụng chính",
-      stackGroups: [
+      stackTitle: "Công nghệ sử dụng thường xuyên",
+      stackRows: [
         {
           group: "Frontend",
-          tools: ["Next.js (App Router)", "React 19", "TypeScript", "Tailwind CSS", "Vite", "PDF.js / Three.js"],
+          tools: [
+            "Next.js (App Router)",
+            "React 19",
+            "TypeScript",
+            "Tailwind CSS",
+            "Vite",
+            "PDF.js / Three.js",
+          ],
         },
         {
           group: "Backend & Dữ liệu",
-          tools: ["Node.js", "PostgreSQL", "Supabase (Auth/RLS/Storage)", "REST APIs", "File Streams"],
+          tools: [
+            "Node.js",
+            "PostgreSQL",
+            "Supabase (Auth/RLS/Storage)",
+            "REST APIs",
+            "File Streams",
+          ],
         },
         {
           group: "Xác thực & Thanh toán",
-          tools: ["Stripe Webhooks", "payOS VietQR", "OTP Auth", "Cloudflare Turnstile", "OAuth / RBAC"],
+          tools: [
+            "Stripe Webhooks",
+            "payOS VietQR",
+            "OTP Auth",
+            "Cloudflare Turnstile",
+            "OAuth / RBAC",
+          ],
         },
         {
           group: "Hạ tầng & Kiểm thử",
-          tools: ["Vercel", "Docker Compose", "Caddy HTTPS", "Playwright", "node:test", "Sentry"],
+          tools: [
+            "Vercel",
+            "Docker Compose",
+            "Caddy HTTPS",
+            "Playwright",
+            "node:test",
+            "Sentry",
+          ],
         },
       ],
     },
-    closing: {
-      eyebrow: "Sẵn sàng nhận dự án Freelance & Remote",
-      title: "Cần dựng MVP SaaS hoặc chuẩn hóa ứng dụng lên Production?",
-      subtitle:
-        "Xem trực tiếp hồ sơ kỹ thuật trên GitHub hoặc sao chép đường link portfolio này để đính kèm vào hồ sơ dự án.",
-      githubCta: "Mở hồ sơ GitHub",
-      copyCta: "Sao chép link Portfolio",
+    projects: {
+      index: "03",
+      label: "Dự án",
+      title: "Sản phẩm thực tế tiêu biểu",
+      intro:
+        "Một dự án cụ thể thể hiện cách tôi giải quyết bài toán từ giao diện, dữ liệu đến thanh toán và triển khai.",
+      featured: {
+        badge: "Full-Stack SaaS · Tự thiết kế & xây dựng",
+        name: "ChốtMẫu",
+        tagline:
+          "Hệ thống duyệt maket PDF, khóa bản in & thu cọc VietQR cho xưởng in ấn",
+        summary:
+          "Tôi xây dựng ChốtMẫu để giải quyết tình trạng sai sót tốn kém khi các xưởng in và làm bảng hiệu duyệt file qua tin nhắn rời rạc. Thay vì gửi ảnh qua lại, xưởng gửi một đường link để khách xem PDF nhiều trang, chạm ghim vị trí cần sửa, ký tay khóa phiên bản cuối và đặt cọc qua VietQR.",
+        highlights: [
+          {
+            title: "Duyệt PDF & khóa bản in",
+            detail:
+              "Hiển thị PDF nhiều trang với pdfjs-dist, ghim tọa độ ghi chú trực tiếp, xem trước bề mặt bằng Three.js và ký tay khóa cứng revision trước khi in.",
+          },
+          {
+            title: "Thanh toán & bảo mật",
+            detail:
+              "Tích hợp @payos/node VietQR webhook đối soát chống ghi nhận trùng, xác thực OTP kết hợp Cloudflare Turnstile và stream tệp có kiểm soát backpressure.",
+          },
+          {
+            title: "Vận hành & kiểm thử",
+            detail:
+              "Lưu trữ PostgreSQL kèm script sao lưu, đóng gói Docker Compose với Caddy HTTPS, theo dõi lỗi qua Sentry và kiểm thử tự động bằng node:test cùng Playwright E2E.",
+          },
+        ],
+        expandLabel: "Xem kiến trúc & công nghệ chi tiết",
+        collapseLabel: "Thu gọn chi tiết kỹ thuật",
+        architectureTitle: "Luồng kiến trúc hệ thống",
+        architectureSteps: [
+          {
+            step: "01",
+            title: "Giao diện duyệt",
+            detail: "React 19 + Vite + pdfjs-dist + Three.js",
+          },
+          {
+            step: "02",
+            title: "API & Xác thực",
+            detail: "Node.js TypeScript + OTP + Turnstile",
+          },
+          {
+            step: "03",
+            title: "PostgreSQL & Stream",
+            detail: "PostgreSQL (pg) + file stream backpressure",
+          },
+          {
+            step: "04",
+            title: "payOS & Sentry",
+            detail: "@payos/node VietQR webhook + Sentry",
+          },
+          {
+            step: "05",
+            title: "Docker, Caddy & QA",
+            detail: "Docker Compose + Caddy HTTPS + Playwright & node:test",
+          },
+        ],
+        stackLabel: "Công nghệ trong dự án",
+        stack: [
+          "React 19",
+          "TypeScript",
+          "Vite",
+          "Node.js",
+          "PostgreSQL",
+          "@payos/node",
+          "pdfjs-dist",
+          "Three.js",
+          "GSAP",
+          "Cloudflare Turnstile",
+          "Docker & Caddy",
+          "Sentry",
+          "Playwright & node:test",
+        ],
+      },
+      moreOnGithubLabel: "Xem thêm mã nguồn và các dự án khác trên GitHub",
+    },
+    contact: {
+      index: "04",
+      label: "Liên hệ",
+      title: "Kết nối cho công việc hoặc dự án mới",
+      body: "Tôi luôn cởi mở trao đổi về các vị trí Full-Stack / Product Engineer (Remote hoặc TP. Hồ Chí Minh), cũng như hợp tác xây dựng MVP hoặc nâng cấp ứng dụng sẵn sàng chạy thật.",
+      note: "Bạn có thể xem mã nguồn trực tiếp trên GitHub hoặc sao chép liên kết hồ sơ này để gửi nhanh cho đội ngũ của mình.",
+      githubCta: "Mở GitHub",
+      copyCta: "Sao chép link hồ sơ",
       copiedCta: "Đã sao chép link",
+      meta: [
+        { label: "Địa điểm", value: "TP. Hồ Chí Minh, Việt Nam" },
+        { label: "Múi giờ", value: "GMT+7" },
+        { label: "Trạng thái", value: "Sẵn sàng trao đổi" },
+      ],
     },
     footer: {
-      name: "Nguyễn Tấn Tài",
-      role: "Full-Stack & AI-Native Product Engineer",
-      location: "TP. Hồ Chí Minh, Việt Nam · Làm việc Remote toàn cầu",
-      githubLabel: "github.com/giovotam2491",
+      copyright: "Nguyễn Tấn Tài · Hồ sơ cá nhân",
+      backToTop: "Lên đầu trang",
+    },
+  },
+  en: {
+    skipToContent: "Skip to main content",
+    brandName: "Nguyen Tan Tai",
+    githubUrl: "https://github.com/giovotam2491",
+    githubHandle: "github.com/giovotam2491",
+    nav: {
+      about: "About",
+      focus: "Focus",
+      projects: "Projects",
+      contact: "Contact",
+      githubLabel: "GitHub",
+      menuOpen: "Open navigation menu",
+      menuClose: "Close navigation menu",
+    },
+    hero: {
+      status: "Ho Chi Minh City · Open to roles & collaborations",
+      greeting: "Hello, I'm",
+      name: "Nguyen Tan Tai.",
+      headline:
+        "Full-Stack & AI-Native Product Engineer — I turn product ideas and prototypes into durable web software.",
+      bio: "Every day I design architecture and write code end-to-end across UI, APIs, and databases using Next.js, TypeScript, Node.js, and PostgreSQL. I build new web products from scratch and harden AI-generated prototypes so they hold up in real production use.",
+      primaryCta: "Read about me",
+      secondaryCta: "View GitHub",
+      snapshotTitle: "At a Glance",
+      snapshotGithubLabel: "GitHub",
+      snapshot: [
+        { label: "Role", value: "Full-Stack & AI-Native Engineer" },
+        { label: "Location", value: "Ho Chi Minh City (GMT+7)" },
+        { label: "Availability", value: "Full-time Remote · Product Contracts" },
+        { label: "Core Stack", value: "Next.js · TypeScript · PostgreSQL" },
+        { label: "Languages", value: "Vietnamese · English" },
+      ],
+    },
+    about: {
+      index: "01",
+      label: "About",
+      title: "Who I am and what I focus on",
+      paragraphs: [
+        "I work as an end-to-end product engineer—moving from user flows and database schema design through API implementation, deployment, and production verification. What matters most to me isn't a quick surface demo, but software that stays accurate and dependable when real users and real transactions hit it.",
+        "AI tooling has made drafting initial screens and prototypes dramatically faster. Even so, whether a product survives production still comes down to engineering fundamentals: strict data access boundaries, idempotent payment webhooks, backpressure-safe file handling, and a clean repository a team can maintain.",
+        "I'm based in Ho Chi Minh City and collaborate across local and international timezones. I'm open to long-term Full-Stack / Product Engineer roles (Remote or Ho Chi Minh City) as well as focused partnerships to ship new MVPs or harden existing codebases.",
+      ],
+      principlesTitle: "How I work",
+      principles: [
+        {
+          title: "Data & security before UI wiring",
+          detail:
+            "I define PostgreSQL schemas, transactional locks, and ownership boundaries (RLS and server-side checks) before building out interface layers.",
+        },
+        {
+          title: "Handover-ready TypeScript & automated checks",
+          detail:
+            "I keep repositories strictly typed, modular, and backed by automated API and browser tests (node:test, Playwright) so any engineer can step in smoothly.",
+        },
+        {
+          title: "AI-assisted speed paired with manual verification",
+          detail:
+            "I use AI to accelerate vertical slices while reviewing architecture, edge cases, secrets isolation, and performance constraints by hand.",
+        },
+      ],
+    },
+    focus: {
+      index: "02",
+      label: "Focus",
+      title: "Where I contribute most",
+      areas: [
+        {
+          number: "01",
+          title: "0-to-1 SaaS & Web Applications",
+          detail:
+            "I take web products from early technical specs to live deployment using Next.js App Router, React 19, TypeScript, Node.js, and PostgreSQL or Supabase.",
+        },
+        {
+          number: "02",
+          title: "Hardening AI-Generated Codebases",
+          detail:
+            "I audit and stabilize applications drafted with Lovable, Bolt, Cursor, or Claude—fixing database RLS rules, API authorization gaps, billing race conditions, and deployment setups.",
+        },
+        {
+          number: "03",
+          title: "Complex Workflows, Billing & Production Ops",
+          detail:
+            "I build resilient Stripe and payOS VietQR webhook flows, streaming pipelines for large PDFs and media, internal admin tools, Docker/Caddy deployments, Sentry monitoring, and Playwright/node:test suites.",
+        },
+      ],
+      stackTitle: "Core Technical Stack",
+      stackRows: [
+        {
+          group: "Frontend",
+          tools: [
+            "Next.js (App Router)",
+            "React 19",
+            "TypeScript",
+            "Tailwind CSS",
+            "Vite",
+            "PDF.js / Three.js",
+          ],
+        },
+        {
+          group: "Backend & Data",
+          tools: [
+            "Node.js",
+            "PostgreSQL",
+            "Supabase (Auth/RLS/Storage)",
+            "REST APIs",
+            "File Streams",
+          ],
+        },
+        {
+          group: "Auth & Payments",
+          tools: [
+            "Stripe Webhooks",
+            "payOS VietQR",
+            "OTP Auth",
+            "Cloudflare Turnstile",
+            "OAuth / RBAC",
+          ],
+        },
+        {
+          group: "Infra & QA",
+          tools: [
+            "Vercel",
+            "Docker Compose",
+            "Caddy HTTPS",
+            "Playwright",
+            "node:test",
+            "Sentry",
+          ],
+        },
+      ],
+    },
+    projects: {
+      index: "03",
+      label: "Selected Work",
+      title: "Representative Production Work",
+      intro:
+        "A concrete example of how I take a real workflow from UI and database design to billing and deployment.",
+      featured: {
+        badge: "Full-Stack SaaS · End-to-End Build",
+        name: "ChốtMẫu",
+        tagline:
+          "Multi-page PDF proofing, revision lock & VietQR deposit SaaS for print studios",
+        summary:
+          "I built ChốtMẫu to eliminate costly misprints caused by scattered proof approvals in chat threads. Print shops share one link where clients inspect multi-page PDFs, pin exact edit coordinates, sign to freeze the final revision, and pay VietQR deposits.",
+        highlights: [
+          {
+            title: "PDF proofing & revision lock",
+            detail:
+              "Multi-page PDF rendering via pdfjs-dist, coordinate-pinned feedback, Three.js preview surface, and hand-drawn sign-off that locks the print version.",
+          },
+          {
+            title: "Billing & security",
+            detail:
+              "Idempotent @payos/node VietQR deposit webhooks, OTP verification paired with Cloudflare Turnstile, and backpressure-safe file streaming.",
+          },
+          {
+            title: "Operations & testing",
+            detail:
+              "PostgreSQL persistence with backup scripts, Docker Compose behind Caddy HTTPS, Sentry error tracking, and automated node:test + Playwright E2E specs.",
+          },
+        ],
+        expandLabel: "Inspect architecture & stack",
+        collapseLabel: "Hide technical details",
+        architectureTitle: "System Architecture",
+        architectureSteps: [
+          {
+            step: "01",
+            title: "Proof UI",
+            detail: "React 19 + Vite + pdfjs-dist + Three.js",
+          },
+          {
+            step: "02",
+            title: "API & Auth",
+            detail: "Node.js TypeScript + OTP + Turnstile",
+          },
+          {
+            step: "03",
+            title: "PostgreSQL & Streams",
+            detail: "PostgreSQL (pg) + file stream backpressure",
+          },
+          {
+            step: "04",
+            title: "payOS & Sentry",
+            detail: "@payos/node VietQR webhook + Sentry",
+          },
+          {
+            step: "05",
+            title: "Docker, Caddy & QA",
+            detail: "Docker Compose + Caddy HTTPS + Playwright & node:test",
+          },
+        ],
+        stackLabel: "Project Stack",
+        stack: [
+          "React 19",
+          "TypeScript",
+          "Vite",
+          "Node.js",
+          "PostgreSQL",
+          "@payos/node",
+          "pdfjs-dist",
+          "Three.js",
+          "GSAP",
+          "Cloudflare Turnstile",
+          "Docker & Caddy",
+          "Sentry",
+          "Playwright & node:test",
+        ],
+      },
+      moreOnGithubLabel: "Explore more code and repositories on GitHub",
+    },
+    contact: {
+      index: "04",
+      label: "Contact",
+      title: "Let's talk about a role or project",
+      body: "I'm open to Full-Stack / Product Engineer roles (Remote or Ho Chi Minh City) as well as focused collaborations to build MVPs or harden production apps.",
+      note: "Review my public repositories on GitHub or copy this portfolio link to share directly with your team.",
+      githubCta: "Open GitHub",
+      copyCta: "Copy Profile Link",
+      copiedCta: "Profile Link Copied",
+      meta: [
+        { label: "Location", value: "Ho Chi Minh City, Vietnam" },
+        { label: "Timezone", value: "GMT+7" },
+        { label: "Status", value: "Open to opportunities" },
+      ],
+    },
+    footer: {
+      copyright: "Nguyen Tan Tai · Personal Portfolio",
+      backToTop: "Back to top",
     },
   },
 };

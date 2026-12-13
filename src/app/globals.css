@@ -1,28 +1,21 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #fafaf8;
+  --bg: #f9f8f5;
   --surface: #ffffff;
-  --surface-muted: #f2f1ec;
-  --ink: #111214;
-  --ink-muted: #52565e;
-  --border: #e4e3dc;
-  --accent: #0f5ffe;
-  --accent-hover: #0a4ad1;
-  --dark-bg: #111214;
-  --dark-surface: #1a1c20;
-  --dark-border: #2b2e35;
+  --surface-muted: #f1efea;
+  --ink: #141517;
+  --ink-muted: #555860;
+  --border: #e3e0d8;
+  --accent: #1858d6;
+  --accent-hover: #1246ad;
+  --accent-soft: #edf3ff;
+  --status-open: #15803d;
 }
 
 @theme inline {
   --font-sans: var(--font-be-vietnam-pro), system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
 }
 
 body {
@@ -42,7 +35,26 @@ body {
   transition: border-color 180ms ease, background-color 180ms ease;
 }
 
+@keyframes hero-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .hero-enter {
+    animation: hero-fade-up 420ms ease-out both;
+  }
+
   .lift-card {
     transition:
       transform 180ms ease,

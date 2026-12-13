@@ -20,8 +20,8 @@ export function CopyUrlButton({
   async function handleCopy() {
     if (typeof window === "undefined") return;
     const url = new URL(window.location.href);
-    if (locale === "vi") {
-      url.searchParams.set("lang", "vi");
+    if (locale === "en") {
+      url.searchParams.set("lang", "en");
     } else {
       url.searchParams.delete("lang");
     }
@@ -39,12 +39,12 @@ export function CopyUrlButton({
       type="button"
       onClick={handleCopy}
       aria-live="polite"
-      className="inline-flex min-h-[46px] cursor-pointer items-center justify-center gap-2 rounded-md border border-[#E4E3DC] bg-white px-5 text-sm font-semibold text-[#111214] transition-colors hover:border-[#111214]"
+      className="inline-flex min-h-[46px] cursor-pointer items-center justify-center gap-2 rounded-md border border-[#E3E0D8] bg-white px-5 text-sm font-semibold text-[#141517] transition-colors hover:border-[#141517]"
     >
       {copied ? (
-        <Check className="h-4 w-4 text-[#0F5FFE]" aria-hidden="true" />
+        <Check className="h-4 w-4 text-[#1858D6]" aria-hidden="true" />
       ) : (
-        <Copy className="h-4 w-4 text-[#52565E]" aria-hidden="true" />
+        <Copy className="h-4 w-4 text-[#555860]" aria-hidden="true" />
       )}
       <span>{copied ? copiedLabel : label}</span>
     </button>

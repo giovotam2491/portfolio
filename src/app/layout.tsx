@@ -20,23 +20,24 @@ const baseUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
   ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
   : "https://nguyen-tan-tai-portfolio.vercel.app";
 
+const SITE_TITLE = "Nguyễn Tấn Tài — Kỹ sư Sản phẩm Full-Stack & AI-Native";
+const SITE_DESCRIPTION =
+  "Trang giới thiệu cá nhân của Nguyễn Tấn Tài — Kỹ sư Sản phẩm Full-Stack & AI-Native tại TP. Hồ Chí Minh. Chuyên xây dựng ứng dụng web với Next.js, TypeScript, Node.js và PostgreSQL.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
-  title: "Nguyen Tan Tai — Full-Stack & AI-Native Product Engineer",
-  description:
-    "Full-Stack & AI-Native Product Engineer building production SaaS MVPs, refactoring AI prototypes, and shipping Next.js, TypeScript, Node.js, and PostgreSQL systems.",
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
   openGraph: {
     type: "website",
-    title: "Nguyen Tan Tai — Full-Stack & AI-Native Product Engineer",
-    description:
-      "Production SaaS engineering with Next.js, React 19, TypeScript, Node.js, and PostgreSQL. Explore the ChốtMẫu case study.",
-    siteName: "Nguyen Tan Tai",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    siteName: "Nguyễn Tấn Tài",
   },
   twitter: {
     card: "summary",
-    title: "Nguyen Tan Tai — Full-Stack & AI-Native Product Engineer",
-    description:
-      "Production SaaS engineering with Next.js, React 19, TypeScript, Node.js, and PostgreSQL.",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
   },
   robots: {
     index: true,
@@ -51,10 +52,10 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="vi"
       className={`${beVietnamPro.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="min-h-dvh bg-[#FAFAF8] text-[#111214] selection:bg-[#0F5FFE] selection:text-white">
+      <body className="min-h-dvh bg-[#F9F8F5] text-[#141517] selection:bg-[#1858D6] selection:text-white">
         {children}
       </body>
     </html>

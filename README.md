@@ -1,6 +1,8 @@
-# Nguyen Tan Tai — Portfolio
+# Nguyễn Tấn Tài — Personal Portfolio
 
-Bilingual (`EN` / `VI`) portfolio built with Next.js 15 (App Router), React 19, TypeScript, and Tailwind CSS v4, featuring the **ChốtMẫu** SaaS engineering case study.
+Bilingual (`VI` / `EN`, defaulting to `VI`) light editorial personal profile built with Next.js 15 (App Router), React 19, TypeScript, and Tailwind CSS v4.
+
+Highlights Nguyễn Tấn Tài's background, engineering principles, core full-stack & AI-native focus, selected production work (**ChốtMẫu**), and contact links.
 
 ## Local Development
 
