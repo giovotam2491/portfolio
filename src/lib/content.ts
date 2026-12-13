@@ -3,6 +3,10 @@ export type Locale = "vi" | "en";
 export interface PortfolioContent {
   skipToContent: string;
   brandName: string;
+  email: string;
+  emailHref: string;
+  zaloDisplay: string;
+  zaloHref: string;
   githubUrl: string;
   githubHandle: string;
   nav: {
@@ -31,6 +35,8 @@ export interface PortfolioContent {
         label: string;
         value: string;
       }[];
+      emailLabel: string;
+      zaloLabel: string;
       githubLabel: string;
     };
   };
@@ -135,6 +141,7 @@ export interface PortfolioContent {
         tech: string;
       }[];
       stackLabel: string;
+      demoNote: string;
       stackGroups: {
         group: string;
         items: string[];
@@ -147,12 +154,16 @@ export interface PortfolioContent {
     title: string;
     body: string;
     note: string;
+    emailCta: string;
+    zaloCta: string;
     githubCta: string;
     copyCta: string;
     copiedCta: string;
     meta: {
       label: string;
       value: string;
+      href?: string;
+      external?: boolean;
     }[];
   };
   dock: {
@@ -175,6 +186,8 @@ export interface PortfolioContent {
     switchLang: string;
     copyLink: string;
     copiedLink: string;
+    sendEmail: string;
+    openZalo: string;
     openGithub: string;
     sectionsGroup: string;
     actionsGroup: string;
@@ -191,6 +204,10 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
   vi: {
     skipToContent: "Chuyển tới nội dung chính",
     brandName: "Nguyễn Tấn Tài",
+    email: "tainguyen6909@gmail.com",
+    emailHref: "mailto:tainguyen6909@gmail.com",
+    zaloDisplay: "0789 997 444",
+    zaloHref: "https://zalo.me/0789997444",
     githubUrl: "https://github.com/giovotam2491",
     githubHandle: "github.com/giovotam2491",
     nav: {
@@ -223,6 +240,8 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
           { label: "Công nghệ chính", value: "Next.js · TypeScript · PostgreSQL" },
           { label: "Ngôn ngữ", value: "Tiếng Việt · English" },
         ],
+        emailLabel: "Email",
+        zaloLabel: "Zalo",
         githubLabel: "GitHub",
       },
     },
@@ -312,6 +331,8 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
           "Nguyễn Tấn Tài · Kỹ sư Sản phẩm Full-Stack & AI-Native",
           "Địa điểm   : TP. Hồ Chí Minh, Việt Nam (GMT+7)",
           "Trạng thái : Sẵn sàng cho cơ hội Full-time Remote & dự án sản phẩm",
+          "Email      : tainguyen6909@gmail.com",
+          "Zalo       : 0789 997 444 (https://zalo.me/0789997444)",
           "GitHub     : https://github.com/giovotam2491",
         ],
         about: [
@@ -319,10 +340,10 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
           "Trọng tâm của tôi là biến ý tưởng hoặc prototype AI thành phần mềm vận hành bền vững dưới giao dịch và người dùng thật.",
         ],
         skills: [
-          "Frontend        : Next.js (App Router), React 19, TypeScript, Tailwind CSS, Vite, PDF.js / Three.js",
-          "Backend & Data  : Node.js, PostgreSQL, Supabase (Auth/RLS/Storage), REST APIs, File Streams",
-          "Auth & Payments : Stripe Webhooks, payOS VietQR, OTP Auth, Cloudflare Turnstile, OAuth / RBAC",
-          "Infra & QA      : Vercel, Docker Compose, Caddy HTTPS, Playwright, node:test, Sentry",
+          "Frontend        : Next.js (App Router), React 19, TypeScript, Tailwind CSS, Vite 8, PDF.js / Three.js",
+          "Backend & Data  : Node.js 26 (node:http), PostgreSQL 18 (pg-native), Supabase (Auth/RLS/Storage), File Streams",
+          "Auth & Payments : Argon2id / TOTP 2FA / HMAC-SHA256, Email OTP (SMTP/Resend), Stripe, payOS VietQR, Turnstile",
+          "Infra & QA      : Vercel, Docker Compose, Caddy 2 HTTPS, Playwright, node:test, Sentry",
         ],
         principles: [
           "01. Dữ liệu & bảo mật đi trước giao diện (PostgreSQL, RLS, ownership checks).",
@@ -337,6 +358,8 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
           "  Infra & QA          : Docker (Alpine), Docker Compose, Caddy 2 (Auto HTTPS/zstd), @sentry/node, node:test, Playwright E2E",
         ],
         contact: [
+          "Email      : tainguyen6909@gmail.com",
+          "Zalo       : 0789 997 444 (https://zalo.me/0789997444)",
           "GitHub     : https://github.com/giovotam2491",
           "Địa điểm   : TP. Hồ Chí Minh, Việt Nam (GMT+7)",
           "Trạng thái : Sẵn sàng trao đổi cho vị trí Product/Full-Stack Engineer hoặc hợp tác MVP.",
@@ -424,15 +447,15 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
           label: "Backend & Dữ liệu",
           tools: [
             {
-              name: "Node.js",
+              name: "Node.js 26 (node:http)",
               summary:
-                "Viết API server TypeScript ổn định, kiểm soát luồng bất đồng bộ và xử lý webhook tin cậy.",
+                "Viết API server TypeScript thuần ổn định, kiểm soát luồng bất đồng bộ và xử lý webhook tin cậy.",
               context: "Runtime & API Services",
             },
             {
-              name: "PostgreSQL",
+              name: "PostgreSQL 18 (pg-native)",
               summary:
-                "Thiết kế quan hệ dữ liệu chuẩn hóa, transaction khóa bản ghi và script sao lưu định kỳ.",
+                "Thiết kế quan hệ dữ liệu chuẩn hóa, khóa trạng thái trong transaction, migration SQL theo phiên bản và backup pg_dump.",
               context: "Primary Relational Database",
             },
             {
@@ -472,10 +495,10 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
               context: "Vietnam QR Checkout & Ledger",
             },
             {
-              name: "OTP Auth",
+              name: "Email OTP & TOTP 2FA",
               summary:
-                "Thiết kế luồng đăng nhập và xác nhận thao tác qua OTP gọn nhẹ cho khách hàng không rành công nghệ.",
-              context: "Frictionless Verification",
+                "Xác thực OTP qua TLS SMTP/Resend cho khách duyệt mẫu và bảo vệ tài khoản quản trị bằng TOTP 2FA (RFC 6238).",
+              context: "Frictionless Auth & 2FA",
             },
             {
               name: "Cloudflare Turnstile",
@@ -484,10 +507,10 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
               context: "Bot & Abuse Protection",
             },
             {
-              name: "OAuth / RBAC",
+              name: "Argon2id · HMAC · RBAC",
               summary:
-                "Phân quyền theo vai trò cho admin, nhân sự vận hành và người dùng cuối, cô lập khóa bí mật ở server.",
-              context: "Access Control & Secrets Isolation",
+                "Băm mật khẩu chuẩn OWASP Argon2id/scrypt, ký phiên HMAC-SHA256, phân quyền theo vai trò và cô lập khóa bí mật ở server.",
+              context: "Cryptography & Access Control",
             },
           ],
         },
@@ -555,19 +578,19 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
           "Tôi xây dựng ChốtMẫu để giải quyết tình trạng sai sót tốn kém khi các xưởng in và làm bảng hiệu duyệt file qua tin nhắn rời rạc. Thay vì gửi ảnh qua lại, xưởng gửi một đường link để khách xem PDF nhiều trang, chạm ghim vị trí cần sửa, ký tay khóa phiên bản cuối và đặt cọc qua VietQR.",
         highlights: [
           {
-            title: "Duyệt PDF & khóa bản in",
+            title: "Chốt maket trực quan, giảm sai đơn in",
             detail:
-              "Hiển thị PDF nhiều trang với pdfjs-dist, ghim tọa độ ghi chú trực tiếp, xem trước bề mặt bằng Three.js và ký tay khóa cứng revision trước khi in.",
+              "Khách mở một đường link xem từng trang PDF, chạm ghim đúng vị trí cần sửa, xem trước bố cục và ký tay khóa cứng bản cuối trước khi xưởng xuống máy.",
           },
           {
-            title: "Thanh toán & bảo mật",
+            title: "Thu cọc tự động & bảo vệ dữ liệu xưởng",
             detail:
-              "Tích hợp @payos/node VietQR webhook đối soát chống ghi nhận trùng, xác thực OTP kết hợp Cloudflare Turnstile và stream tệp có kiểm soát backpressure.",
+              "Tạo mã VietQR ngay khi duyệt mẫu, tự đối soát giao dịch chống ghi nhận trùng, chặn spam link công khai và chống tràn bộ nhớ khi tải file thiết kế lớn.",
           },
           {
-            title: "Vận hành & kiểm thử",
+            title: "Tự vận hành ổn định, dễ bảo trì",
             detail:
-              "Lưu trữ PostgreSQL kèm script sao lưu, đóng gói Docker Compose với Caddy HTTPS, theo dõi lỗi qua Sentry và kiểm thử tự động bằng node:test cùng Playwright E2E.",
+              "Tách container ứng dụng và cơ sở dữ liệu có sao lưu định kỳ, tự động cấp HTTPS, cảnh báo lỗi thời gian thực và kiểm thử tự động trước mỗi lần phát hành.",
           },
         ],
         architectureHint: "Chạm từng bước để xem chi tiết luồng xử lý",
@@ -614,6 +637,8 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
           },
         ],
         stackLabel: "Công nghệ thực tế trong mã nguồn ChốtMẫu",
+        demoNote:
+          "Mã nguồn riêng tư · Sẵn sàng demo trực tiếp qua Email hoặc Zalo",
         stackGroups: [
           {
             group: "Giao diện & Duyệt bản in",
@@ -670,14 +695,31 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
       label: "Liên hệ",
       title: "Kết nối cho công việc hoặc dự án mới",
       body: "Tôi sẵn sàng trao đổi về vai trò Full-Stack / Product Engineer toàn thời gian hoặc đồng hành phát triển MVP và nâng cấp ứng dụng chạy thật.",
-      note: "Bạn có thể xem mã nguồn trực tiếp trên GitHub hoặc sao chép liên kết hồ sơ này để gửi nhanh cho đội ngũ của mình.",
+      note: "Bạn có thể nhắn trực tiếp qua Email, Zalo hoặc xem mã nguồn trên GitHub.",
+      emailCta: "Gửi Email",
+      zaloCta: "Nhắn Zalo",
       githubCta: "Mở GitHub",
       copyCta: "Sao chép link hồ sơ",
       copiedCta: "Đã sao chép link",
       meta: [
-        { label: "Địa điểm", value: "TP. Hồ Chí Minh, Việt Nam" },
-        { label: "Múi giờ", value: "GMT+7" },
-        { label: "Trạng thái", value: "Sẵn sàng trao đổi" },
+        {
+          label: "Email",
+          value: "tainguyen6909@gmail.com",
+          href: "mailto:tainguyen6909@gmail.com",
+        },
+        {
+          label: "Zalo",
+          value: "0789 997 444",
+          href: "https://zalo.me/0789997444",
+          external: true,
+        },
+        {
+          label: "GitHub",
+          value: "github.com/giovotam2491",
+          href: "https://github.com/giovotam2491",
+          external: true,
+        },
+        { label: "Địa điểm", value: "TP. Hồ Chí Minh · GMT+7" },
       ],
     },
     dock: {
@@ -700,6 +742,8 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
       switchLang: "Chuyển ngôn ngữ sang English (EN)",
       copyLink: "Sao chép liên kết hồ sơ",
       copiedLink: "Đã sao chép liên kết",
+      sendEmail: "Gửi Email (tainguyen6909@gmail.com)",
+      openZalo: "Nhắn Zalo (0789 997 444)",
       openGithub: "Mở GitHub (github.com/giovotam2491)",
       sectionsGroup: "Điều hướng nhanh",
       actionsGroup: "Hành động",
@@ -714,6 +758,10 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
   en: {
     skipToContent: "Skip to main content",
     brandName: "Nguyen Tan Tai",
+    email: "tainguyen6909@gmail.com",
+    emailHref: "mailto:tainguyen6909@gmail.com",
+    zaloDisplay: "0789 997 444",
+    zaloHref: "https://zalo.me/0789997444",
     githubUrl: "https://github.com/giovotam2491",
     githubHandle: "github.com/giovotam2491",
     nav: {
@@ -746,6 +794,8 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
           { label: "Core Stack", value: "Next.js · TypeScript · PostgreSQL" },
           { label: "Languages", value: "Vietnamese · English" },
         ],
+        emailLabel: "Email",
+        zaloLabel: "Zalo",
         githubLabel: "GitHub",
       },
     },
@@ -835,6 +885,8 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
           "Nguyen Tan Tai · Full-Stack & AI-Native Product Engineer",
           "Location : Ho Chi Minh City, Vietnam (GMT+7)",
           "Status   : Open to Full-time Remote roles & product collaborations",
+          "Email    : tainguyen6909@gmail.com",
+          "Zalo     : 0789 997 444 (https://zalo.me/0789997444)",
           "GitHub   : https://github.com/giovotam2491",
         ],
         about: [
@@ -842,10 +894,10 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
           "My focus is turning early ideas or AI prototypes into reliable software that holds up under real users and real transactions.",
         ],
         skills: [
-          "Frontend        : Next.js (App Router), React 19, TypeScript, Tailwind CSS, Vite, PDF.js / Three.js",
-          "Backend & Data  : Node.js, PostgreSQL, Supabase (Auth/RLS/Storage), REST APIs, File Streams",
-          "Auth & Payments : Stripe Webhooks, payOS VietQR, OTP Auth, Cloudflare Turnstile, OAuth / RBAC",
-          "Infra & QA      : Vercel, Docker Compose, Caddy HTTPS, Playwright, node:test, Sentry",
+          "Frontend        : Next.js (App Router), React 19, TypeScript, Tailwind CSS, Vite 8, PDF.js / Three.js",
+          "Backend & Data  : Node.js 26 (node:http), PostgreSQL 18 (pg-native), Supabase (Auth/RLS/Storage), File Streams",
+          "Auth & Payments : Argon2id / TOTP 2FA / HMAC-SHA256, Email OTP (SMTP/Resend), Stripe, payOS VietQR, Turnstile",
+          "Infra & QA      : Vercel, Docker Compose, Caddy 2 HTTPS, Playwright, node:test, Sentry",
         ],
         principles: [
           "01. Data & security before UI wiring (PostgreSQL, RLS, ownership checks).",
@@ -860,6 +912,8 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
           "  Infra & QA          : Docker (Alpine), Docker Compose, Caddy 2 (Auto HTTPS/zstd), @sentry/node, node:test, Playwright E2E",
         ],
         contact: [
+          "Email    : tainguyen6909@gmail.com",
+          "Zalo     : 0789 997 444 (https://zalo.me/0789997444)",
           "GitHub   : https://github.com/giovotam2491",
           "Location : Ho Chi Minh City, Vietnam (GMT+7)",
           "Status   : Open to Full-Stack / Product Engineer roles or MVP engagements.",
@@ -947,15 +1001,15 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
           label: "Backend & Data",
           tools: [
             {
-              name: "Node.js",
+              name: "Node.js 26 (node:http)",
               summary:
-                "Run dependable TypeScript APIs with clean async control and verified webhook processing.",
+                "Run dependable native TypeScript APIs with clean async control and verified webhook processing.",
               context: "Runtime & API Services",
             },
             {
-              name: "PostgreSQL",
+              name: "PostgreSQL 18 (pg-native)",
               summary:
-                "Model relational data with transactional locks, integrity constraints, and backup scripts.",
+                "Model relational data with transactional locks, versioned SQL migrations, and pg_dump backup scripts.",
               context: "Primary Relational Database",
             },
             {
@@ -995,10 +1049,10 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
               context: "Vietnam QR Checkout & Ledger",
             },
             {
-              name: "OTP Auth",
+              name: "Email OTP & TOTP 2FA",
               summary:
-                "Deliver frictionless OTP verification flows tailored for non-technical end customers.",
-              context: "Frictionless Verification",
+                "Send verification OTPs over TLS SMTP/Resend for end clients and secure admin access with RFC 6238 TOTP 2FA.",
+              context: "Frictionless Auth & 2FA",
             },
             {
               name: "Cloudflare Turnstile",
@@ -1007,10 +1061,10 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
               context: "Bot & Abuse Protection",
             },
             {
-              name: "OAuth / RBAC",
+              name: "Argon2id · HMAC · RBAC",
               summary:
-                "Isolate admin, operator, and client roles while keeping sensitive keys server-only.",
-              context: "Access Control & Secrets Isolation",
+                "Hash credentials with OWASP Argon2id/scrypt, sign sessions with HMAC-SHA256, and isolate server-only secrets.",
+              context: "Cryptography & Access Control",
             },
           ],
         },
@@ -1078,19 +1132,19 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
           "I built ChốtMẫu to eliminate costly misprints caused by scattered proof approvals in chat threads. Print shops share one link where clients inspect multi-page PDFs, pin exact edit coordinates, sign to freeze the final revision, and pay VietQR deposits.",
         highlights: [
           {
-            title: "PDF proofing & revision lock",
+            title: "Visual proofing, fewer costly misprints",
             detail:
-              "Multi-page PDF rendering via pdfjs-dist, coordinate-pinned feedback, Three.js preview surface, and hand-drawn sign-off that locks the print version.",
+              "Clients open one link to inspect every PDF page, pin exact edit coordinates, preview artwork, and sign off to lock the print version before production.",
           },
           {
-            title: "Billing & security",
+            title: "Automated deposits & shop data safety",
             detail:
-              "Idempotent @payos/node VietQR deposit webhooks, OTP verification paired with Cloudflare Turnstile, and backpressure-safe file streaming.",
+              "Issues VietQR deposit links upon approval, reconciles webhooks idempotently, guards public links from bots, and streams large design files without memory spikes.",
           },
           {
-            title: "Operations & testing",
+            title: "Self-hosted reliability & maintainability",
             detail:
-              "PostgreSQL persistence with backup scripts, Docker Compose behind Caddy HTTPS, Sentry error tracking, and automated node:test + Playwright E2E specs.",
+              "Runs cleanly in isolated app/database containers with scheduled backups, automatic HTTPS, live error alerts, and automated tests before every release.",
           },
         ],
         architectureHint: "Tap any stage to inspect the data flow",
@@ -1137,6 +1191,8 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
           },
         ],
         stackLabel: "Verified Production Stack in ChốtMẫu",
+        demoNote:
+          "Private production codebase · Live walkthrough available via Email or Zalo",
         stackGroups: [
           {
             group: "Frontend & Proofing",
@@ -1193,14 +1249,31 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
       label: "Contact",
       title: "Let's talk about a role or project",
       body: "I'm open to full-time Full-Stack / Product Engineer roles as well as focused partnerships to build MVPs or harden production applications.",
-      note: "Review my public repositories on GitHub or copy this portfolio link to share directly with your team.",
+      note: "Reach out directly via Email or Zalo, or inspect my public code on GitHub.",
+      emailCta: "Send Email",
+      zaloCta: "Chat on Zalo",
       githubCta: "Open GitHub",
       copyCta: "Copy Profile Link",
       copiedCta: "Profile Link Copied",
       meta: [
-        { label: "Location", value: "Ho Chi Minh City, Vietnam" },
-        { label: "Timezone", value: "GMT+7" },
-        { label: "Status", value: "Open to opportunities" },
+        {
+          label: "Email",
+          value: "tainguyen6909@gmail.com",
+          href: "mailto:tainguyen6909@gmail.com",
+        },
+        {
+          label: "Zalo",
+          value: "0789 997 444",
+          href: "https://zalo.me/0789997444",
+          external: true,
+        },
+        {
+          label: "GitHub",
+          value: "github.com/giovotam2491",
+          href: "https://github.com/giovotam2491",
+          external: true,
+        },
+        { label: "Location", value: "Ho Chi Minh City · GMT+7" },
       ],
     },
     dock: {
@@ -1223,6 +1296,8 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
       switchLang: "Switch language to Tiếng Việt (VI)",
       copyLink: "Copy portfolio link",
       copiedLink: "Portfolio link copied",
+      sendEmail: "Send Email (tainguyen6909@gmail.com)",
+      openZalo: "Chat on Zalo (0789 997 444)",
       openGithub: "Open GitHub (github.com/giovotam2491)",
       sectionsGroup: "Sections",
       actionsGroup: "Actions",

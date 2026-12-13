@@ -7,6 +7,8 @@ import {
   Copy,
   Globe,
   Hash,
+  Mail,
+  MessageCircle,
   Search,
   SlidersHorizontal,
   X,
@@ -30,7 +32,7 @@ interface PaletteItem {
   label: string;
   hint?: string;
   onSelect: () => void;
-  icon: "section" | "lang" | "effects" | "copy" | "github";
+  icon: "section" | "lang" | "effects" | "copy" | "email" | "zalo" | "github";
 }
 
 export function CommandPalette({
@@ -209,6 +211,26 @@ export function CommandPalette({
         },
       },
       {
+        id: "act-email",
+        group: "actions",
+        label: content.palette.sendEmail,
+        icon: "email",
+        onSelect: () => {
+          window.location.href = content.emailHref;
+          onClose();
+        },
+      },
+      {
+        id: "act-zalo",
+        group: "actions",
+        label: content.palette.openZalo,
+        icon: "zalo",
+        onSelect: () => {
+          window.open(content.zaloHref, "_blank", "noopener,noreferrer");
+          onClose();
+        },
+      },
+      {
         id: "act-github",
         group: "actions",
         label: content.palette.openGithub,
@@ -281,6 +303,15 @@ export function CommandPalette({
         <Copy className="h-4 w-4 text-[#9AA5B4]" aria-hidden="true" />
       );
     }
+    if (item.icon === "email")
+      return <Mail className="h-4 w-4 text-[#38BDF8]" aria-hidden="true" />;
+    if (item.icon === "zalo")
+      return (
+        <MessageCircle
+          className="h-4 w-4 text-[#10B981]"
+          aria-hidden="true"
+        />
+      );
     if (item.icon === "github")
       return (
         <ArrowUpRight className="h-4 w-4 text-[#38BDF8]" aria-hidden="true" />

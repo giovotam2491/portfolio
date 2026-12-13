@@ -234,6 +234,7 @@ export function FeaturedProject({ data }: FeaturedProjectProps) {
             </div>
           ))}
         </dl>
+        <p className="mt-4 font-mono text-xs text-[#8492A6]">{data.demoNote}</p>
       </div>
     </SpotlightTiltCard>
   );

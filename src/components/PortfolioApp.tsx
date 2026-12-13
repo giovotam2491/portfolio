@@ -5,6 +5,8 @@ import {
   ArrowDown,
   ArrowUp,
   ArrowUpRight,
+  Mail,
+  MessageCircle,
   SlidersHorizontal,
   Terminal,
 } from "lucide-react";
@@ -383,6 +385,48 @@ export function PortfolioApp() {
 
                         <div className="flex flex-col gap-1 pt-2.5">
                           <dt className="font-mono text-xs text-[#8492A6]">
+                            {t.hero.idCard.emailLabel}
+                          </dt>
+                          <dd>
+                            <a
+                              href={t.emailHref}
+                              className="inline-flex min-h-11 items-center gap-1.5 break-all font-mono text-xs font-semibold text-[#38BDF8] hover:underline"
+                            >
+                              <Mail
+                                className="h-3.5 w-3.5 shrink-0"
+                                aria-hidden="true"
+                              />
+                              <span>{t.email}</span>
+                            </a>
+                          </dd>
+                        </div>
+
+                        <div className="flex flex-col gap-1 pt-2.5">
+                          <dt className="font-mono text-xs text-[#8492A6]">
+                            {t.hero.idCard.zaloLabel}
+                          </dt>
+                          <dd>
+                            <a
+                              href={t.zaloHref}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex min-h-11 items-center gap-1.5 font-mono text-xs font-semibold text-[#38BDF8] hover:underline"
+                            >
+                              <MessageCircle
+                                className="h-3.5 w-3.5 shrink-0"
+                                aria-hidden="true"
+                              />
+                              <span>{t.zaloDisplay}</span>
+                              <ArrowUpRight
+                                className="h-3.5 w-3.5 shrink-0"
+                                aria-hidden="true"
+                              />
+                            </a>
+                          </dd>
+                        </div>
+
+                        <div className="flex flex-col gap-1 pt-2.5">
+                          <dt className="font-mono text-xs text-[#8492A6]">
                             {t.hero.idCard.githubLabel}
                           </dt>
                           <dd>
@@ -550,14 +594,25 @@ export function PortfolioApp() {
                       {t.contact.note}
                     </p>
 
-                    <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+                    <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
                       <MagneticButton
-                        href={t.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                        href={t.emailHref}
                         className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-[#F3F6FA] px-5 text-sm font-semibold text-[#07090D] transition-colors hover:bg-[#38BDF8]"
                       >
-                        <span>{t.contact.githubCta}</span>
+                        <Mail className="h-4 w-4" aria-hidden="true" />
+                        <span>{t.contact.emailCta}</span>
+                      </MagneticButton>
+                      <MagneticButton
+                        href={t.zaloHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md border border-white/15 bg-[#0E1219] px-5 text-sm font-semibold text-[#F3F6FA] transition-colors hover:border-[#38BDF8]/60"
+                      >
+                        <MessageCircle
+                          className="h-4 w-4 text-[#10B981]"
+                          aria-hidden="true"
+                        />
+                        <span>{t.contact.zaloCta}</span>
                         <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                       </MagneticButton>
                       <CopyUrlButton
@@ -567,14 +622,37 @@ export function PortfolioApp() {
                       />
                     </div>
 
-                    <dl className="mt-10 grid gap-6 border-t border-white/10 pt-6 sm:grid-cols-3">
+                    <dl className="mt-10 grid gap-5 border-t border-white/10 pt-6 sm:grid-cols-2 lg:grid-cols-4">
                       {t.contact.meta.map((item, idx) => (
-                        <div key={idx}>
+                        <div key={idx} className="min-w-0">
                           <dt className="font-mono text-xs text-[#8492A6]">
                             {item.label}
                           </dt>
-                          <dd className="mt-1 text-sm font-medium text-[#F3F6FA]">
-                            {item.value}
+                          <dd className="mt-1">
+                            {item.href ? (
+                              <a
+                                href={item.href}
+                                target={item.external ? "_blank" : undefined}
+                                rel={
+                                  item.external
+                                    ? "noopener noreferrer"
+                                    : undefined
+                                }
+                                className="inline-flex min-h-11 items-center gap-1 break-all font-mono text-xs font-medium text-[#F3F6FA] transition-colors hover:text-[#38BDF8]"
+                              >
+                                <span>{item.value}</span>
+                                {item.external && (
+                                  <ArrowUpRight
+                                    className="h-3.5 w-3.5 shrink-0"
+                                    aria-hidden="true"
+                                  />
+                                )}
+                              </a>
+                            ) : (
+                              <span className="inline-flex min-h-11 items-center text-sm font-medium text-[#F3F6FA]">
+                                {item.value}
+                              </span>
+                            )}
                           </dd>
                         </div>
                       ))}
@@ -607,6 +685,23 @@ export function PortfolioApp() {
                       : t.footer.effectsOffLabel}
                   </span>
                 </button>
+
+                <a
+                  href={t.emailHref}
+                  className="inline-flex min-h-11 items-center gap-1 break-all font-mono font-medium text-[#F3F6FA] transition-colors hover:text-[#38BDF8]"
+                >
+                  <span>{t.email}</span>
+                </a>
+
+                <a
+                  href={t.zaloHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center gap-1 font-mono font-medium text-[#F3F6FA] transition-colors hover:text-[#38BDF8]"
+                >
+                  <span>Zalo: {t.zaloDisplay}</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
 
                 <a
                   href={t.githubUrl}
