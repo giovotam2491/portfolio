@@ -148,7 +148,10 @@ export interface PortfolioContent {
         tech: string;
       }[];
       stackLabel: string;
-      stack: string[];
+      stackGroups: {
+        group: string;
+        items: string[];
+      }[];
     };
   };
   contact: {
@@ -338,7 +341,10 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
         ],
         chotmau: [
           "ChốtMẫu — Hệ thống duyệt maket PDF, khóa bản in & thu cọc VietQR cho xưởng in ấn.",
-          "Kỹ thuật: React 19 + Vite + pdfjs-dist + Three.js + Node.js + PostgreSQL + @payos/node + Docker/Caddy + Sentry.",
+          "  Frontend & Proofing : React 19, TypeScript 5.9, Vite 8 (Rolldown), pdfjs-dist, Three.js (WebGL), GSAP 3, HTML5 Canvas",
+          "  Backend & Database  : Node.js 26 (node:http), PostgreSQL 18, pg + pg-native (libpq), Node Streams, SQL Migrations, pg_dump, Python Verifier",
+          "  Security & Billing  : Argon2id/scrypt, TOTP 2FA (RFC 6238), HMAC-SHA256, Email OTP (SMTP/Resend), Cloudflare Turnstile, @payos/node",
+          "  Infra & QA          : Docker (Alpine), Docker Compose, Caddy 2 (Auto HTTPS/zstd), @sentry/node, node:test, Playwright E2E",
         ],
         contact: [
           "GitHub     : https://github.com/giovotam2491",
@@ -578,60 +584,94 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
         architectureSteps: [
           {
             step: "01",
-            title: "Giao diện duyệt",
-            short: "PDF.js & Three.js",
+            title: "Proof UI",
+            short: "PDF.js & WebGL",
             detail:
-              "Khách mở link trực tiếp trên trình duyệt, xem từng trang PDF tốc độ cao qua pdfjs-dist, chạm ghim tọa độ lỗi và kiểm tra bề mặt bằng Three.js.",
-            tech: "React 19 · Vite · pdfjs-dist · Three.js · GSAP",
+              "Khách mở link trực tiếp trên trình duyệt, xem từng trang PDF qua pdfjs-dist, vẽ ghim/chữ ký trên HTML5 Canvas, kết hợp bề mặt 3D Three.js (WebGL) và chuyển động GSAP 3.",
+            tech: "React 19 · Vite 8 (Rolldown) · pdfjs-dist · Three.js · GSAP 3 · HTML5 Canvas",
           },
           {
             step: "02",
-            title: "API & Xác thực",
-            short: "OTP & Turnstile",
+            title: "API & Bảo mật",
+            short: "Argon2id & 2FA",
             detail:
-              "Xác thực quyền sở hữu upload/đơn hàng, bảo vệ route công khai bằng Cloudflare Turnstile và cấp phiên duyệt qua OTP gọn nhẹ.",
-            tech: "Node.js · TypeScript · OTP · Cloudflare Turnstile",
+              "Máy chủ Node.js 26 (node:http) thuần kiểm soát quyền sở hữu, băm mật khẩu Argon2id/scrypt, phiên HMAC-SHA256, TOTP 2FA, Email OTP (TLS SMTP/Resend), Turnstile và Rate Limiting.",
+            tech: "Node.js 26 (node:http) · Argon2id / scrypt · TOTP 2FA · HMAC-SHA256 · Email OTP (SMTP/Resend) · Cloudflare Turnstile",
           },
           {
             step: "03",
-            title: "PostgreSQL & Stream",
-            short: "Khóa bản in & Stream",
+            title: "Dữ liệu & Stream",
+            short: "PG 18 & Streams",
             detail:
-              "Ghi nhận chữ ký tay khóa cứng revision trong transaction PostgreSQL và truyền tải tệp lớn qua Node Streams có kiểm soát backpressure.",
-            tech: "PostgreSQL (pg) · Node Streams · Backup Scripts",
+              "Lưu khóa bản in bằng transaction trên PostgreSQL 18 (pg & pg-native), migration SQL theo phiên bản, stream tệp lớn chống nghẽn, sao lưu pg_dump và đối soát snapshot bằng Python.",
+            tech: "PostgreSQL 18 · pg + pg-native · SQL Migrations · Node Streams · pg_dump · Python Verify",
           },
           {
             step: "04",
-            title: "payOS & Sentry",
-            short: "VietQR & Giám sát",
+            title: "Thanh toán & Lỗi",
+            short: "VietQR & Sentry",
             detail:
-              "Tạo link đặt cọc VietQR qua @payos/node, kiểm tra chữ ký webhook idempotent, xuất phiếu thu 0đ và đẩy lỗi runtime về Sentry.",
-            tech: "@payos/node · Webhook Verification · Sentry",
+              "Tạo link đặt cọc VietQR qua @payos/node, kiểm tra chữ ký webhook HMAC chống ghi nhận trùng, xuất phiếu thu 0đ và theo dõi ngoại lệ qua @sentry/node.",
+            tech: "@payos/node (VietQR) · Webhook HMAC Verification · 0 VND Receipts · @sentry/node",
           },
           {
             step: "05",
-            title: "Docker, Caddy & QA",
-            short: "Container & Tự động hóa",
+            title: "Hạ tầng & QA",
+            short: "Docker, Caddy & QA",
             detail:
-              "Đóng gói Docker Compose chạy sau Caddy reverse proxy tự động HTTPS, đi kèm kiểm thử API bằng node:test và E2E bằng Playwright.",
-            tech: "Docker Compose · Caddy HTTPS · node:test · Playwright",
+              "Đóng gói Docker (Alpine) + Docker Compose chạy sau Caddy 2 (tự động HTTPS, nén zstd/gzip), kèm kiểm thử API bằng node:test và trình duyệt Playwright E2E.",
+            tech: "Docker (Alpine) · Docker Compose · Caddy 2 (HTTPS/zstd) · node:test · Playwright E2E",
           },
         ],
-        stackLabel: "Công nghệ trong dự án",
-        stack: [
-          "React 19",
-          "TypeScript",
-          "Vite",
-          "Node.js",
-          "PostgreSQL",
-          "@payos/node",
-          "pdfjs-dist",
-          "Three.js",
-          "GSAP",
-          "Cloudflare Turnstile",
-          "Docker & Caddy",
-          "Sentry",
-          "Playwright & node:test",
+        stackLabel: "Công nghệ thực tế trong mã nguồn ChốtMẫu",
+        stackGroups: [
+          {
+            group: "Giao diện & Duyệt bản in",
+            items: [
+              "React 19",
+              "TypeScript 5.9",
+              "Vite 8 (Rolldown)",
+              "pdfjs-dist",
+              "Three.js (WebGL)",
+              "GSAP 3",
+              "HTML5 Canvas",
+            ],
+          },
+          {
+            group: "Backend & Cơ sở dữ liệu",
+            items: [
+              "Node.js 26 (node:http)",
+              "PostgreSQL 18",
+              "pg & pg-native (libpq)",
+              "Node Streams (Backpressure)",
+              "Versioned SQL Migrations",
+              "pg_dump Backups",
+              "Python Snapshot Verifier",
+            ],
+          },
+          {
+            group: "Bảo mật, Xác thực & Thanh toán",
+            items: [
+              "Argon2id / scrypt",
+              "TOTP 2FA (RFC 6238)",
+              "HMAC-SHA256 Sessions",
+              "Email OTP (TLS SMTP / Resend)",
+              "Cloudflare Turnstile",
+              "Rate Limiting",
+              "@payos/node (VietQR)",
+            ],
+          },
+          {
+            group: "Hạ tầng, Giám sát & Kiểm thử",
+            items: [
+              "Docker (Alpine)",
+              "Docker Compose",
+              "Caddy 2 (Auto HTTPS · zstd/gzip)",
+              "@sentry/node",
+              "node:test",
+              "Playwright E2E",
+            ],
+          },
         ],
       },
     },
@@ -821,7 +861,10 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
         ],
         chotmau: [
           "ChốtMẫu — Multi-page PDF proofing, revision lock & VietQR deposit SaaS for print studios.",
-          "Stack: React 19 + Vite + pdfjs-dist + Three.js + Node.js + PostgreSQL + @payos/node + Docker/Caddy + Sentry.",
+          "  Frontend & Proofing : React 19, TypeScript 5.9, Vite 8 (Rolldown), pdfjs-dist, Three.js (WebGL), GSAP 3, HTML5 Canvas",
+          "  Backend & Database  : Node.js 26 (node:http), PostgreSQL 18, pg + pg-native (libpq), Node Streams, SQL Migrations, pg_dump, Python Verifier",
+          "  Security & Billing  : Argon2id/scrypt, TOTP 2FA (RFC 6238), HMAC-SHA256, Email OTP (SMTP/Resend), Cloudflare Turnstile, @payos/node",
+          "  Infra & QA          : Docker (Alpine), Docker Compose, Caddy 2 (Auto HTTPS/zstd), @sentry/node, node:test, Playwright E2E",
         ],
         contact: [
           "GitHub   : https://github.com/giovotam2491",
@@ -1062,59 +1105,93 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
           {
             step: "01",
             title: "Proof UI",
-            short: "PDF.js & Three.js",
+            short: "PDF.js & WebGL",
             detail:
-              "Clients open a single share link to inspect multi-page PDFs rendered via pdfjs-dist, pin coordinate edits, and preview surfaces in Three.js.",
-            tech: "React 19 · Vite · pdfjs-dist · Three.js · GSAP",
+              "Clients inspect multi-page PDFs rendered via pdfjs-dist, annotate and hand-sign on HTML5 Canvas, and preview signage surfaces with Three.js (WebGL) and GSAP 3.",
+            tech: "React 19 · Vite 8 (Rolldown) · pdfjs-dist · Three.js · GSAP 3 · HTML5 Canvas",
           },
           {
             step: "02",
-            title: "API & Auth",
-            short: "OTP & Turnstile",
+            title: "API & Security",
+            short: "Argon2id & 2FA",
             detail:
-              "Node.js TypeScript endpoints enforce upload ownership checks, Cloudflare Turnstile bot defense, and clean OTP verification.",
-            tech: "Node.js · TypeScript · OTP · Cloudflare Turnstile",
+              "Native Node.js 26 (node:http) endpoints enforce ownership checks, Argon2id/scrypt hashing, HMAC-SHA256 sessions, TOTP 2FA, Email OTP (TLS SMTP/Resend), Turnstile, and rate limits.",
+            tech: "Node.js 26 (node:http) · Argon2id / scrypt · TOTP 2FA · HMAC-SHA256 · Email OTP (SMTP/Resend) · Cloudflare Turnstile",
           },
           {
             step: "03",
-            title: "PostgreSQL & Streams",
-            short: "Lock & Backpressure",
+            title: "Data & Streams",
+            short: "PG 18 & Streams",
             detail:
-              "Hand-drawn sign-off commits a locked print revision transactionally in PostgreSQL while large files stream with backpressure control.",
-            tech: "PostgreSQL (pg) · Node Streams · Backup Scripts",
+              "Transactional sign-off locks on PostgreSQL 18 (pg & pg-native), versioned SQL migrations, backpressure-safe Node file streams, pg_dump backups, and Python snapshot verification.",
+            tech: "PostgreSQL 18 · pg + pg-native · SQL Migrations · Node Streams · pg_dump · Python Verify",
           },
           {
             step: "04",
-            title: "payOS & Sentry",
-            short: "VietQR & Telemetry",
+            title: "Billing & Telemetry",
+            short: "VietQR & Sentry",
             detail:
-              "@payos/node issues VietQR deposit links, verifies webhook signatures idempotently, generates 0 VND receipts, and reports runtime faults to Sentry.",
-            tech: "@payos/node · Webhook Verification · Sentry",
+              "@payos/node issues VietQR deposit links, validates HMAC webhook signatures idempotently, generates 0 VND receipts, and ships runtime faults to @sentry/node.",
+            tech: "@payos/node (VietQR) · Webhook HMAC Verification · 0 VND Receipts · @sentry/node",
           },
           {
             step: "05",
-            title: "Docker, Caddy & QA",
-            short: "Container & Tests",
+            title: "Infra & QA",
+            short: "Docker, Caddy & QA",
             detail:
-              "Packaged with Docker Compose behind Caddy automatic HTTPS, guarded by native node:test API suites and Playwright E2E checks.",
-            tech: "Docker Compose · Caddy HTTPS · node:test · Playwright",
+              "Multi-stage Docker (Alpine) + Docker Compose behind Caddy 2 (auto HTTPS & zstd/gzip compression), backed by node:test API suites and Playwright E2E checks.",
+            tech: "Docker (Alpine) · Docker Compose · Caddy 2 (HTTPS/zstd) · node:test · Playwright E2E",
           },
         ],
-        stackLabel: "Project Stack",
-        stack: [
-          "React 19",
-          "TypeScript",
-          "Vite",
-          "Node.js",
-          "PostgreSQL",
-          "@payos/node",
-          "pdfjs-dist",
-          "Three.js",
-          "GSAP",
-          "Cloudflare Turnstile",
-          "Docker & Caddy",
-          "Sentry",
-          "Playwright & node:test",
+        stackLabel: "Verified Production Stack in ChốtMẫu",
+        stackGroups: [
+          {
+            group: "Frontend & Proofing",
+            items: [
+              "React 19",
+              "TypeScript 5.9",
+              "Vite 8 (Rolldown)",
+              "pdfjs-dist",
+              "Three.js (WebGL)",
+              "GSAP 3",
+              "HTML5 Canvas",
+            ],
+          },
+          {
+            group: "Backend & Database",
+            items: [
+              "Node.js 26 (node:http)",
+              "PostgreSQL 18",
+              "pg & pg-native (libpq)",
+              "Node Streams (Backpressure)",
+              "Versioned SQL Migrations",
+              "pg_dump Backups",
+              "Python Snapshot Verifier",
+            ],
+          },
+          {
+            group: "Security, Auth & Billing",
+            items: [
+              "Argon2id / scrypt",
+              "TOTP 2FA (RFC 6238)",
+              "HMAC-SHA256 Sessions",
+              "Email OTP (TLS SMTP / Resend)",
+              "Cloudflare Turnstile",
+              "Rate Limiting",
+              "@payos/node (VietQR)",
+            ],
+          },
+          {
+            group: "Infra, Telemetry & QA",
+            items: [
+              "Docker (Alpine)",
+              "Docker Compose",
+              "Caddy 2 (Auto HTTPS · zstd/gzip)",
+              "@sentry/node",
+              "node:test",
+              "Playwright E2E",
+            ],
+          },
         ],
       },
     },

@@ -181,18 +181,30 @@ export function FeaturedProject({ data }: FeaturedProjectProps) {
         </AnimatePresence>
       </div>
 
-      <div className="mt-6 border-t border-white/10 pt-4">
+      <div className="mt-6 border-t border-white/10 pt-5">
         <p className="font-mono text-[11px] uppercase tracking-wider text-[#647082]">
           {data.stackLabel}
         </p>
-        <div className="mt-2.5 flex flex-wrap gap-1.5">
-          {data.stack.map((tech) => (
-            <span
-              key={tech}
-              className="rounded border border-white/10 bg-[#141A24] px-2.5 py-1 font-mono text-[11px] text-[#9AA5B4]"
+        <div className="mt-3 grid gap-4 sm:grid-cols-2">
+          {data.stackGroups.map((group) => (
+            <div
+              key={group.group}
+              className="rounded-lg border border-white/10 bg-[#07090D]/60 p-3.5"
             >
-              {tech}
-            </span>
+              <p className="font-mono text-[11px] font-semibold text-[#38BDF8]">
+                {group.group}
+              </p>
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {group.items.map((tech) => (
+                  <span
+                    key={tech}
+                    className="rounded border border-white/10 bg-[#141A24] px-2 py-0.5 font-mono text-[11px] text-[#9AA5B4]"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </div>
           ))}
         </div>
       </div>
