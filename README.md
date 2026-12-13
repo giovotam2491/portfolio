@@ -1,8 +1,8 @@
 # Nguyễn Tấn Tài — Personal Portfolio
 
-Bilingual (`VI` / `EN`, defaulting to `VI`) light editorial personal profile built with Next.js 15 (App Router), React 19, TypeScript, and Tailwind CSS v4.
+Bilingual (`VI` / `EN`, defaulting to `VI`) interactive personal portfolio with Light/Dark themes, built with Next.js 15 (App Router), React 19, TypeScript, and Tailwind CSS v4.
 
-Highlights Nguyễn Tấn Tài's background, engineering principles, core full-stack & AI-native focus, selected production work (**ChốtMẫu**), and contact links.
+Includes an interactive personal bio terminal, `⌘K` / `Ctrl+K` command palette, audience perspective switcher, expandable engineering principles, focus-filtered tech stack explorer, and an interactive **ChốtMẫu** architecture flow tracer.
 
 ## Local Development
 

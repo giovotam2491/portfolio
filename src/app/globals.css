@@ -1,16 +1,43 @@
 @import "tailwindcss";
 
 :root {
+  color-scheme: light;
   --bg: #f9f8f5;
   --surface: #ffffff;
   --surface-muted: #f1efea;
+  --surface-elevated: #ffffff;
   --ink: #141517;
+  --ink-secondary: #2f3238;
   --ink-muted: #555860;
   --border: #e3e0d8;
+  --border-strong: #c8c3b8;
   --accent: #1858d6;
   --accent-hover: #1246ad;
   --accent-soft: #edf3ff;
+  --accent-border: rgba(24, 88, 214, 0.22);
   --status-open: #15803d;
+  --spotlight: rgba(24, 88, 214, 0.07);
+  --header-bg: rgba(249, 248, 245, 0.88);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0d0f12;
+  --surface: #14181f;
+  --surface-muted: #1b2029;
+  --surface-elevated: #1c222c;
+  --ink: #f1f3f7;
+  --ink-secondary: #cfd5df;
+  --ink-muted: #939cab;
+  --border: #252b36;
+  --border-strong: #394252;
+  --accent: #4c8dff;
+  --accent-hover: #6aa1ff;
+  --accent-soft: rgba(76, 141, 255, 0.14);
+  --accent-border: rgba(76, 141, 255, 0.3);
+  --status-open: #22c55e;
+  --spotlight: rgba(76, 141, 255, 0.14);
+  --header-bg: rgba(13, 15, 18, 0.86);
 }
 
 @theme inline {
@@ -24,6 +51,9 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease;
 }
 
 :focus-visible {
@@ -31,8 +61,28 @@ body {
   outline-offset: 2px;
 }
 
+.spotlight-surface {
+  position: relative;
+}
+
+.spotlight-glow {
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    var(--spotlight),
+    transparent 72%
+  );
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+.spotlight-surface[data-hovered="true"] .spotlight-glow {
+  opacity: 1;
+}
+
 .lift-card {
-  transition: border-color 180ms ease, background-color 180ms ease;
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease;
 }
 
 @keyframes hero-fade-up {
@@ -46,13 +96,59 @@ body {
   }
 }
 
+@keyframes modal-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pulse-ring {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 var(--accent-border);
+  }
+  50% {
+    box-shadow: 0 0 0 5px transparent;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
   }
 
   .hero-enter {
-    animation: hero-fade-up 420ms ease-out both;
+    animation: hero-fade-up 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .modal-enter {
+    animation: modal-fade-in 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .pulse-ring {
+    animation: pulse-ring 1.6s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .reveal-item {
+    transition:
+      opacity 420ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+  }
+
+  .reveal-item[data-visible="false"] {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  .reveal-item[data-visible="true"] {
+    opacity: 1;
+    transform: translateY(0);
   }
 
   .lift-card {

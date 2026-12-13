@@ -24,6 +24,8 @@ const SITE_TITLE = "Nguyễn Tấn Tài — Kỹ sư Sản phẩm Full-Stack & A
 const SITE_DESCRIPTION =
   "Trang giới thiệu cá nhân của Nguyễn Tấn Tài — Kỹ sư Sản phẩm Full-Stack & AI-Native tại TP. Hồ Chí Minh. Chuyên xây dựng ứng dụng web với Next.js, TypeScript, Node.js và PostgreSQL.";
 
+const THEME_INIT_SCRIPT = `(function(){try{if(localStorage.getItem("ntt-portfolio-theme")==="dark"){document.documentElement.dataset.theme="dark";}}catch(e){}})();`;
+
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
   title: SITE_TITLE,
@@ -54,8 +56,12 @@ export default function RootLayout({
     <html
       lang="vi"
       className={`${beVietnamPro.variable} ${jetbrainsMono.variable}`}
+      suppressHydrationWarning
     >
-      <body className="min-h-dvh bg-[#F9F8F5] text-[#141517] selection:bg-[#1858D6] selection:text-white">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
+      <body className="min-h-dvh bg-[var(--bg)] text-[var(--ink)] selection:bg-[var(--accent)] selection:text-white">
         {children}
       </body>
     </html>
