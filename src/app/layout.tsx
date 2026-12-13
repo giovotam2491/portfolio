@@ -55,6 +55,9 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+  other: {
+    "text-scale": "scale",
+  },
 };
 
 export default function RootLayout({

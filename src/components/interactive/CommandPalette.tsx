@@ -469,7 +469,7 @@ export function CommandPalette({
               className="max-h-[360px] overflow-y-auto p-2"
             >
               {orderedFiltered.length === 0 ? (
-                <p className="px-3 py-6 text-center text-xs text-ink-subtle">
+                <p className="px-3 py-6 text-center text-sm text-ink-muted">
                   {content.palette.empty}
                 </p>
               ) : (

@@ -70,10 +70,12 @@ export function InteractiveSkillLab({ data }: InteractiveSkillLabProps) {
       {/* Interactive Stack Explorer */}
       <div className="rounded-xl border border-line bg-[#0E1219]/90 p-5 sm:p-6">
         <div>
-          <h3 className="text-sm font-semibold text-ink">
+          <h3 className="text-lg font-semibold tracking-tight text-ink sm:text-xl">
             {data.labTitle}
           </h3>
-          <p className="mt-1 text-sm text-ink-muted">{data.labHint}</p>
+          <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">
+            {data.labHint}
+          </p>
         </div>
 
         {/* Category Tabs */}
@@ -98,7 +100,7 @@ export function InteractiveSkillLab({ data }: InteractiveSkillLabProps) {
                 tabIndex={active ? 0 : -1}
                 onClick={() => handleSelectCategory(category.id)}
                 onKeyDown={(e) => handleTabKeyDown(e, index)}
-                className={`relative min-h-11 cursor-pointer rounded-md px-3.5 text-xs font-medium transition-colors ${
+                className={`relative min-h-11 cursor-pointer rounded-md px-3.5 text-sm font-medium transition-colors ${
                   active
                     ? "text-[#07090D]"
                     : "text-ink-muted hover:text-ink"
@@ -136,7 +138,7 @@ export function InteractiveSkillLab({ data }: InteractiveSkillLabProps) {
                   whileTap={{ scale: 0.96 }}
                   aria-pressed={selected}
                   onClick={() => setSelectedToolName(tool.name)}
-                  className={`min-h-11 cursor-pointer rounded-md border px-3 font-mono text-xs transition-colors ${
+                  className={`min-h-11 cursor-pointer rounded-md border px-3 font-mono text-[0.8125rem] transition-colors sm:text-sm ${
                     selected
                       ? "border-[#38BDF8] bg-[#38BDF8]/12 font-semibold text-[#38BDF8]"
                       : "border-line bg-[#141A24] text-ink-muted hover:border-white/30 hover:text-ink"
@@ -162,7 +164,7 @@ export function InteractiveSkillLab({ data }: InteractiveSkillLabProps) {
                 transition={{ duration: 0.16 }}
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <p className="font-mono text-sm font-semibold text-[#38BDF8]">
+                  <p className="font-mono text-base font-semibold text-[#38BDF8]">
                     {activeTool.name}
                   </p>
                   <span className="rounded border border-line bg-[#141A24] px-2.5 py-1 font-mono text-xs text-ink-muted">

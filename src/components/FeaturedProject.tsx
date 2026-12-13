@@ -59,7 +59,7 @@ export function FeaturedProject({ data }: FeaturedProjectProps) {
           <h3 className="mt-4 text-2xl font-semibold tracking-tight text-ink">
             {data.name}
           </h3>
-          <p className="mt-1.5 text-sm font-medium text-ink">
+          <p className="mt-2 text-base font-medium leading-snug text-ink">
             {data.tagline}
           </p>
         </div>
@@ -86,7 +86,7 @@ export function FeaturedProject({ data }: FeaturedProjectProps) {
                 tabIndex={active ? 0 : -1}
                 onClick={() => setActiveTab(tab.id)}
                 onKeyDown={(e) => handleTabKeyDown(e, index)}
-                className={`relative min-h-11 flex-1 cursor-pointer rounded-md px-4 text-xs font-semibold transition-colors sm:flex-initial ${
+                className={`relative min-h-11 flex-1 cursor-pointer rounded-md px-4 text-sm font-semibold transition-colors sm:flex-initial ${
                   active
                     ? "text-[#07090D]"
                     : "text-ink-muted hover:text-ink"
@@ -122,7 +122,7 @@ export function FeaturedProject({ data }: FeaturedProjectProps) {
               exit={{ opacity: 0, y: -4 }}
               transition={{ duration: 0.16 }}
             >
-              <p className="max-w-[65ch] text-sm leading-[1.75] text-ink-muted">
+              <p className="max-w-[65ch] text-pretty text-base leading-[1.75] text-ink-muted">
                 {data.summary}
               </p>
 
@@ -131,7 +131,7 @@ export function FeaturedProject({ data }: FeaturedProjectProps) {
               <div className="mt-6 grid gap-5 border-t border-line pt-5 sm:grid-cols-3">
                 {data.highlights.map((item, idx) => (
                   <div key={idx}>
-                    <h4 className="text-sm font-semibold text-ink">
+                    <h4 className="text-base font-semibold leading-snug text-ink">
                       {item.title}
                     </h4>
                     <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">
@@ -150,7 +150,7 @@ export function FeaturedProject({ data }: FeaturedProjectProps) {
               transition={{ duration: 0.16 }}
               className="space-y-5"
             >
-              <p className="font-mono text-xs text-ink-muted">
+              <p className="text-sm leading-relaxed text-ink-muted">
                 {data.architectureHint}
               </p>
 
@@ -178,7 +178,7 @@ export function FeaturedProject({ data }: FeaturedProjectProps) {
                         {node.step}
                       </span>
                       <div className="mt-2">
-                        <p className="text-xs font-semibold text-ink">
+                        <p className="text-sm font-semibold leading-snug text-ink">
                           {node.title}
                         </p>
                         <p className="mt-0.5 font-mono text-xs text-ink-muted">
@@ -203,7 +203,7 @@ export function FeaturedProject({ data }: FeaturedProjectProps) {
                     transition={{ duration: 0.16 }}
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="font-mono text-xs font-semibold text-[#38BDF8]">
+                      <span className="font-mono text-sm font-semibold text-[#38BDF8]">
                         {currentStep.step} · {currentStep.title}
                       </span>
                       <span className="font-mono text-xs text-ink-muted">
@@ -225,7 +225,7 @@ export function FeaturedProject({ data }: FeaturedProjectProps) {
         {activeTab === "overview" && (
           <div className="mb-5">
             <p className="font-mono text-xs text-ink-subtle">{data.stackLabel}</p>
-            <p className="mt-2 font-mono text-xs leading-relaxed text-ink-muted">
+            <p className="mt-2 font-mono text-[0.8125rem] leading-relaxed text-ink-muted sm:text-sm">
               {data.stackSummary}
             </p>
           </div>
@@ -236,10 +236,10 @@ export function FeaturedProject({ data }: FeaturedProjectProps) {
             activeTab === "overview" ? "border-t border-line pt-4" : ""
           }`}
         >
-          <p className="font-mono text-xs text-ink-subtle">{data.demoNote}</p>
+          <p className="text-sm leading-relaxed text-ink-muted">{data.demoNote}</p>
           <a
             href="#contact"
-            className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-md border border-[#38BDF8]/50 bg-[#38BDF8]/10 px-4 text-xs font-semibold text-[#38BDF8] transition-colors hover:bg-[#38BDF8] hover:text-[#07090D]"
+            className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-md border border-[#38BDF8]/50 bg-[#38BDF8]/10 px-4 text-sm font-semibold text-[#38BDF8] transition-colors hover:bg-[#38BDF8] hover:text-[#07090D]"
           >
             <span>{data.walkthroughCta}</span>
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

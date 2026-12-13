@@ -15,10 +15,12 @@ export function InteractiveFlipPrinciples({
 }: InteractiveFlipPrinciplesProps) {
   return (
     <div className="mt-10 border-t border-line pt-8">
-      <h3 className="text-sm font-semibold text-ink">{title}</h3>
-      <p className="mt-1 text-xs text-ink-subtle">{hint}</p>
+      <h3 className="text-lg font-semibold tracking-tight text-ink sm:text-xl">
+        {title}
+      </h3>
+      <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">{hint}</p>
 
-      <div className="mt-4 grid gap-4 md:grid-cols-3">
+      <div className="mt-5 grid gap-4 md:grid-cols-3">
         {principles.map((item) => (
           <article
             key={item.id}

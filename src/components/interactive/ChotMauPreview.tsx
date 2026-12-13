@@ -137,7 +137,7 @@ export function ChotMauPreview({ preview }: ChotMauPreviewProps) {
                 tabIndex={active ? 0 : -1}
                 onClick={() => setActiveMode(id)}
                 onKeyDown={(event) => handleTabKeyDown(event, index)}
-                className={`inline-flex min-h-11 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-lg border px-3 text-xs font-semibold transition-colors sm:flex-initial ${
+                className={`inline-flex min-h-11 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-lg border px-3 text-[0.8125rem] font-semibold transition-colors sm:flex-initial sm:text-sm ${
                   active
                     ? "border-[#38BDF8]/60 bg-[#141A24] text-ink"
                     : "border-transparent bg-transparent text-ink-muted hover:border-line hover:text-ink"
@@ -187,7 +187,7 @@ export function ChotMauPreview({ preview }: ChotMauPreviewProps) {
                         type="button"
                         aria-pressed={selected}
                         onClick={() => handlePageChange(idx)}
-                        className={`inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-md border px-3 font-mono text-xs transition-colors ${
+                        className={`inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-md border px-3 font-mono text-[0.8125rem] transition-colors ${
                           selected
                             ? "border-[#38BDF8]/60 bg-[#38BDF8]/12 font-semibold text-[#38BDF8]"
                             : "border-line bg-[#0E1219] text-ink-muted hover:border-white/25 hover:text-ink"
@@ -209,7 +209,7 @@ export function ChotMauPreview({ preview }: ChotMauPreviewProps) {
                     <span>{preview.lockedBadge}</span>
                   </span>
                 ) : (
-                  <p className="text-xs text-ink-subtle">{preview.pinHint}</p>
+                  <p className="text-sm text-ink-muted">{preview.pinHint}</p>
                 )}
               </div>
 
@@ -239,7 +239,7 @@ export function ChotMauPreview({ preview }: ChotMauPreviewProps) {
                   </span>
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="tabular-nums">{currentPage.spec}</span>
-                    <span className="rounded border border-slate-400/70 bg-white px-1.5 py-0.5 text-[11px] font-semibold text-slate-800">
+                    <span className="rounded border border-slate-400/70 bg-white px-1.5 py-0.5 text-xs font-semibold text-slate-800">
                       {preview.zoomBadge}
                     </span>
                   </div>
@@ -251,7 +251,7 @@ export function ChotMauPreview({ preview }: ChotMauPreviewProps) {
                     <p className="font-display text-base font-bold tracking-tight text-white sm:text-lg">
                       {currentPage.headline}
                     </p>
-                    <p className="mt-1 text-xs text-slate-200">
+                    <p className="mt-1 text-sm text-slate-200">
                       {currentPage.subline}
                     </p>
                     <span className="mt-3 inline-block rounded border border-sky-400/40 bg-sky-400/10 px-2.5 py-0.5 font-mono text-xs font-semibold tabular-nums text-sky-300">
@@ -451,7 +451,7 @@ export function ChotMauPreview({ preview }: ChotMauPreviewProps) {
                     <button
                       type="button"
                       onClick={() => setIsLocked(false)}
-                      className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-md border border-line bg-[#0E1219] px-4 text-xs font-semibold text-ink transition-colors hover:border-[#38BDF8]/60"
+                      className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-md border border-line bg-[#0E1219] px-4 text-sm font-semibold text-ink transition-colors hover:border-[#38BDF8]/60"
                     >
                       <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>{preview.lockPanel.actionReset}</span>
@@ -542,7 +542,7 @@ export function ChotMauPreview({ preview }: ChotMauPreviewProps) {
 
                 <div
                   aria-live="polite"
-                  className="rounded border border-line bg-[#07090D] px-3 py-2 font-mono text-xs text-ink-muted"
+                  className="rounded border border-line bg-[#07090D] px-3 py-2 font-mono text-[0.8125rem] leading-relaxed text-ink-muted"
                 >
                   {isPaid
                     ? preview.paymentPanel.webhookPaid
@@ -552,7 +552,7 @@ export function ChotMauPreview({ preview }: ChotMauPreviewProps) {
                 <button
                   type="button"
                   onClick={() => setIsPaid((prev) => !prev)}
-                  className={`inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-md px-4 text-xs font-semibold transition-colors ${
+                  className={`inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-md px-4 text-sm font-semibold transition-colors ${
                     isPaid
                       ? "border border-line bg-[#0E1219] text-ink hover:border-[#38BDF8]/60"
                       : "bg-[#F3F6FA] text-[#07090D] hover:bg-[#38BDF8]"

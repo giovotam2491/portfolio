@@ -52,7 +52,7 @@ export function LucianSlideToLock({
     const rm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const TH = 52;
     const PAD = 4;
-    const DONE_W = 210;
+    const DONE_W = 224;
 
     function getMax(widthOverride?: number) {
       const w = widthOverride ?? (tr ? tr.offsetWidth : 280) ?? 280;

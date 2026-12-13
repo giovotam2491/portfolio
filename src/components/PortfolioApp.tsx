@@ -314,13 +314,13 @@ export function PortfolioApp({ initialLocale = "vi" }: PortfolioAppProps) {
                     <span>{t.hero.status}</span>
                   </p>
 
-                  <h1 className="hero-stagger mt-5 text-4xl font-semibold leading-[1.22] tracking-[-0.025em] text-ink sm:text-5xl lg:text-[3.25rem]">
+                  <h1 className="hero-stagger mt-5 text-balance text-4xl font-semibold leading-[1.22] tracking-[-0.025em] text-ink sm:text-5xl lg:text-[3.25rem]">
                     {t.hero.name}
                   </h1>
                   <p className="hero-stagger mt-4 max-w-[46ch] text-lg font-medium leading-snug text-ink sm:text-xl">
                     {t.hero.headline}
                   </p>
-                  <p className="hero-stagger mt-4 max-w-[60ch] text-base leading-[1.75] text-ink-muted">
+                  <p className="hero-stagger mt-4 max-w-[60ch] text-pretty text-base leading-[1.75] text-ink-muted">
                     {t.hero.bio}
                   </p>
 
@@ -356,7 +356,7 @@ export function PortfolioApp({ initialLocale = "vi" }: PortfolioAppProps) {
                         <LocalClock label={t.hero.idCard.localTimeLabel} />
                       </div>
 
-                      <h2 className="mt-4 text-sm font-semibold text-ink">
+                      <h2 className="mt-4 text-base font-semibold text-ink">
                         {t.hero.idCard.title}
                       </h2>
 
@@ -382,7 +382,7 @@ export function PortfolioApp({ initialLocale = "vi" }: PortfolioAppProps) {
                           <dd>
                             <a
                               href={t.emailHref}
-                              className="inline-flex min-h-11 items-center gap-1.5 break-all font-mono text-xs font-semibold text-[#38BDF8] hover:underline"
+                              className="inline-flex min-h-11 items-center gap-1.5 break-all font-mono text-sm font-semibold text-[#38BDF8] hover:underline"
                             >
                               <Mail
                                 className="h-3.5 w-3.5 shrink-0"
@@ -402,7 +402,7 @@ export function PortfolioApp({ initialLocale = "vi" }: PortfolioAppProps) {
                               href={t.zaloHref}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex min-h-11 items-center gap-1.5 font-mono text-xs font-semibold text-[#38BDF8] hover:underline"
+                              className="inline-flex min-h-11 items-center gap-1.5 font-mono text-sm font-semibold text-[#38BDF8] hover:underline"
                             >
                               <MessageCircle
                                 className="h-3.5 w-3.5 shrink-0"
@@ -426,7 +426,7 @@ export function PortfolioApp({ initialLocale = "vi" }: PortfolioAppProps) {
                               href={t.githubUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex min-h-11 items-center gap-1 break-all font-mono text-xs font-semibold text-[#38BDF8] hover:underline"
+                              className="inline-flex min-h-11 items-center gap-1 break-all font-mono text-sm font-semibold text-[#38BDF8] hover:underline"
                             >
                               <span>{t.githubHandle}</span>
                               <ArrowUpRight
@@ -455,7 +455,7 @@ export function PortfolioApp({ initialLocale = "vi" }: PortfolioAppProps) {
                     <p className="font-mono text-xs font-semibold text-[#38BDF8]">
                       {t.projects.index} · {t.projects.label}
                     </p>
-                    <h2 className="mt-2.5 text-2xl font-semibold tracking-tight text-ink sm:text-[1.75rem]">
+                    <h2 className="mt-2.5 text-balance text-2xl font-semibold tracking-tight text-ink sm:text-[1.75rem]">
                       {t.projects.title}
                     </h2>
                     <p className="mt-3 text-sm leading-relaxed text-ink-muted">
@@ -493,13 +493,13 @@ export function PortfolioApp({ initialLocale = "vi" }: PortfolioAppProps) {
                     <p className="font-mono text-xs font-semibold text-[#38BDF8]">
                       {t.about.index} · {t.about.label}
                     </p>
-                    <h2 className="mt-2.5 text-2xl font-semibold tracking-tight text-ink sm:text-[1.75rem]">
+                    <h2 className="mt-2.5 text-balance text-2xl font-semibold tracking-tight text-ink sm:text-[1.75rem]">
                       {t.about.title}
                     </h2>
                   </div>
 
                   <div className="min-w-0">
-                    <div className="max-w-[65ch] space-y-4 text-base leading-[1.75] text-ink-muted">
+                    <div className="max-w-[65ch] space-y-4 text-pretty text-base leading-[1.75] text-ink-muted">
                       {t.about.paragraphs.map((paragraph, idx) => (
                         <p key={idx}>{paragraph}</p>
                       ))}
@@ -523,7 +523,7 @@ export function PortfolioApp({ initialLocale = "vi" }: PortfolioAppProps) {
                     <p className="font-mono text-xs font-semibold text-[#38BDF8]">
                       {t.focus.index} · {t.focus.label}
                     </p>
-                    <h2 className="mt-2.5 text-2xl font-semibold tracking-tight text-ink sm:text-[1.75rem]">
+                    <h2 className="mt-2.5 text-balance text-2xl font-semibold tracking-tight text-ink sm:text-[1.75rem]">
                       {t.focus.title}
                     </h2>
                   </div>
@@ -543,7 +543,7 @@ export function PortfolioApp({ initialLocale = "vi" }: PortfolioAppProps) {
                     <p className="font-mono text-xs font-semibold text-[#38BDF8]">
                       {t.playground.index} · {t.playground.label}
                     </p>
-                    <h2 className="mt-2.5 text-2xl font-semibold tracking-tight text-ink sm:text-[1.75rem]">
+                    <h2 className="mt-2.5 text-balance text-2xl font-semibold tracking-tight text-ink sm:text-[1.75rem]">
                       {t.playground.title}
                     </h2>
                     <p className="mt-3 text-sm leading-relaxed text-ink-muted">
@@ -571,15 +571,15 @@ export function PortfolioApp({ initialLocale = "vi" }: PortfolioAppProps) {
                     <p className="font-mono text-xs font-semibold text-[#38BDF8]">
                       {t.contact.index} · {t.contact.label}
                     </p>
-                    <h2 className="mt-2.5 text-2xl font-semibold tracking-tight text-ink sm:text-[1.75rem]">
+                    <h2 className="mt-2.5 text-balance text-2xl font-semibold tracking-tight text-ink sm:text-[1.75rem]">
                       {t.contact.title}
                     </h2>
                   </div>
 
                   <div className="min-w-0">
-                    <div className="grid gap-8 lg:grid-cols-[1fr_236px] lg:items-start">
+                    <div className="grid gap-8 lg:grid-cols-[1fr_minmax(15rem,17rem)] lg:items-start">
                       <div className="min-w-0">
-                        <p className="max-w-[60ch] text-base leading-[1.75] text-ink">
+                        <p className="max-w-[60ch] text-pretty text-base leading-[1.75] text-ink">
                           {t.contact.body}
                         </p>
                         <p className="mt-3 max-w-[60ch] text-sm leading-relaxed text-ink-muted">
@@ -661,7 +661,7 @@ export function PortfolioApp({ initialLocale = "vi" }: PortfolioAppProps) {
                                     ? "noopener noreferrer"
                                     : undefined
                                 }
-                                className="inline-flex min-h-11 items-center gap-1 break-all font-mono text-xs font-medium text-ink transition-colors hover:text-[#38BDF8]"
+                                className="inline-flex min-h-11 items-center gap-1 break-all font-mono text-sm font-medium text-ink transition-colors hover:text-[#38BDF8]"
                               >
                                 <span>{item.value}</span>
                                 {item.external && (
@@ -687,14 +687,14 @@ export function PortfolioApp({ initialLocale = "vi" }: PortfolioAppProps) {
           </main>
 
           <footer className="no-print border-t border-line bg-[#07090D]/90 pb-24">
-            <div className="mx-auto flex max-w-[1080px] flex-col justify-between gap-4 px-5 py-8 text-xs text-ink-muted sm:flex-row sm:items-center sm:px-8">
+            <div className="mx-auto flex max-w-[1080px] flex-col justify-between gap-4 px-5 py-8 text-sm text-ink-muted sm:flex-row sm:items-center sm:px-8">
               <p className="font-medium text-ink">{t.footer.copyright}</p>
 
               <div className="flex flex-wrap items-center gap-4">
                 <button
                   type="button"
                   onClick={handleToggleEffects}
-                  className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-md border border-line bg-[#0E1219] px-3 font-mono text-xs text-ink-muted transition-colors hover:border-[#38BDF8]/40 hover:text-ink"
+                  className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-md border border-line bg-[#0E1219] px-3 font-mono text-[0.8125rem] text-ink-muted transition-colors hover:border-[#38BDF8]/40 hover:text-ink"
                 >
                   <SlidersHorizontal
                     className={`h-3.5 w-3.5 ${

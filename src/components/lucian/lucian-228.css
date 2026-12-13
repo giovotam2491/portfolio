@@ -67,21 +67,21 @@
 
 .u228-num {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 600;
   color: var(--ux-accent);
 }
 
 .u228-tag {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 0.75rem;
   color: var(--ux-ink-3);
 }
 
 .u228-title {
   margin-top: 12px;
   font-family: var(--font-display);
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 600;
   line-height: 1.375;
   color: var(--ux-ink);
@@ -89,7 +89,7 @@
 
 .u228-detail {
   margin-top: 10px;
-  font-size: 14px;
+  font-size: 0.875rem;
   line-height: 1.65;
   color: var(--ux-ink-2);
 }
