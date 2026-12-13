@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import type { PortfolioContent } from "@/lib/content";
-import { SpotlightTiltCard } from "./SpotlightTiltCard";
+import { LucianCursorBorderGrid } from "../lucian/LucianCursorBorderGrid";
 
 interface InteractiveSkillLabProps {
   data: PortfolioContent["focus"];
@@ -64,35 +64,8 @@ export function InteractiveSkillLab({ data }: InteractiveSkillLabProps) {
 
   return (
     <div className="space-y-8">
-      {/* 3 Core Focus Cards with flat spotlight (no tilt on dense text) */}
-      <div className="grid gap-4 md:grid-cols-3">
-        {data.areas.map((area) => (
-          <SpotlightTiltCard
-            key={area.number}
-            tilt={false}
-            className="h-full p-5 sm:p-6"
-          >
-            <div className="flex h-full flex-col justify-between">
-              <div>
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-xs font-semibold text-[#38BDF8]">
-                    {area.number}
-                  </span>
-                  <span className="font-mono text-xs text-ink-subtle">
-                    {area.tag}
-                  </span>
-                </div>
-                <h3 className="mt-3 text-base font-semibold leading-snug text-ink">
-                  {area.title}
-                </h3>
-                <p className="mt-2.5 text-sm leading-[1.65] text-ink-muted">
-                  {area.detail}
-                </p>
-              </div>
-            </div>
-          </SpotlightTiltCard>
-        ))}
-      </div>
+      {/* 3 Core Focus Cards with Lucian #228 shared cursor-lit borders */}
+      <LucianCursorBorderGrid ariaLabel={data.title} items={data.areas} />
 
       {/* Interactive Stack Explorer */}
       <div className="rounded-xl border border-line bg-[#0E1219]/90 p-5 sm:p-6">

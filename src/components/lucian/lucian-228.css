@@ -1,0 +1,95 @@
+/* Lucian UX/UI Prompt #228 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#228 */
+.u228 {
+  position: relative;
+  width: 100%;
+  height: auto;
+  padding: 0;
+  color: var(--ux-ink);
+  --x: -500px;
+  --y: -500px;
+  --o: 0;
+}
+
+.u228-gd {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .u228-gd {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.u228-c {
+  position: relative;
+  border-radius: 12px;
+  padding: 1.5px;
+  background: radial-gradient(
+      180px circle at var(--cx) var(--cy),
+      rgba(56, 189, 248, calc(var(--o) * 0.95)),
+      rgba(37, 99, 235, calc(var(--o) * 0.55)) 45%,
+      transparent 72%
+    ),
+    var(--ux-line-2);
+}
+
+.u228-in {
+  position: relative;
+  height: 100%;
+  border-radius: 10.5px;
+  background: radial-gradient(
+      240px circle at var(--cx) var(--cy),
+      rgba(56, 189, 248, calc(var(--o) * 0.12)),
+      transparent 60%
+    ),
+    #0e1219;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+@media (min-width: 640px) {
+  .u228-in {
+    padding: 24px;
+  }
+}
+
+.u228-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.u228-num {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ux-accent);
+}
+
+.u228-tag {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ux-ink-3);
+}
+
+.u228-title {
+  margin-top: 12px;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.375;
+  color: var(--ux-ink);
+}
+
+.u228-detail {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--ux-ink-2);
+}

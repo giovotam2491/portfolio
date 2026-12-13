@@ -15,6 +15,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { CONTENT, type Locale } from "@/lib/content";
+import { SITE_URL } from "@/lib/site";
 import { Header } from "./Header";
 import { FeaturedProject } from "./FeaturedProject";
 import { CopyUrlButton } from "./CopyUrlButton";
@@ -27,6 +28,7 @@ import { InteractiveFlipPrinciples } from "./interactive/InteractiveFlipPrincipl
 import { InteractiveSkillLab } from "./interactive/InteractiveSkillLab";
 import { FloatingDock } from "./interactive/FloatingDock";
 import { CommandPalette } from "./interactive/CommandPalette";
+import { LucianQrShareCard } from "./lucian/LucianQrShareCard";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -265,6 +267,7 @@ export function PortfolioApp({ initialLocale = "vi" }: PortfolioAppProps) {
   }, []);
 
   const t = CONTENT[locale];
+  const shareUrl = locale === "en" ? `${SITE_URL}/?lang=en` : SITE_URL;
 
   return (
     <MotionConfig reducedMotion="user">
@@ -574,59 +577,72 @@ export function PortfolioApp({ initialLocale = "vi" }: PortfolioAppProps) {
                   </div>
 
                   <div className="min-w-0">
-                    <p className="max-w-[60ch] text-base leading-[1.75] text-ink">
-                      {t.contact.body}
-                    </p>
-                    <p className="mt-3 max-w-[60ch] text-sm leading-relaxed text-ink-muted">
-                      {t.contact.note}
-                    </p>
+                    <div className="grid gap-8 lg:grid-cols-[1fr_236px] lg:items-start">
+                      <div className="min-w-0">
+                        <p className="max-w-[60ch] text-base leading-[1.75] text-ink">
+                          {t.contact.body}
+                        </p>
+                        <p className="mt-3 max-w-[60ch] text-sm leading-relaxed text-ink-muted">
+                          {t.contact.note}
+                        </p>
 
-                    <div className="no-print mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-                      <MagneticButton
-                        href={t.emailHref}
-                        className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-[#F3F6FA] px-5 text-sm font-semibold text-[#07090D] transition-colors hover:bg-[#38BDF8]"
-                      >
-                        <Mail className="h-4 w-4" aria-hidden="true" />
-                        <span>{t.contact.emailCta}</span>
-                      </MagneticButton>
-                      {locale === "en" ? (
-                        <MagneticButton
-                          href={t.githubUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md border border-line bg-[#0E1219] px-5 text-sm font-semibold text-ink transition-colors hover:border-[#38BDF8]/60"
-                        >
-                          <span>{t.contact.githubCta}</span>
-                          <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                        </MagneticButton>
-                      ) : (
-                        <MagneticButton
-                          href={t.zaloHref}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md border border-line bg-[#0E1219] px-5 text-sm font-semibold text-ink transition-colors hover:border-[#38BDF8]/60"
-                        >
-                          <MessageCircle
-                            className="h-4 w-4 text-[#10B981]"
-                            aria-hidden="true"
+                        <div className="no-print mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+                          <MagneticButton
+                            href={t.emailHref}
+                            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-[#F3F6FA] px-5 text-sm font-semibold text-[#07090D] transition-colors hover:bg-[#38BDF8]"
+                          >
+                            <Mail className="h-4 w-4" aria-hidden="true" />
+                            <span>{t.contact.emailCta}</span>
+                          </MagneticButton>
+                          {locale === "en" ? (
+                            <MagneticButton
+                              href={t.githubUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md border border-line bg-[#0E1219] px-5 text-sm font-semibold text-ink transition-colors hover:border-[#38BDF8]/60"
+                            >
+                              <span>{t.contact.githubCta}</span>
+                              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                            </MagneticButton>
+                          ) : (
+                            <MagneticButton
+                              href={t.zaloHref}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md border border-line bg-[#0E1219] px-5 text-sm font-semibold text-ink transition-colors hover:border-[#38BDF8]/60"
+                            >
+                              <MessageCircle
+                                className="h-4 w-4 text-[#10B981]"
+                                aria-hidden="true"
+                              />
+                              <span>{t.contact.zaloCta}</span>
+                              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                            </MagneticButton>
+                          )}
+                          <CopyUrlButton
+                            label={t.contact.copyCta}
+                            copiedLabel={t.contact.copiedCta}
+                            onCopy={handleCopyLink}
                           />
-                          <span>{t.contact.zaloCta}</span>
-                          <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                        </MagneticButton>
-                      )}
-                      <CopyUrlButton
-                        label={t.contact.copyCta}
+                          <button
+                            type="button"
+                            onClick={handlePrint}
+                            className="inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-md border border-line bg-[#0E1219] px-4 text-sm font-medium text-ink-muted transition-colors hover:border-[#38BDF8]/60 hover:text-ink"
+                          >
+                            <Printer className="h-4 w-4" aria-hidden="true" />
+                            <span>{t.contact.savePdfCta}</span>
+                          </button>
+                        </div>
+                      </div>
+
+                      <LucianQrShareCard
+                        url={shareUrl}
+                        title={t.contact.qrTitle}
+                        copyLabel={t.contact.copyCta}
                         copiedLabel={t.contact.copiedCta}
+                        qrAriaPrefix={t.contact.qrAriaPrefix}
                         onCopy={handleCopyLink}
                       />
-                      <button
-                        type="button"
-                        onClick={handlePrint}
-                        className="inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-md border border-line bg-[#0E1219] px-4 text-sm font-medium text-ink-muted transition-colors hover:border-[#38BDF8]/60 hover:text-ink"
-                      >
-                        <Printer className="h-4 w-4" aria-hidden="true" />
-                        <span>{t.contact.savePdfCta}</span>
-                      </button>
                     </div>
 
                     <dl className="mt-10 grid gap-5 border-t border-line pt-6 sm:grid-cols-2 lg:grid-cols-4">

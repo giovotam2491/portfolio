@@ -19,6 +19,7 @@ export interface PortfolioContent {
     githubLabel: string;
     primaryAria: string;
     langSwitcherAria: string;
+    quickSearchLabel: string;
   };
   hero: {
     status: string;
@@ -193,6 +194,8 @@ export interface PortfolioContent {
           detailLocked: string;
           actionLock: string;
           actionReset: string;
+          slideLabel: string;
+          slideDoneLabel: string;
         };
         paymentPanel: {
           orderCode: string;
@@ -222,6 +225,8 @@ export interface PortfolioContent {
     copyCta: string;
     copiedCta: string;
     savePdfCta: string;
+    qrTitle: string;
+    qrAriaPrefix: string;
     meta: {
       label: string;
       value: string;
@@ -284,6 +289,7 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
       githubLabel: "GitHub",
       primaryAria: "Điều hướng chính",
       langSwitcherAria: "Chuyển ngôn ngữ",
+      quickSearchLabel: "Tìm nhanh...",
     },
     hero: {
       status: "TP. Hồ Chí Minh · Sẵn sàng cho cơ hội mới & hợp tác",
@@ -800,6 +806,8 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
               "Bản in REV-03 đã đóng băng kèm mã băm đối chiếu, tự động khóa toàn bộ thao tác thêm ghim sửa mới.",
             actionLock: "Ký & khóa bản in REV-03",
             actionReset: "Mở lại trạng thái duyệt",
+            slideLabel: "Trượt để khóa REV-03",
+            slideDoneLabel: "Đã khóa REV-03",
           },
           paymentPanel: {
             orderCode: "CM-2026-0418",
@@ -830,6 +838,8 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
       copyCta: "Sao chép link hồ sơ",
       copiedCta: "Đã sao chép link",
       savePdfCta: "Lưu PDF / In hồ sơ",
+      qrTitle: "Quét mở hồ sơ trên điện thoại",
+      qrAriaPrefix: "Mã QR mở hồ sơ",
       meta: [
         {
           label: "Email",
@@ -904,6 +914,7 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
       githubLabel: "GitHub",
       primaryAria: "Primary navigation",
       langSwitcherAria: "Language switcher",
+      quickSearchLabel: "Quick search...",
     },
     hero: {
       status: "Ho Chi Minh City · Open to roles & collaborations",
@@ -1420,6 +1431,8 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
               "Revision REV-03 is frozen with a verification hash, blocking any further edit pins.",
             actionLock: "Sign & lock REV-03",
             actionReset: "Reset review state",
+            slideLabel: "Slide to lock REV-03",
+            slideDoneLabel: "REV-03 Locked",
           },
           paymentPanel: {
             orderCode: "CM-2026-0418",
@@ -1450,6 +1463,8 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
       copyCta: "Copy Profile Link",
       copiedCta: "Profile Link Copied",
       savePdfCta: "Save as PDF",
+      qrTitle: "Scan to open on mobile",
+      qrAriaPrefix: "QR code for portfolio",
       meta: [
         {
           label: "Email",

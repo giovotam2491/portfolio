@@ -13,6 +13,7 @@ import {
 import { AnimatePresence, motion } from "motion/react";
 import type { PortfolioContent } from "@/lib/content";
 import { useHydratedReducedMotion } from "@/lib/useHydratedReducedMotion";
+import { LucianSlideToLock } from "../lucian/LucianSlideToLock";
 
 interface ChotMauPreviewProps {
   preview: PortfolioContent["projects"]["featured"]["preview"];
@@ -437,27 +438,25 @@ export function ChotMauPreview({ preview }: ChotMauPreviewProps) {
                   </div>
                 </div>
 
-                <div className="mt-4">
-                  <button
-                    type="button"
-                    onClick={() => setIsLocked((prev) => !prev)}
-                    className={`inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-md px-4 text-xs font-semibold transition-colors ${
-                      isLocked
-                        ? "border border-line bg-[#0E1219] text-ink hover:border-[#38BDF8]/60"
-                        : "bg-[#F3F6FA] text-[#07090D] hover:bg-[#38BDF8]"
-                    }`}
-                  >
-                    {isLocked ? (
+                <div className="mt-4 flex flex-wrap items-center gap-3">
+                  <LucianSlideToLock
+                    locked={isLocked}
+                    slideLabel={preview.lockPanel.slideLabel}
+                    doneLabel={preview.lockPanel.slideDoneLabel}
+                    ariaLabel={preview.lockPanel.slideLabel}
+                    liveDoneText={preview.lockPanel.statusLocked}
+                    onConfirm={() => setIsLocked(true)}
+                  />
+                  {isLocked && (
+                    <button
+                      type="button"
+                      onClick={() => setIsLocked(false)}
+                      className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-md border border-line bg-[#0E1219] px-4 text-xs font-semibold text-ink transition-colors hover:border-[#38BDF8]/60"
+                    >
                       <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-                    ) : (
-                      <Lock className="h-3.5 w-3.5" aria-hidden="true" />
-                    )}
-                    <span>
-                      {isLocked
-                        ? preview.lockPanel.actionReset
-                        : preview.lockPanel.actionLock}
-                    </span>
-                  </button>
+                      <span>{preview.lockPanel.actionReset}</span>
+                    </button>
+                  )}
                 </div>
               </div>
             </motion.div>

@@ -1,7 +1,8 @@
 "use client";
 
-import { ArrowUpRight, Command } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import type { Locale, PortfolioContent } from "@/lib/content";
+import { LucianCommandKButton } from "./lucian/LucianCommandKButton";
 
 interface HeaderProps {
   locale: Locale;
@@ -61,15 +62,11 @@ export function Header({
           </nav>
 
           <div className="flex shrink-0 items-center gap-2">
-            <button
-              type="button"
-              onClick={onOpenPalette}
-              aria-label={content.dock.command}
-              className="inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-1.5 rounded-md border border-line bg-[#0E1219] px-2.5 font-mono text-xs text-ink-muted transition-colors hover:border-[#38BDF8]/50 hover:text-[#38BDF8]"
-            >
-              <Command className="h-4 w-4" aria-hidden="true" />
-              <span className="hidden sm:inline">⌘K</span>
-            </button>
+            <LucianCommandKButton
+              label={content.nav.quickSearchLabel}
+              ariaLabel={content.dock.command}
+              onTrigger={onOpenPalette}
+            />
 
             <div
               role="group"
