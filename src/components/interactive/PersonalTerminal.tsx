@@ -143,9 +143,9 @@ export function PersonalTerminal({
   }
 
   return (
-    <div className="w-full max-w-full min-w-0 overflow-hidden rounded-xl border border-white/15 bg-[#0B0F16]">
+    <div className="w-full max-w-full min-w-0 overflow-hidden rounded-xl border border-line bg-[#0B0F16]">
       {/* Terminal Window Bar */}
-      <div className="flex items-center justify-between gap-3 border-b border-white/15 bg-[#121823] px-4 py-3">
+      <div className="flex items-center justify-between gap-3 border-b border-line bg-[#121823] px-4 py-3">
         <div className="flex items-center gap-2">
           <span
             className="h-2.5 w-2.5 rounded-full bg-white/20"
@@ -159,7 +159,7 @@ export function PersonalTerminal({
             className="h-2.5 w-2.5 rounded-full bg-[#10B981]/80"
             aria-hidden="true"
           />
-          <span className="ml-2 inline-flex items-center gap-1.5 font-mono text-xs text-[#C2CCD9]">
+          <span className="ml-2 inline-flex items-center gap-1.5 font-mono text-xs text-ink-muted">
             <TerminalIcon
               className="h-3.5 w-3.5 text-[#38BDF8]"
               aria-hidden="true"
@@ -172,7 +172,7 @@ export function PersonalTerminal({
           type="button"
           onClick={() => executeCommand("clear")}
           aria-label={data.clearLabel}
-          className="inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-1.5 rounded-md border border-white/15 bg-white/5 px-3 font-mono text-xs text-[#C2CCD9] transition-colors hover:border-[#38BDF8]/40 hover:text-[#F3F6FA]"
+          className="inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-1.5 rounded-md border border-line bg-white/5 px-3 font-mono text-xs text-ink-muted transition-colors hover:border-[#38BDF8]/40 hover:text-ink"
         >
           <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
           <span className="hidden sm:inline">{data.clearLabel}</span>
@@ -180,14 +180,14 @@ export function PersonalTerminal({
       </div>
 
       {/* Quick Command Chips: single horizontal scroll row on mobile */}
-      <div className="flex flex-nowrap gap-1.5 overflow-x-auto border-b border-white/15 bg-[#0E131D] px-4 py-2 sm:flex-wrap">
+      <div className="flex flex-nowrap gap-1.5 overflow-x-auto border-b border-line bg-[#0E131D] px-4 py-2 sm:flex-wrap">
         {data.quickCommands.map((cmd) => (
           <motion.button
             key={cmd}
             type="button"
             whileTap={{ scale: 0.95 }}
             onClick={() => executeCommand(cmd)}
-            className="min-h-11 shrink-0 cursor-pointer rounded-md border border-white/15 bg-[#141A24] px-3 font-mono text-xs text-[#C2CCD9] transition-colors hover:border-[#38BDF8]/50 hover:text-[#38BDF8]"
+            className="min-h-11 shrink-0 cursor-pointer rounded-md border border-line bg-[#141A24] px-3 font-mono text-xs text-ink-muted transition-colors hover:border-[#38BDF8]/50 hover:text-[#38BDF8]"
           >
             {cmd}
           </motion.button>
@@ -197,6 +197,9 @@ export function PersonalTerminal({
       {/* Output Log */}
       <div
         ref={logRef}
+        role="log"
+        tabIndex={0}
+        aria-label={data.title}
         aria-live="polite"
         className="max-h-[300px] min-h-[210px] space-y-3 overflow-y-auto px-4 py-4 font-mono text-xs leading-relaxed sm:px-5"
       >
@@ -210,15 +213,15 @@ export function PersonalTerminal({
           >
             {entry.command && (
               <p className="text-[#10B981]">
-                <span className="text-[#A3B1C4]">$ </span>
-                <span className="text-[#F3F6FA]">{entry.command}</span>
+                <span className="text-ink-subtle">$ </span>
+                <span className="text-ink">{entry.command}</span>
               </p>
             )}
             {entry.lines.map((line, idx) => (
               <p
                 key={`${entry.id}-${idx}`}
                 className={`whitespace-pre-wrap break-words ${
-                  entry.isError ? "text-amber-300" : "text-[#C2CCD9]"
+                  entry.isError ? "text-amber-300" : "text-ink-muted"
                 }`}
               >
                 {line}
@@ -244,7 +247,7 @@ export function PersonalTerminal({
           event.preventDefault();
           executeCommand(input);
         }}
-        className="flex items-center gap-2 border-t border-white/15 bg-[#0E131D] px-4 py-2 focus-within:ring-2 focus-within:ring-inset focus-within:ring-[#38BDF8] sm:px-5"
+        className="flex items-center gap-2 border-t border-line bg-[#0E131D] px-4 py-2 focus-within:ring-2 focus-within:ring-inset focus-within:ring-[#38BDF8] sm:px-5"
       >
         <span
           className="font-mono text-xs font-semibold text-[#10B981]"
@@ -262,7 +265,7 @@ export function PersonalTerminal({
           autoComplete="off"
           autoCapitalize="none"
           spellCheck={false}
-          className="min-h-11 min-w-0 flex-1 bg-transparent font-mono text-base text-[#F3F6FA] placeholder:text-[#A3B1C4] focus:outline-none sm:text-xs"
+          className="min-h-11 min-w-0 flex-1 bg-transparent font-mono text-base text-ink placeholder:text-ink-subtle focus:outline-none sm:text-xs"
         />
         <motion.button
           type="submit"

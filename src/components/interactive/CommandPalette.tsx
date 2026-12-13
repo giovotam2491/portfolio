@@ -9,6 +9,7 @@ import {
   Hash,
   Mail,
   MessageCircle,
+  Printer,
   Search,
   SlidersHorizontal,
   X,
@@ -24,6 +25,7 @@ interface CommandPaletteProps {
   onToggleEffects: () => void;
   onToggleLocale: () => void;
   onCopyLink: () => Promise<boolean>;
+  onPrintResume: () => void;
 }
 
 interface PaletteItem {
@@ -32,7 +34,15 @@ interface PaletteItem {
   label: string;
   hint?: string;
   onSelect: () => void;
-  icon: "section" | "lang" | "effects" | "copy" | "email" | "zalo" | "github";
+  icon:
+    | "section"
+    | "lang"
+    | "effects"
+    | "copy"
+    | "print"
+    | "email"
+    | "zalo"
+    | "github";
 }
 
 export function CommandPalette({
@@ -43,6 +53,7 @@ export function CommandPalette({
   onToggleEffects,
   onToggleLocale,
   onCopyLink,
+  onPrintResume,
 }: CommandPaletteProps) {
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
@@ -52,6 +63,11 @@ export function CommandPalette({
   const dialogRef = useRef<HTMLDivElement | null>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
   const copyTimerRef = useRef<number | null>(null);
+  const onCloseRef = useRef(onClose);
+
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
 
   useEffect(() => {
     if (!open) return;
@@ -75,13 +91,13 @@ export function CommandPalette({
     function handleGlobalKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
         event.preventDefault();
-        onClose();
+        onCloseRef.current();
         return;
       }
 
       if (event.key === "Tab" && dialogRef.current) {
         const focusables = dialogRef.current.querySelectorAll<HTMLElement>(
-          'button:not([disabled]), [href], input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          'button:not([disabled]):not([tabindex="-1"]), [href], input:not([disabled]), [tabindex]:not([tabindex="-1"])'
         );
         if (focusables.length === 0) return;
 
@@ -110,7 +126,7 @@ export function CommandPalette({
       window.removeEventListener("keydown", handleGlobalKeyDown);
       previousFocusRef.current?.focus();
     };
-  }, [open, onClose]);
+  }, [open]);
 
   const items = useMemo<PaletteItem[]>(() => {
     function jump(hash: string) {
@@ -211,6 +227,16 @@ export function CommandPalette({
         },
       },
       {
+        id: "act-print",
+        group: "actions",
+        label: content.palette.printResume,
+        icon: "print",
+        onSelect: () => {
+          onClose();
+          onPrintResume();
+        },
+      },
+      {
         id: "act-email",
         group: "actions",
         label: content.palette.sendEmail,
@@ -247,6 +273,7 @@ export function CommandPalette({
     effectsEnabled,
     onClose,
     onCopyLink,
+    onPrintResume,
     onToggleEffects,
     onToggleLocale,
   ]);
@@ -300,9 +327,11 @@ export function CommandPalette({
       return copied ? (
         <Check className="h-4 w-4 text-[#10B981]" aria-hidden="true" />
       ) : (
-        <Copy className="h-4 w-4 text-[#C2CCD9]" aria-hidden="true" />
+        <Copy className="h-4 w-4 text-ink-muted" aria-hidden="true" />
       );
     }
+    if (item.icon === "print")
+      return <Printer className="h-4 w-4 text-ink-muted" aria-hidden="true" />;
     if (item.icon === "email")
       return <Mail className="h-4 w-4 text-[#38BDF8]" aria-hidden="true" />;
     if (item.icon === "zalo")
@@ -316,18 +345,31 @@ export function CommandPalette({
       return (
         <ArrowUpRight className="h-4 w-4 text-[#38BDF8]" aria-hidden="true" />
       );
-    return <Hash className="h-4 w-4 text-[#A3B1C4]" aria-hidden="true" />;
+    return <Hash className="h-4 w-4 text-ink-subtle" aria-hidden="true" />;
   }
 
   const activeOptionId = orderedFiltered[activeIndex]
     ? `palette-opt-${orderedFiltered[activeIndex].id}`
     : undefined;
 
-  function renderGroup(groupLabel: string, groupItems: PaletteItem[]) {
+  useEffect(() => {
+    if (!open || !activeOptionId) return;
+    document.getElementById(activeOptionId)?.scrollIntoView({ block: "nearest" });
+  }, [open, activeOptionId]);
+
+  function renderGroup(
+    groupKey: "sections" | "actions",
+    groupLabel: string,
+    groupItems: PaletteItem[]
+  ) {
     if (groupItems.length === 0) return null;
+    const labelId = `palette-group-${groupKey}`;
     return (
-      <div className="py-1">
-        <p className="px-3 py-1 font-mono text-xs font-medium text-[#A3B1C4]">
+      <div role="group" aria-labelledby={labelId} className="py-1">
+        <p
+          id={labelId}
+          className="px-3 py-1 font-mono text-xs font-medium text-ink-subtle"
+        >
           {groupLabel}
         </p>
         <div className="space-y-1">
@@ -340,14 +382,15 @@ export function CommandPalette({
                 id={`palette-opt-${item.id}`}
                 type="button"
                 role="option"
+                tabIndex={-1}
                 aria-selected={active}
                 onMouseEnter={() => setActiveIndex(flatIdx)}
                 onFocus={() => setActiveIndex(flatIdx)}
                 onClick={item.onSelect}
                 className={`flex min-h-11 w-full cursor-pointer items-center justify-between gap-3 rounded-lg px-3 py-2 text-left text-sm transition-colors ${
                   active
-                    ? "bg-[#38BDF8]/12 text-[#F3F6FA]"
-                    : "text-[#C2CCD9] hover:bg-white/5 hover:text-[#F3F6FA]"
+                    ? "bg-[#38BDF8]/12 text-ink"
+                    : "text-ink-muted hover:bg-white/5 hover:text-ink"
                 }`}
               >
                 <span className="flex items-center gap-2.5">
@@ -355,7 +398,7 @@ export function CommandPalette({
                   <span>{item.label}</span>
                 </span>
                 {item.hint && (
-                  <span className="font-mono text-xs text-[#A3B1C4]">
+                  <span className="font-mono text-xs text-ink-subtle">
                     {item.hint}
                   </span>
                 )}
@@ -379,7 +422,7 @@ export function CommandPalette({
           exit={{ opacity: 0 }}
           transition={{ duration: 0.16 }}
           onClick={onClose}
-          className="fixed inset-0 z-50 flex items-start justify-center bg-black/70 px-4 pt-16 backdrop-blur-sm sm:pt-24"
+          className="no-print fixed inset-0 z-50 flex items-start justify-center bg-black/70 px-4 pt-16 backdrop-blur-sm sm:pt-24"
         >
           <motion.div
             ref={dialogRef}
@@ -388,9 +431,9 @@ export function CommandPalette({
             exit={{ opacity: 0, scale: 0.96, y: -8 }}
             transition={{ duration: 0.18 }}
             onClick={(event) => event.stopPropagation()}
-            className="w-full max-w-lg overflow-hidden rounded-xl border border-white/15 bg-[#0E1219] shadow-2xl shadow-black/70"
+            className="w-full max-w-lg overflow-hidden rounded-xl border border-line bg-[#0E1219] shadow-2xl shadow-black/70"
           >
-            <div className="flex items-center gap-2.5 border-b border-white/15 px-4 py-2.5 focus-within:ring-2 focus-within:ring-inset focus-within:ring-[#38BDF8]">
+            <div className="flex items-center gap-2.5 border-b border-line px-4 py-2.5 focus-within:ring-2 focus-within:ring-inset focus-within:ring-[#38BDF8]">
               <Search
                 className="h-4 w-4 shrink-0 text-[#38BDF8]"
                 aria-hidden="true"
@@ -407,13 +450,13 @@ export function CommandPalette({
                 onKeyDown={handleInputKeyDown}
                 placeholder={content.palette.placeholder}
                 aria-label={content.palette.placeholder}
-                className="min-h-11 min-w-0 flex-1 bg-transparent text-base text-[#F3F6FA] placeholder:text-[#A3B1C4] focus:outline-none sm:text-sm"
+                className="min-h-11 min-w-0 flex-1 bg-transparent text-base text-ink placeholder:text-ink-subtle focus:outline-none sm:text-sm"
               />
               <button
                 type="button"
                 onClick={onClose}
                 aria-label={content.palette.closeLabel}
-                className="inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-md border border-white/15 bg-white/5 text-[#C2CCD9] hover:text-[#F3F6FA]"
+                className="inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-md border border-line bg-white/5 text-ink-muted hover:text-ink"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -426,13 +469,17 @@ export function CommandPalette({
               className="max-h-[360px] overflow-y-auto p-2"
             >
               {orderedFiltered.length === 0 ? (
-                <p className="px-3 py-6 text-center text-xs text-[#A3B1C4]">
+                <p className="px-3 py-6 text-center text-xs text-ink-subtle">
                   {content.palette.empty}
                 </p>
               ) : (
                 <>
-                  {renderGroup(content.palette.sectionsGroup, sections)}
-                  {renderGroup(content.palette.actionsGroup, actions)}
+                  {renderGroup(
+                    "sections",
+                    content.palette.sectionsGroup,
+                    sections
+                  )}
+                  {renderGroup("actions", content.palette.actionsGroup, actions)}
                 </>
               )}
             </div>

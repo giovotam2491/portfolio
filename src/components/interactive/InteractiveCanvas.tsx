@@ -253,12 +253,16 @@ export function InteractiveCanvas({ enabled }: InteractiveCanvasProps) {
       }
     }
 
-    applySize(true);
-    startLoop();
+    if (!motionQuery.matches) {
+      applySize(true);
+      startLoop();
+    }
 
+    const rootEl = document.documentElement;
     window.addEventListener("resize", onResize);
     window.addEventListener("pointermove", onPointerMove, { passive: true });
-    window.addEventListener("pointerleave", onPointerInactive);
+    rootEl.addEventListener("pointerleave", onPointerInactive);
+    window.addEventListener("blur", onPointerInactive);
     window.addEventListener("pointerup", onPointerInactive);
     window.addEventListener("pointercancel", onPointerInactive);
     window.addEventListener("pointerdown", onPointerDown, { passive: true });
@@ -269,7 +273,8 @@ export function InteractiveCanvas({ enabled }: InteractiveCanvasProps) {
       stopLoop();
       window.removeEventListener("resize", onResize);
       window.removeEventListener("pointermove", onPointerMove);
-      window.removeEventListener("pointerleave", onPointerInactive);
+      rootEl.removeEventListener("pointerleave", onPointerInactive);
+      window.removeEventListener("blur", onPointerInactive);
       window.removeEventListener("pointerup", onPointerInactive);
       window.removeEventListener("pointercancel", onPointerInactive);
       window.removeEventListener("pointerdown", onPointerDown);

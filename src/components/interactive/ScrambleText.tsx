@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useReducedMotion } from "motion/react";
+import { useHydratedReducedMotion } from "@/lib/useHydratedReducedMotion";
 
 interface ScrambleTextProps {
   text: string;
@@ -13,7 +13,7 @@ const GLYPHS =
 const PRESERVED = /[\s·.,\-–—&()]/;
 
 export function ScrambleText({ text, className = "" }: ScrambleTextProps) {
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useHydratedReducedMotion();
   const [display, setDisplay] = useState(text);
   const rafRef = useRef<number>(0);
 

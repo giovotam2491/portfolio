@@ -1,7 +1,8 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { motion, useMotionValue, useReducedMotion, useSpring } from "motion/react";
+import { motion, useMotionValue, useSpring } from "motion/react";
+import { useHydratedReducedMotion } from "@/lib/useHydratedReducedMotion";
 
 interface MagneticButtonProps {
   href?: string;
@@ -24,7 +25,7 @@ export function MagneticButton({
   children,
   ariaLabel,
 }: MagneticButtonProps) {
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useHydratedReducedMotion();
   const rawX = useMotionValue(0);
   const rawY = useMotionValue(0);
 

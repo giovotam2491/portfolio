@@ -2,6 +2,7 @@ export type Locale = "vi" | "en";
 
 export interface PortfolioContent {
   skipToContent: string;
+  pageTitle: string;
   brandName: string;
   email: string;
   emailHref: string;
@@ -47,14 +48,11 @@ export interface PortfolioContent {
     paragraphs: string[];
     principlesTitle: string;
     principlesHint: string;
-    flipHint: string;
-    backHint: string;
     principles: {
       id: string;
       index: string;
       title: string;
       summary: string;
-      backLabel: string;
       detail: string;
       proofTag: string;
     }[];
@@ -155,6 +153,9 @@ export interface PortfolioContent {
         };
         pagesLabel: string;
         pinHint: string;
+        pinPrefix: string;
+        lockedBadge: string;
+        zoomBadge: string;
         resolvedLabel: string;
         pendingLabel: string;
         pages: {
@@ -177,10 +178,14 @@ export interface PortfolioContent {
           }[];
         }[];
         lockPanel: {
+          versionLabel: string;
+          integrityLabel: string;
+          snapshotLabel: string;
           version: string;
           hash: string;
           timestamp: string;
           signatureLabel: string;
+          signaturePrompt: string;
           signerName: string;
           statusPending: string;
           statusLocked: string;
@@ -216,6 +221,7 @@ export interface PortfolioContent {
     githubCta: string;
     copyCta: string;
     copiedCta: string;
+    savePdfCta: string;
     meta: {
       label: string;
       value: string;
@@ -243,6 +249,7 @@ export interface PortfolioContent {
     switchLang: string;
     copyLink: string;
     copiedLink: string;
+    printResume: string;
     sendEmail: string;
     openZalo: string;
     openGithub: string;
@@ -260,6 +267,7 @@ export interface PortfolioContent {
 export const CONTENT: Record<Locale, PortfolioContent> = {
   vi: {
     skipToContent: "Chuyển tới nội dung chính",
+    pageTitle: "Nguyễn Tấn Tài — Kỹ sư Sản phẩm Full-Stack & AI-Native",
     brandName: "Nguyễn Tấn Tài",
     email: "tainguyen6909@gmail.com",
     emailHref: "mailto:tainguyen6909@gmail.com",
@@ -312,16 +320,13 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
         "Tôi ưu tiên đồng hành dài hạn ở vị trí Full-Stack / Product Engineer (Remote hoặc làm việc trực tiếp), đồng thời nhận hợp tác xây dựng MVP từ đầu hoặc gia cố các codebase sẵn có.",
       ],
       principlesTitle: "Cách tôi làm việc",
-      principlesHint: "Chạm từng thẻ để xem thực tế áp dụng.",
-      flipHint: "Chạm để lật",
-      backHint: "Chạm để quay lại",
+      principlesHint: "3 nguyên tắc vận hành cốt lõi trong mọi dự án",
       principles: [
         {
           id: "data-first",
           index: "01",
           title: "Dữ liệu & bảo mật đi trước giao diện",
-          summary: "Khóa chặt schema, giao dịch và quyền sở hữu ngay từ đầu.",
-          backLabel: "Thực tế áp dụng",
+          summary: "Khóa chặt schema, giao dịch và quyền sở hữu ngay từ đầu",
           detail:
             "Chốt ràng buộc bảng PostgreSQL, khóa trạng thái trong transaction, cô lập bí mật phía server và kiểm tra quyền sở hữu ở mọi route trước khi nối UI.",
           proofTag: "PostgreSQL · RLS · Server Secrets",
@@ -330,8 +335,7 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
           id: "handover",
           index: "02",
           title: "Mã nguồn rõ ràng, dễ bàn giao",
-          summary: "TypeScript chặt chẽ kèm test tự động để team dễ tiếp quản.",
-          backLabel: "Thực tế áp dụng",
+          summary: "TypeScript chặt chẽ kèm test tự động để team dễ tiếp quản",
           detail:
             "Tách lớp module độc lập, không dùng kiểu any lỏng lẻo và viết sẵn bộ kiểm thử API (node:test) cùng luồng trình duyệt (Playwright) trước khi bàn giao.",
           proofTag: "TypeScript · node:test · Playwright",
@@ -340,8 +344,7 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
           id: "ai-rigor",
           index: "03",
           title: "Tốc độ từ AI, kiểm chứng bằng kỹ thuật",
-          summary: "Dùng AI tăng tốc lát cắt, tự tay kiểm duyệt kiến trúc.",
-          backLabel: "Thực tế áp dụng",
+          summary: "Dùng AI tăng tốc lát cắt, tự tay kiểm duyệt kiến trúc",
           detail:
             "Khai thác AI cho các lát cắt tính năng lặp lại, đồng thời rà soát thủ công hiệu năng truy vấn, race condition thanh toán và tương thích di động.",
           proofTag: "AI-Native · Architecture Audit",
@@ -455,7 +458,7 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
       ],
       labTitle: "Khám phá bộ công nghệ",
       labHint:
-        "Chọn nhóm và bấm từng công nghệ để xem cách tôi áp dụng thực tế.",
+        "Chọn nhóm và bấm từng công nghệ để xem cách tôi áp dụng thực tế",
       categories: [
         {
           id: "frontend",
@@ -700,7 +703,7 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
         demoNote:
           "Mã nguồn riêng tư · Sẵn sàng demo trực tiếp qua Email hoặc Zalo",
         preview: {
-          badge: "Mô phỏng tương tác",
+          badge: "Xem trước tương tác",
           url: "chotmau.vn/proof/bhm-0418",
           tablistLabel: "Chế độ xem thử ChốtMẫu",
           tabs: {
@@ -709,7 +712,10 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
             payment: "3. Thu cọc VietQR",
           },
           pagesLabel: "Trang maket",
-          pinHint: "Chạm từng ghim trên bản vẽ để xem ghi chú sửa theo tọa độ.",
+          pinHint: "Chạm từng ghim trên bản vẽ để xem ghi chú sửa theo tọa độ",
+          pinPrefix: "Ghim #",
+          lockedBadge: "Đã khóa REV-03 · Chỉ đọc",
+          zoomBadge: "100% · CMYK",
           resolvedLabel: "Đã xử lý",
           pendingLabel: "Chờ xác nhận",
           pages: [
@@ -725,9 +731,9 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
                 {
                   id: "p1-1",
                   number: "1",
-                  x: 28,
-                  y: 36,
-                  coords: "X 28% · Y 36%",
+                  x: 18,
+                  y: 24,
+                  coords: "X 18% · Y 24%",
                   note: "Đổi mã màu nền sang xanh navy #0F172A cho nổi chữ trắng",
                   author: "Khách hàng · Anh Minh",
                   resolved: true,
@@ -735,9 +741,9 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
                 {
                   id: "p1-2",
                   number: "2",
-                  x: 70,
-                  y: 64,
-                  coords: "X 70% · Y 64%",
+                  x: 82,
+                  y: 76,
+                  coords: "X 82% · Y 76%",
                   note: "Tăng cỡ chữ số hotline thêm 15% để dễ đọc từ ngoài đường",
                   author: "Thiết kế xưởng · Đã cập nhật v3",
                   resolved: false,
@@ -756,9 +762,9 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
                 {
                   id: "p2-1",
                   number: "1",
-                  x: 34,
-                  y: 44,
-                  coords: "X 34% · Y 44%",
+                  x: 20,
+                  y: 24,
+                  coords: "X 20% · Y 24%",
                   note: "Canh giữa logo so với viền mica chừa lề 30 mm",
                   author: "Khách hàng · Anh Minh",
                   resolved: true,
@@ -766,9 +772,9 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
                 {
                   id: "p2-2",
                   number: "2",
-                  x: 66,
-                  y: 60,
-                  coords: "X 66% · Y 60%",
+                  x: 80,
+                  y: 76,
+                  coords: "X 80% · Y 76%",
                   note: "Xác nhận thông số led hắt sáng 6500K trước khi xuất file CNC",
                   author: "Kỹ thuật xưởng · Chờ chốt",
                   resolved: false,
@@ -777,10 +783,14 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
             },
           ],
           lockPanel: {
+            versionLabel: "Phiên bản",
+            integrityLabel: "Mã kiểm tra",
+            snapshotLabel: "Thời điểm",
             version: "REV-03",
             hash: "SHA-256: 9f4c…e21a",
             timestamp: "19:20 GMT+7",
             signatureLabel: "Chữ ký khách hàng trên Canvas",
+            signaturePrompt: "Chưa ký — bấm nút bên dưới để chốt bản in",
             signerName: "Trần Quang Minh",
             statusPending: "Bản vẽ đang mở duyệt (REV-03)",
             statusLocked: "Đã khóa bản in không thể chỉnh sửa",
@@ -788,7 +798,7 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
               "Khi khách bấm ký duyệt, hệ thống ghi khóa trạng thái bằng transaction PostgreSQL để xưởng xuống máy đúng phiên bản.",
             detailLocked:
               "Bản in REV-03 đã đóng băng kèm mã băm đối chiếu, tự động khóa toàn bộ thao tác thêm ghim sửa mới.",
-            actionLock: "Thử ký & khóa bản in",
+            actionLock: "Ký & khóa bản in REV-03",
             actionReset: "Mở lại trạng thái duyệt",
           },
           paymentPanel: {
@@ -796,13 +806,13 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
             amount: "3.500.000 đ",
             depositNote: "Cọc 50% sản xuất sau khi chốt bản vẽ REV-03",
             providerLabel: "payOS VietQR · Webhook HMAC",
-            qrCaption: "VietQR · payOS (Preview)",
+            qrCaption: "VietQR · payOS",
             statusPending: "Đang chờ chuyển khoản cọc",
             statusPaid: "Đã ghi nhận cọc (Idempotent)",
             webhookPending: "webhook: chờ sự kiện PAID · chữ ký HMAC-SHA256",
             webhookPaid:
               "webhook: 200 OK · đối soát CM-2026-0418 · chống ghi trùng",
-            actionSimulate: "Mô phỏng webhook đã cọc",
+            actionSimulate: "Giả lập webhook đã cọc",
             actionReset: "Đặt lại trạng thái chờ",
           },
         },
@@ -819,6 +829,7 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
       githubCta: "Mở GitHub",
       copyCta: "Sao chép link hồ sơ",
       copiedCta: "Đã sao chép link",
+      savePdfCta: "Lưu PDF / In hồ sơ",
       meta: [
         {
           label: "Email",
@@ -853,13 +864,14 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
     palette: {
       title: "Bảng điều khiển nhanh",
       placeholder: "Tìm mục hoặc hành động",
-      empty: "Không có kết quả phù hợp.",
+      empty: "Không có kết quả phù hợp",
       closeLabel: "Đóng",
       effectsOn: "Hiệu ứng nền tương tác: Đang bật (bấm để tắt)",
       effectsOff: "Hiệu ứng nền tương tác: Đang tắt (bấm để bật)",
       switchLang: "Chuyển ngôn ngữ sang English (EN)",
       copyLink: "Sao chép liên kết hồ sơ",
       copiedLink: "Đã sao chép liên kết",
+      printResume: "Lưu PDF / In hồ sơ",
       sendEmail: "Gửi Email (tainguyen6909@gmail.com)",
       openZalo: "Nhắn Zalo (0789 997 444)",
       openGithub: "Mở GitHub (github.com/giovotam2491)",
@@ -875,6 +887,7 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
   },
   en: {
     skipToContent: "Skip to main content",
+    pageTitle: "Nguyen Tan Tai — Full-Stack & AI-Native Product Engineer",
     brandName: "Nguyen Tan Tai",
     email: "tainguyen6909@gmail.com",
     emailHref: "mailto:tainguyen6909@gmail.com",
@@ -927,16 +940,13 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
         "I'm open to long-term Full-Stack / Product Engineer roles (Remote or on-site) as well as focused engagements to ship new MVPs or stabilize existing codebases.",
       ],
       principlesTitle: "How I work",
-      principlesHint: "Tap any card to see how I apply it in practice.",
-      flipHint: "Tap to flip",
-      backHint: "Tap to flip back",
+      principlesHint: "Three core operating principles applied across projects",
       principles: [
         {
           id: "data-first",
           index: "01",
           title: "Data & security before UI wiring",
-          summary: "Lock down schema, transactions, and ownership boundaries first.",
-          backLabel: "In practice",
+          summary: "Lock down schema, transactions, and ownership boundaries first",
           detail:
             "Model PostgreSQL foreign keys and state locks inside transactions, keep keys strictly server-only, and enforce resource ownership checks on every endpoint before building UI.",
           proofTag: "PostgreSQL · RLS · Server Secrets",
@@ -945,8 +955,7 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
           id: "handover",
           index: "02",
           title: "Handover-ready TypeScript & automated checks",
-          summary: "Strict typing and automated tests built for maintainability.",
-          backLabel: "In practice",
+          summary: "Strict typing and automated tests built for maintainability",
           detail:
             "Organize focused typed modules without loose escapes and ship native API suites (node:test) alongside end-to-end Playwright specs so teams inherit clean code.",
           proofTag: "TypeScript · node:test · Playwright",
@@ -955,8 +964,7 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
           id: "ai-rigor",
           index: "03",
           title: "AI-assisted speed paired with manual verification",
-          summary: "Move fast with AI slices while auditing architecture by hand.",
-          backLabel: "In practice",
+          summary: "Move fast with AI slices while auditing architecture by hand",
           detail:
             "Accelerate repetitive feature slices with AI while personally auditing query performance, webhook race conditions, and mobile touch behavior.",
           proofTag: "AI-Native · Architecture Audit",
@@ -1070,7 +1078,7 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
       ],
       labTitle: "Interactive Stack Explorer",
       labHint:
-        "Pick a category and tap any tool to see how I apply it in production.",
+        "Pick a category and tap any tool to see how I apply it in production",
       categories: [
         {
           id: "frontend",
@@ -1315,7 +1323,7 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
         demoNote:
           "Private production codebase · Live walkthrough available via Email or Zalo",
         preview: {
-          badge: "Interactive preview",
+          badge: "Interactive walkthrough",
           url: "chotmau.vn/proof/bhm-0418",
           tablistLabel: "ChốtMẫu interactive workflow preview",
           tabs: {
@@ -1324,7 +1332,10 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
             payment: "3. VietQR Deposit",
           },
           pagesLabel: "Proof sheet",
-          pinHint: "Tap any pin on the proof sheet to inspect coordinate notes.",
+          pinHint: "Tap any pin on the proof sheet to inspect coordinate notes",
+          pinPrefix: "Pin #",
+          lockedBadge: "REV-03 Locked · Read-only",
+          zoomBadge: "100% · CMYK",
           resolvedLabel: "Resolved",
           pendingLabel: "Awaiting confirm",
           pages: [
@@ -1340,9 +1351,9 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
                 {
                   id: "p1-1",
                   number: "1",
-                  x: 28,
-                  y: 36,
-                  coords: "X 28% · Y 36%",
+                  x: 18,
+                  y: 24,
+                  coords: "X 18% · Y 24%",
                   note: "Switch background to deep navy #0F172A for crisp white text contrast",
                   author: "Client · Mr. Minh",
                   resolved: true,
@@ -1350,9 +1361,9 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
                 {
                   id: "p1-2",
                   number: "2",
-                  x: 70,
-                  y: 64,
-                  coords: "X 70% · Y 64%",
+                  x: 82,
+                  y: 76,
+                  coords: "X 82% · Y 76%",
                   note: "Increase hotline font size by 15% for street-level legibility",
                   author: "Studio Designer · Updated v3",
                   resolved: false,
@@ -1371,9 +1382,9 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
                 {
                   id: "p2-1",
                   number: "1",
-                  x: 34,
-                  y: 44,
-                  coords: "X 34% · Y 44%",
+                  x: 20,
+                  y: 24,
+                  coords: "X 20% · Y 24%",
                   note: "Center the emblem with a 30 mm safe margin from the frame edge",
                   author: "Client · Mr. Minh",
                   resolved: true,
@@ -1381,9 +1392,9 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
                 {
                   id: "p2-2",
                   number: "2",
-                  x: 66,
-                  y: 60,
-                  coords: "X 66% · Y 60%",
+                  x: 80,
+                  y: 76,
+                  coords: "X 80% · Y 76%",
                   note: "Confirm 6500K LED backlight spec prior to exporting CNC cut paths",
                   author: "Production Lead · Pending sign-off",
                   resolved: false,
@@ -1392,10 +1403,14 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
             },
           ],
           lockPanel: {
+            versionLabel: "Revision",
+            integrityLabel: "Integrity",
+            snapshotLabel: "Snapshot",
             version: "REV-03",
             hash: "SHA-256: 9f4c…e21a",
             timestamp: "19:20 GMT+7",
             signatureLabel: "Client HTML5 Canvas signature",
+            signaturePrompt: "Unsigned — tap below to lock final proof",
             signerName: "Tran Quang Minh",
             statusPending: "Open for client review (REV-03)",
             statusLocked: "Final print version locked",
@@ -1403,7 +1418,7 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
               "Signing off writes a transactional PostgreSQL lock so the print floor produces only the approved file.",
             detailLocked:
               "Revision REV-03 is frozen with a verification hash, blocking any further edit pins.",
-            actionLock: "Simulate sign-off & lock",
+            actionLock: "Sign & lock REV-03",
             actionReset: "Reset review state",
           },
           paymentPanel: {
@@ -1411,13 +1426,13 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
             amount: "3,500,000 VND",
             depositNote: "50% production deposit after REV-03 approval",
             providerLabel: "payOS VietQR · HMAC Webhook",
-            qrCaption: "VietQR · payOS (Preview)",
+            qrCaption: "VietQR · payOS",
             statusPending: "Awaiting QR deposit transfer",
             statusPaid: "Deposit reconciled (Idempotent)",
             webhookPending: "webhook: awaiting PAID event · HMAC-SHA256 guard",
             webhookPaid:
               "webhook: 200 OK · reconciled CM-2026-0418 · duplicate-safe",
-            actionSimulate: "Simulate paid webhook",
+            actionSimulate: "Trigger paid webhook",
             actionReset: "Reset to pending",
           },
         },
@@ -1434,6 +1449,7 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
       githubCta: "Open GitHub",
       copyCta: "Copy Profile Link",
       copiedCta: "Profile Link Copied",
+      savePdfCta: "Save as PDF",
       meta: [
         {
           label: "Email",
@@ -1468,13 +1484,14 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
     palette: {
       title: "Quick Command Palette",
       placeholder: "Jump to section or action",
-      empty: "No matching commands.",
+      empty: "No matching commands",
       closeLabel: "Close",
       effectsOn: "Interactive canvas background: On (tap to disable)",
       effectsOff: "Interactive canvas background: Off (tap to enable)",
       switchLang: "Switch language to Tiếng Việt (VI)",
       copyLink: "Copy portfolio link",
       copiedLink: "Portfolio link copied",
+      printResume: "Save / Print Resume (PDF)",
       sendEmail: "Send Email (tainguyen6909@gmail.com)",
       openZalo: "Chat on Zalo (0789 997 444)",
       openGithub: "Open GitHub (github.com/giovotam2491)",

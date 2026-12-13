@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     siteName: "Nguyễn Tấn Tài",
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
   },
@@ -67,7 +67,7 @@ export default function RootLayout({
       lang="vi"
       className={`dark ${plusJakartaSans.variable} ${spaceGrotesk.variable} ${ibmPlexMono.variable}`}
     >
-      <body className="min-h-dvh bg-[#07090D] text-[#F3F6FA] selection:bg-[#38BDF8] selection:text-[#07090D]">
+      <body className="min-h-dvh bg-[#07090D] text-ink selection:bg-[#38BDF8] selection:text-[#07090D]">
         {children}
       </body>
     </html>

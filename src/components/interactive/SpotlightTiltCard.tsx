@@ -5,10 +5,10 @@ import {
   motion,
   useMotionTemplate,
   useMotionValue,
-  useReducedMotion,
   useSpring,
   useTransform,
 } from "motion/react";
+import { useHydratedReducedMotion } from "@/lib/useHydratedReducedMotion";
 
 interface SpotlightTiltCardProps {
   children: ReactNode;
@@ -23,7 +23,7 @@ export function SpotlightTiltCard({
   maxTilt = 6,
   tilt = true,
 }: SpotlightTiltCardProps) {
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useHydratedReducedMotion();
   const rectRef = useRef<DOMRect | null>(null);
 
   const normX = useMotionValue(0);
@@ -98,7 +98,7 @@ export function SpotlightTiltCard({
         onPointerLeave={resetCoords}
         onPointerCancel={resetCoords}
         style={applyTilt ? { rotateX, rotateY } : undefined}
-        className={`relative overflow-hidden rounded-xl border border-white/15 bg-[#0E1219]/90 transition-colors hover:border-[#38BDF8]/35 ${className}`}
+        className={`relative overflow-hidden rounded-xl border border-line bg-[#0E1219]/90 transition-colors hover:border-[#38BDF8]/35 ${className}`}
       >
         <motion.div
           aria-hidden="true"

@@ -78,14 +78,14 @@ export function InteractiveSkillLab({ data }: InteractiveSkillLabProps) {
                   <span className="font-mono text-xs font-semibold text-[#38BDF8]">
                     {area.number}
                   </span>
-                  <span className="font-mono text-xs text-[#A3B1C4]">
+                  <span className="font-mono text-xs text-ink-subtle">
                     {area.tag}
                   </span>
                 </div>
-                <h3 className="mt-3 text-base font-semibold leading-snug text-[#F3F6FA]">
+                <h3 className="mt-3 text-base font-semibold leading-snug text-ink">
                   {area.title}
                 </h3>
-                <p className="mt-2.5 text-sm leading-[1.65] text-[#C2CCD9]">
+                <p className="mt-2.5 text-sm leading-[1.65] text-ink-muted">
                   {area.detail}
                 </p>
               </div>
@@ -95,19 +95,19 @@ export function InteractiveSkillLab({ data }: InteractiveSkillLabProps) {
       </div>
 
       {/* Interactive Stack Explorer */}
-      <div className="rounded-xl border border-white/15 bg-[#0E1219]/90 p-5 sm:p-6">
+      <div className="rounded-xl border border-line bg-[#0E1219]/90 p-5 sm:p-6">
         <div>
-          <h3 className="text-sm font-semibold text-[#F3F6FA]">
+          <h3 className="text-sm font-semibold text-ink">
             {data.labTitle}
           </h3>
-          <p className="mt-1 text-sm text-[#C2CCD9]">{data.labHint}</p>
+          <p className="mt-1 text-sm text-ink-muted">{data.labHint}</p>
         </div>
 
         {/* Category Tabs */}
         <div
           role="tablist"
           aria-label={data.labTitle}
-          className="mt-5 flex flex-wrap gap-1.5 rounded-lg border border-white/15 bg-[#07090D] p-1"
+          className="mt-5 flex flex-wrap gap-1.5 rounded-lg border border-line bg-[#07090D] p-1"
         >
           {data.categories.map((category, index) => {
             const active = category.id === activeCategory.id;
@@ -121,14 +121,14 @@ export function InteractiveSkillLab({ data }: InteractiveSkillLabProps) {
                 role="tab"
                 id={`skill-tab-${category.id}`}
                 aria-selected={active}
-                aria-controls={`skill-panel-${category.id}`}
+                aria-controls={active ? `skill-panel-${category.id}` : undefined}
                 tabIndex={active ? 0 : -1}
                 onClick={() => handleSelectCategory(category.id)}
                 onKeyDown={(e) => handleTabKeyDown(e, index)}
                 className={`relative min-h-11 cursor-pointer rounded-md px-3.5 text-xs font-medium transition-colors ${
                   active
                     ? "text-[#07090D]"
-                    : "text-[#C2CCD9] hover:text-[#F3F6FA]"
+                    : "text-ink-muted hover:text-ink"
                 }`}
               >
                 {active && (
@@ -166,7 +166,7 @@ export function InteractiveSkillLab({ data }: InteractiveSkillLabProps) {
                   className={`min-h-11 cursor-pointer rounded-md border px-3 font-mono text-xs transition-colors ${
                     selected
                       ? "border-[#38BDF8] bg-[#38BDF8]/12 font-semibold text-[#38BDF8]"
-                      : "border-white/15 bg-[#141A24] text-[#C2CCD9] hover:border-white/30 hover:text-[#F3F6FA]"
+                      : "border-line bg-[#141A24] text-ink-muted hover:border-white/30 hover:text-ink"
                   }`}
                 >
                   {tool.name}
@@ -178,7 +178,7 @@ export function InteractiveSkillLab({ data }: InteractiveSkillLabProps) {
           {/* Active Tool Inspector */}
           <div
             aria-live="polite"
-            className="mt-5 rounded-lg border border-white/15 bg-[#07090D]/80 p-4 sm:p-5"
+            className="mt-5 rounded-lg border border-line bg-[#07090D]/80 p-4 sm:p-5"
           >
             <AnimatePresence mode="wait">
               <motion.div
@@ -192,11 +192,11 @@ export function InteractiveSkillLab({ data }: InteractiveSkillLabProps) {
                   <p className="font-mono text-sm font-semibold text-[#38BDF8]">
                     {activeTool.name}
                   </p>
-                  <span className="rounded border border-white/15 bg-[#141A24] px-2.5 py-1 font-mono text-xs text-[#10B981]">
+                  <span className="rounded border border-line bg-[#141A24] px-2.5 py-1 font-mono text-xs text-ink-muted">
                     {activeTool.context}
                   </span>
                 </div>
-                <p className="mt-2.5 text-sm leading-relaxed text-[#F3F6FA]">
+                <p className="mt-2.5 text-sm leading-relaxed text-ink">
                   {activeTool.summary}
                 </p>
               </motion.div>
