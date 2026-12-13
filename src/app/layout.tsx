@@ -1,19 +1,26 @@
 import type { Metadata, Viewport } from "next";
-import { Be_Vietnam_Pro, JetBrains_Mono } from "next/font/google";
+import { IBM_Plex_Mono, Plus_Jakarta_Sans, Space_Grotesk } from "next/font/google";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
-const beVietnamPro = Be_Vietnam_Pro({
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin", "vietnamese"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-be-vietnam-pro",
+  weight: ["500", "600", "700"],
+  variable: "--font-space-grotesk",
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ["latin", "vietnamese"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-plus-jakarta-sans",
+  display: "swap",
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
   subsets: ["latin", "vietnamese"],
   weight: ["400", "500", "600"],
-  variable: "--font-jetbrains-mono",
+  variable: "--font-ibm-plex-mono",
   display: "swap",
 });
 
@@ -60,7 +67,7 @@ export default function RootLayout({
   return (
     <html
       lang="vi"
-      className={`dark ${beVietnamPro.variable} ${jetbrainsMono.variable}`}
+      className={`dark ${plusJakartaSans.variable} ${spaceGrotesk.variable} ${ibmPlexMono.variable}`}
     >
       <body className="min-h-dvh bg-[#07090D] text-[#F3F6FA] selection:bg-[#38BDF8] selection:text-[#07090D]">
         {children}

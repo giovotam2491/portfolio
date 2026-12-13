@@ -27,15 +27,15 @@ export function FloatingDock({
 
   const links = [
     { id: "top", href: "#top", label: labels.home, Icon: Home },
+    { id: "projects", href: "#projects", label: labels.projects, Icon: Layers },
     { id: "about", href: "#about", label: labels.about, Icon: User },
+    { id: "focus", href: "#focus", label: labels.focus, Icon: Cpu },
     {
       id: "playground",
       href: "#playground",
       label: labels.playground,
       Icon: Terminal,
     },
-    { id: "focus", href: "#focus", label: labels.focus, Icon: Cpu },
-    { id: "projects", href: "#projects", label: labels.projects, Icon: Layers },
     { id: "contact", href: "#contact", label: labels.contact, Icon: Mail },
   ];
 
@@ -66,7 +66,7 @@ export function FloatingDock({
               className={`group relative inline-flex min-h-11 min-w-[38px] shrink-0 items-center justify-center rounded-xl transition-colors min-[375px]:min-w-11 ${
                 isActive
                   ? "text-[#07090D]"
-                  : "text-[#9AA5B4] hover:bg-white/5 hover:text-[#F3F6FA]"
+                  : "text-[#C2CCD9] hover:bg-white/5 hover:text-[#F3F6FA]"
               }`}
             >
               {isActive && (
@@ -78,7 +78,7 @@ export function FloatingDock({
                 />
               )}
               <Icon className="relative z-10 h-4 w-4" aria-hidden="true" />
-              <span className="pointer-events-none absolute -top-9 hidden whitespace-nowrap rounded border border-white/10 bg-[#141A24] px-2 py-1 font-mono text-xs text-[#F3F6FA] opacity-0 shadow-md transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 md:block">
+              <span className="pointer-events-none absolute -top-9 hidden whitespace-nowrap rounded border border-white/15 bg-[#141A24] px-2 py-1 font-mono text-xs text-[#F3F6FA] opacity-0 shadow-md transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 md:block">
                 {label}
               </span>
             </motion.a>
@@ -97,7 +97,7 @@ export function FloatingDock({
           className="group relative inline-flex min-h-11 min-w-[38px] shrink-0 cursor-pointer items-center justify-center rounded-xl text-[#38BDF8] transition-colors hover:bg-white/10 min-[375px]:min-w-11"
         >
           <Command className="h-4 w-4" aria-hidden="true" />
-          <span className="pointer-events-none absolute -top-9 hidden whitespace-nowrap rounded border border-white/10 bg-[#141A24] px-2 py-1 font-mono text-xs text-[#F3F6FA] opacity-0 shadow-md transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 md:block">
+          <span className="pointer-events-none absolute -top-9 hidden whitespace-nowrap rounded border border-white/15 bg-[#141A24] px-2 py-1 font-mono text-xs text-[#F3F6FA] opacity-0 shadow-md transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 md:block">
             {labels.command}
           </span>
         </motion.button>

@@ -6,17 +6,26 @@
   --surface: #0e1219;
   --surface-muted: #141a24;
   --ink: #f3f6fa;
-  --ink-muted: #9aa5b4;
-  --ink-subtle: #8492a6;
-  --border: rgba(255, 255, 255, 0.09);
+  --ink-muted: #c2ccd9;
+  --ink-subtle: #a3b1c4;
+  --border: rgba(255, 255, 255, 0.14);
   --accent: #38bdf8;
   --accent-solid: #2563eb;
   --signal: #10b981;
 }
 
+@media (prefers-contrast: more) {
+  :root {
+    --ink-muted: #dce5f0;
+    --ink-subtle: #c2ccd9;
+    --border: rgba(255, 255, 255, 0.28);
+  }
+}
+
 @theme inline {
-  --font-sans: var(--font-be-vietnam-pro), system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-sans: var(--font-plus-jakarta-sans), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-space-grotesk), var(--font-plus-jakarta-sans), system-ui, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -31,6 +40,27 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono,
+code,
+pre {
+  font-size-adjust: from-font;
+}
+
+@supports not (font-size-adjust: from-font) {
+  .font-mono,
+  code,
+  pre {
+    line-height: 1.55;
+  }
 }
 
 :focus-visible {

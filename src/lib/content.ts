@@ -141,11 +141,68 @@ export interface PortfolioContent {
         tech: string;
       }[];
       stackLabel: string;
+      stackSummary: string;
+      walkthroughCta: string;
       demoNote: string;
-      stackGroups: {
-        group: string;
-        items: string[];
-      }[];
+      preview: {
+        badge: string;
+        url: string;
+        tablistLabel: string;
+        tabs: {
+          pins: string;
+          lock: string;
+          payment: string;
+        };
+        pagesLabel: string;
+        pinHint: string;
+        resolvedLabel: string;
+        pendingLabel: string;
+        pages: {
+          id: string;
+          label: string;
+          sheetTitle: string;
+          spec: string;
+          headline: string;
+          subline: string;
+          hotline: string;
+          pins: {
+            id: string;
+            number: string;
+            x: number;
+            y: number;
+            coords: string;
+            note: string;
+            author: string;
+            resolved: boolean;
+          }[];
+        }[];
+        lockPanel: {
+          version: string;
+          hash: string;
+          timestamp: string;
+          signatureLabel: string;
+          signerName: string;
+          statusPending: string;
+          statusLocked: string;
+          detailPending: string;
+          detailLocked: string;
+          actionLock: string;
+          actionReset: string;
+        };
+        paymentPanel: {
+          orderCode: string;
+          amount: string;
+          depositNote: string;
+          providerLabel: string;
+          qrCaption: string;
+          statusPending: string;
+          statusPaid: string;
+          webhookPending: string;
+          webhookPaid: string;
+          actionSimulate: string;
+          actionReset: string;
+        };
+      };
     };
   };
   contact: {
@@ -226,8 +283,8 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
       headline:
         "Kỹ sư sản phẩm Full-Stack & AI-Native — biến ý tưởng và bản mẫu thành ứng dụng web vận hành bền vững.",
       bio: "Tôi trực tiếp thiết kế kiến trúc và viết mã xuyên suốt từ giao diện, API đến cơ sở dữ liệu bằng Next.js, TypeScript, Node.js và PostgreSQL.",
-      primaryCta: "Về tôi & Tư duy",
-      secondaryCta: "Thử Terminal",
+      primaryCta: "Xem dự án tiêu biểu",
+      secondaryCta: "Đặt lịch demo / Liên hệ",
       idCard: {
         badge: "Hồ sơ kỹ sư",
         title: "Thông số nhanh",
@@ -237,7 +294,7 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
           { label: "Vai trò", value: "Full-Stack & AI-Native Engineer" },
           { label: "Địa điểm", value: "TP. Hồ Chí Minh (GMT+7)" },
           { label: "Hợp tác", value: "Full-time Remote · Dự án sản phẩm" },
-          { label: "Công nghệ chính", value: "Next.js · TypeScript · PostgreSQL" },
+          { label: "Thế mạnh", value: "SaaS 0→1 · Gia cố mã AI · Thanh toán" },
           { label: "Ngôn ngữ", value: "Tiếng Việt · English" },
         ],
         emailLabel: "Email",
@@ -246,7 +303,7 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
       },
     },
     about: {
-      index: "01",
+      index: "02",
       label: "Về tôi",
       title: "Tôi là ai và đang tập trung vào điều gì",
       paragraphs: [
@@ -292,7 +349,7 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
       ],
     },
     playground: {
-      index: "02",
+      index: "04",
       label: "Tương tác",
       title: "Terminal cá nhân",
       subtitle:
@@ -378,22 +435,22 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
           number: "01",
           title: "Xây dựng SaaS & Web App từ 0 đến Production",
           detail:
-            "Tôi phụ trách trọn vẹn vòng đời phát triển một sản phẩm web: thiết kế kiến trúc Next.js App Router, React 19, TypeScript, API Node.js và cơ sở dữ liệu PostgreSQL hoặc Supabase cho đến lúc chạy thật.",
-          tag: "Next.js · TypeScript · PostgreSQL",
+            "Tôi phụ trách trọn vẹn vòng đời phát triển một sản phẩm web: thiết kế kiến trúc giao diện, API và cơ sở dữ liệu quan hệ từ bản đặc tả đầu tiên cho đến khi vận hành ổn định.",
+          tag: "0→1 Product Architecture",
         },
         {
           number: "02",
           title: "Chuẩn hóa & gia cố mã nguồn dựng bằng AI",
           detail:
-            "Tôi kiểm tra và tái cấu trúc các ứng dụng tạo nhanh từ Lovable, Bolt, Cursor hoặc Claude: rà soát bảo mật DB/RLS, vá lỗ hổng phân quyền API, xử lý race condition thanh toán, dọn sạch repo và cấu hình deploy ổn định.",
+            "Tôi kiểm tra và tái cấu trúc các ứng dụng tạo nhanh từ Lovable, Bolt, Cursor hoặc Claude: rà soát bảo mật DB/RLS, vá lỗ hổng phân quyền API, xử lý race condition thanh toán và chuẩn hóa deploy.",
           tag: "RLS Audit · Security · Refactor",
         },
         {
           number: "03",
           title: "Luồng nghiệp vụ phức tạp, thanh toán & vận hành",
           detail:
-            "Tôi xử lý các bài toán thực tế như đối soát webhook Stripe và payOS VietQR an toàn, stream tệp và PDF dung lượng lớn, xây công cụ quản trị nội bộ, đóng gói Docker/Caddy, giám sát Sentry và kiểm thử Playwright/node:test.",
-          tag: "Webhooks · Streams · Docker & QA",
+            "Tôi xây dựng luồng đối soát webhook thanh toán chống trùng lặp, xử lý stream tệp dung lượng lớn an toàn bộ nhớ, công cụ quản trị nội bộ, đóng gói container và bộ kiểm thử tự động.",
+          tag: "Webhooks · Streams · QA & Ops",
         },
       ],
       labTitle: "Khám phá bộ công nghệ",
@@ -559,7 +616,7 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
       ],
     },
     projects: {
-      index: "04",
+      index: "01",
       label: "Dự án",
       title: "Sản phẩm thực tế tiêu biểu",
       intro:
@@ -636,58 +693,119 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
             tech: "Docker (Alpine) · Docker Compose · Caddy 2 (HTTPS/zstd) · node:test · Playwright E2E",
           },
         ],
-        stackLabel: "Công nghệ thực tế trong mã nguồn ChốtMẫu",
+        stackLabel: "Nền tảng chính (xem chi tiết từng tầng ở tab Kiến trúc 5 bước)",
+        stackSummary:
+          "React 19 · Vite 8 · PDF.js / Three.js · Node.js 26 · PostgreSQL 18 · payOS VietQR · Docker & Caddy 2",
+        walkthroughCta: "Đặt lịch xem demo trực tiếp",
         demoNote:
           "Mã nguồn riêng tư · Sẵn sàng demo trực tiếp qua Email hoặc Zalo",
-        stackGroups: [
-          {
-            group: "Giao diện & Duyệt bản in",
-            items: [
-              "React 19",
-              "TypeScript 5.9",
-              "Vite 8 (Rolldown)",
-              "pdfjs-dist",
-              "Three.js (WebGL)",
-              "GSAP 3",
-              "HTML5 Canvas",
-            ],
+        preview: {
+          badge: "Mô phỏng tương tác",
+          url: "chotmau.vn/proof/bhm-0418",
+          tablistLabel: "Chế độ xem thử ChốtMẫu",
+          tabs: {
+            pins: "1. Ghim PDF",
+            lock: "2. Khóa bản in",
+            payment: "3. Thu cọc VietQR",
           },
-          {
-            group: "Backend & Cơ sở dữ liệu",
-            items: [
-              "Node.js 26 (node:http)",
-              "PostgreSQL 18",
-              "pg & pg-native (libpq)",
-              "Node Streams (Backpressure)",
-              "Versioned SQL Migrations",
-              "pg_dump Backups",
-              "Python Snapshot Verifier",
-            ],
+          pagesLabel: "Trang maket",
+          pinHint: "Chạm từng ghim trên bản vẽ để xem ghi chú sửa theo tọa độ.",
+          resolvedLabel: "Đã xử lý",
+          pendingLabel: "Chờ xác nhận",
+          pages: [
+            {
+              id: "page-1",
+              label: "Trang 1 · Mặt tiền",
+              sheetTitle: "Mặt tiền bảng hiệu Alu",
+              spec: "3200 × 1100 mm · CMYK 300dpi · Bleed 5 mm",
+              headline: "XƯỞNG IN MINH KHANG",
+              subline: "In UV · Hộp đèn LED · Cắt CNC lấy liền",
+              hotline: "0908 412 889",
+              pins: [
+                {
+                  id: "p1-1",
+                  number: "1",
+                  x: 28,
+                  y: 36,
+                  coords: "X 28% · Y 36%",
+                  note: "Đổi mã màu nền sang xanh navy #0F172A cho nổi chữ trắng",
+                  author: "Khách hàng · Anh Minh",
+                  resolved: true,
+                },
+                {
+                  id: "p1-2",
+                  number: "2",
+                  x: 70,
+                  y: 64,
+                  coords: "X 70% · Y 64%",
+                  note: "Tăng cỡ chữ số hotline thêm 15% để dễ đọc từ ngoài đường",
+                  author: "Thiết kế xưởng · Đã cập nhật v3",
+                  resolved: false,
+                },
+              ],
+            },
+            {
+              id: "page-2",
+              label: "Trang 2 · Hộp đèn",
+              sheetTitle: "Hông hộp đèn LED 2 mặt",
+              spec: "1200 × 600 mm · CMYK 300dpi · Mica 3 mm",
+              headline: "MINH KHANG SIGNAGE",
+              subline: "Thiết kế · Gia công · Lắp đặt tận nơi",
+              hotline: "0908 412 889",
+              pins: [
+                {
+                  id: "p2-1",
+                  number: "1",
+                  x: 34,
+                  y: 44,
+                  coords: "X 34% · Y 44%",
+                  note: "Canh giữa logo so với viền mica chừa lề 30 mm",
+                  author: "Khách hàng · Anh Minh",
+                  resolved: true,
+                },
+                {
+                  id: "p2-2",
+                  number: "2",
+                  x: 66,
+                  y: 60,
+                  coords: "X 66% · Y 60%",
+                  note: "Xác nhận thông số led hắt sáng 6500K trước khi xuất file CNC",
+                  author: "Kỹ thuật xưởng · Chờ chốt",
+                  resolved: false,
+                },
+              ],
+            },
+          ],
+          lockPanel: {
+            version: "REV-03",
+            hash: "SHA-256: 9f4c…e21a",
+            timestamp: "19:20 GMT+7",
+            signatureLabel: "Chữ ký khách hàng trên Canvas",
+            signerName: "Trần Quang Minh",
+            statusPending: "Bản vẽ đang mở duyệt (REV-03)",
+            statusLocked: "Đã khóa bản in không thể chỉnh sửa",
+            detailPending:
+              "Khi khách bấm ký duyệt, hệ thống ghi khóa trạng thái bằng transaction PostgreSQL để xưởng xuống máy đúng phiên bản.",
+            detailLocked:
+              "Bản in REV-03 đã đóng băng kèm mã băm đối chiếu, tự động khóa toàn bộ thao tác thêm ghim sửa mới.",
+            actionLock: "Thử ký & khóa bản in",
+            actionReset: "Mở lại trạng thái duyệt",
           },
-          {
-            group: "Bảo mật, Xác thực & Thanh toán",
-            items: [
-              "Argon2id / scrypt",
-              "TOTP 2FA (RFC 6238)",
-              "HMAC-SHA256 Sessions",
-              "Email OTP (TLS SMTP / Resend)",
-              "Cloudflare Turnstile",
-              "Rate Limiting",
-              "@payos/node (VietQR)",
-            ],
+          paymentPanel: {
+            orderCode: "CM-2026-0418",
+            amount: "3.500.000 đ",
+            depositNote: "Cọc 50% sản xuất sau khi chốt bản vẽ REV-03",
+            providerLabel: "payOS VietQR · Webhook HMAC",
+            qrCaption: "VietQR · payOS (Preview)",
+            statusPending: "Đang chờ chuyển khoản cọc",
+            statusPaid: "Đã ghi nhận cọc (Idempotent)",
+            webhookPending: "webhook: chờ sự kiện PAID · chữ ký HMAC-SHA256",
+            webhookPaid:
+              "webhook: 200 OK · đối soát CM-2026-0418 · chống ghi trùng",
+            actionSimulate: "Mô phỏng webhook đã cọc",
+            actionReset: "Đặt lại trạng thái chờ",
           },
-          {
-            group: "Hạ tầng, Giám sát & Kiểm thử",
-            items: [
-              "Docker (Alpine)",
-              "Docker Compose",
-              "Caddy 2 (Auto HTTPS · zstd/gzip)",
-              "@sentry/node",
-              "node:test",
-              "Playwright E2E",
-            ],
-          },
-        ],
+        },
       },
     },
     contact: {
@@ -780,8 +898,8 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
       headline:
         "Full-Stack & AI-Native Product Engineer — turning product ideas and prototypes into durable web software.",
       bio: "I design architecture and write code end-to-end across UI, APIs, and databases using Next.js, TypeScript, Node.js, and PostgreSQL.",
-      primaryCta: "About & Mindset",
-      secondaryCta: "Try Terminal",
+      primaryCta: "View Selected Work",
+      secondaryCta: "Book a Walkthrough",
       idCard: {
         badge: "Engineer profile",
         title: "Quick Telemetry",
@@ -791,7 +909,7 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
           { label: "Role", value: "Full-Stack & AI-Native Engineer" },
           { label: "Location", value: "Ho Chi Minh City (GMT+7)" },
           { label: "Availability", value: "Full-time Remote · Product Contracts" },
-          { label: "Core Stack", value: "Next.js · TypeScript · PostgreSQL" },
+          { label: "Specialty", value: "0→1 SaaS · AI Code Hardening · Billing" },
           { label: "Languages", value: "Vietnamese · English" },
         ],
         emailLabel: "Email",
@@ -800,7 +918,7 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
       },
     },
     about: {
-      index: "01",
+      index: "02",
       label: "About",
       title: "Who I am and what I focus on",
       paragraphs: [
@@ -846,7 +964,7 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
       ],
     },
     playground: {
-      index: "02",
+      index: "04",
       label: "Interactive",
       title: "Personal Terminal",
       subtitle:
@@ -932,8 +1050,8 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
           number: "01",
           title: "0-to-1 SaaS & Web Applications",
           detail:
-            "I take web products from early technical specs to live deployment using Next.js App Router, React 19, TypeScript, Node.js, and PostgreSQL or Supabase.",
-          tag: "Next.js · TypeScript · PostgreSQL",
+            "I take web products from early technical specs through frontend architecture, API design, and relational database modeling to reliable live deployment.",
+          tag: "0→1 Product Architecture",
         },
         {
           number: "02",
@@ -946,8 +1064,8 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
           number: "03",
           title: "Complex Workflows, Billing & Production Ops",
           detail:
-            "I build resilient Stripe and payOS VietQR webhook flows, streaming pipelines for large PDFs and media, internal admin tools, Docker/Caddy deployments, Sentry monitoring, and Playwright/node:test suites.",
-          tag: "Webhooks · Streams · Docker & QA",
+            "I build idempotent payment webhook reconciliation, backpressure-safe large file pipelines, internal admin tooling, containerized deployments, and automated release checks.",
+          tag: "Webhooks · Streams · QA & Ops",
         },
       ],
       labTitle: "Interactive Stack Explorer",
@@ -1113,7 +1231,7 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
       ],
     },
     projects: {
-      index: "04",
+      index: "01",
       label: "Selected Work",
       title: "Representative Production Work",
       intro:
@@ -1190,58 +1308,119 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
             tech: "Docker (Alpine) · Docker Compose · Caddy 2 (HTTPS/zstd) · node:test · Playwright E2E",
           },
         ],
-        stackLabel: "Verified Production Stack in ChốtMẫu",
+        stackLabel: "Core stack (inspect each layer in 5-Step Architecture)",
+        stackSummary:
+          "React 19 · Vite 8 · PDF.js / Three.js · Node.js 26 · PostgreSQL 18 · payOS VietQR · Docker & Caddy 2",
+        walkthroughCta: "Request live walkthrough",
         demoNote:
           "Private production codebase · Live walkthrough available via Email or Zalo",
-        stackGroups: [
-          {
-            group: "Frontend & Proofing",
-            items: [
-              "React 19",
-              "TypeScript 5.9",
-              "Vite 8 (Rolldown)",
-              "pdfjs-dist",
-              "Three.js (WebGL)",
-              "GSAP 3",
-              "HTML5 Canvas",
-            ],
+        preview: {
+          badge: "Interactive preview",
+          url: "chotmau.vn/proof/bhm-0418",
+          tablistLabel: "ChốtMẫu interactive workflow preview",
+          tabs: {
+            pins: "1. PDF Pins",
+            lock: "2. Print Lock",
+            payment: "3. VietQR Deposit",
           },
-          {
-            group: "Backend & Database",
-            items: [
-              "Node.js 26 (node:http)",
-              "PostgreSQL 18",
-              "pg & pg-native (libpq)",
-              "Node Streams (Backpressure)",
-              "Versioned SQL Migrations",
-              "pg_dump Backups",
-              "Python Snapshot Verifier",
-            ],
+          pagesLabel: "Proof sheet",
+          pinHint: "Tap any pin on the proof sheet to inspect coordinate notes.",
+          resolvedLabel: "Resolved",
+          pendingLabel: "Awaiting confirm",
+          pages: [
+            {
+              id: "page-1",
+              label: "Page 1 · Front Fascia",
+              sheetTitle: "Front Alu Signage Fascia",
+              spec: "3200 × 1100 mm · CMYK 300dpi · Bleed 5 mm",
+              headline: "MINH KHANG PRINT",
+              subline: "UV Print · LED Lightbox · Same-day CNC",
+              hotline: "0908 412 889",
+              pins: [
+                {
+                  id: "p1-1",
+                  number: "1",
+                  x: 28,
+                  y: 36,
+                  coords: "X 28% · Y 36%",
+                  note: "Switch background to deep navy #0F172A for crisp white text contrast",
+                  author: "Client · Mr. Minh",
+                  resolved: true,
+                },
+                {
+                  id: "p1-2",
+                  number: "2",
+                  x: 70,
+                  y: 64,
+                  coords: "X 70% · Y 64%",
+                  note: "Increase hotline font size by 15% for street-level legibility",
+                  author: "Studio Designer · Updated v3",
+                  resolved: false,
+                },
+              ],
+            },
+            {
+              id: "page-2",
+              label: "Page 2 · Side Box",
+              sheetTitle: "Double-Sided LED Lightbox",
+              spec: "1200 × 600 mm · CMYK 300dpi · Acrylic 3 mm",
+              headline: "MINH KHANG SIGNAGE",
+              subline: "Design · Fabrication · On-site Install",
+              hotline: "0908 412 889",
+              pins: [
+                {
+                  id: "p2-1",
+                  number: "1",
+                  x: 34,
+                  y: 44,
+                  coords: "X 34% · Y 44%",
+                  note: "Center the emblem with a 30 mm safe margin from the frame edge",
+                  author: "Client · Mr. Minh",
+                  resolved: true,
+                },
+                {
+                  id: "p2-2",
+                  number: "2",
+                  x: 66,
+                  y: 60,
+                  coords: "X 66% · Y 60%",
+                  note: "Confirm 6500K LED backlight spec prior to exporting CNC cut paths",
+                  author: "Production Lead · Pending sign-off",
+                  resolved: false,
+                },
+              ],
+            },
+          ],
+          lockPanel: {
+            version: "REV-03",
+            hash: "SHA-256: 9f4c…e21a",
+            timestamp: "19:20 GMT+7",
+            signatureLabel: "Client HTML5 Canvas signature",
+            signerName: "Tran Quang Minh",
+            statusPending: "Open for client review (REV-03)",
+            statusLocked: "Final print version locked",
+            detailPending:
+              "Signing off writes a transactional PostgreSQL lock so the print floor produces only the approved file.",
+            detailLocked:
+              "Revision REV-03 is frozen with a verification hash, blocking any further edit pins.",
+            actionLock: "Simulate sign-off & lock",
+            actionReset: "Reset review state",
           },
-          {
-            group: "Security, Auth & Billing",
-            items: [
-              "Argon2id / scrypt",
-              "TOTP 2FA (RFC 6238)",
-              "HMAC-SHA256 Sessions",
-              "Email OTP (TLS SMTP / Resend)",
-              "Cloudflare Turnstile",
-              "Rate Limiting",
-              "@payos/node (VietQR)",
-            ],
+          paymentPanel: {
+            orderCode: "CM-2026-0418",
+            amount: "3,500,000 VND",
+            depositNote: "50% production deposit after REV-03 approval",
+            providerLabel: "payOS VietQR · HMAC Webhook",
+            qrCaption: "VietQR · payOS (Preview)",
+            statusPending: "Awaiting QR deposit transfer",
+            statusPaid: "Deposit reconciled (Idempotent)",
+            webhookPending: "webhook: awaiting PAID event · HMAC-SHA256 guard",
+            webhookPaid:
+              "webhook: 200 OK · reconciled CM-2026-0418 · duplicate-safe",
+            actionSimulate: "Simulate paid webhook",
+            actionReset: "Reset to pending",
           },
-          {
-            group: "Infra, Telemetry & QA",
-            items: [
-              "Docker (Alpine)",
-              "Docker Compose",
-              "Caddy 2 (Auto HTTPS · zstd/gzip)",
-              "@sentry/node",
-              "node:test",
-              "Playwright E2E",
-            ],
-          },
-        ],
+        },
       },
     },
     contact: {

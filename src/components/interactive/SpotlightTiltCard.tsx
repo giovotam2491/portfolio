@@ -98,7 +98,7 @@ export function SpotlightTiltCard({
         onPointerLeave={resetCoords}
         onPointerCancel={resetCoords}
         style={applyTilt ? { rotateX, rotateY } : undefined}
-        className={`relative overflow-hidden rounded-xl border border-white/10 bg-[#0E1219]/90 transition-colors hover:border-[#38BDF8]/35 ${className}`}
+        className={`relative overflow-hidden rounded-xl border border-white/15 bg-[#0E1219]/90 transition-colors hover:border-[#38BDF8]/35 ${className}`}
       >
         <motion.div
           aria-hidden="true"

@@ -8,7 +8,6 @@ import {
   Mail,
   MessageCircle,
   SlidersHorizontal,
-  Terminal,
 } from "lucide-react";
 import { MotionConfig } from "motion/react";
 import gsap from "gsap";
@@ -164,10 +163,10 @@ export function PortfolioApp() {
 
       const sections = [
         { elementId: "hero", dockId: "top" },
-        { elementId: "about", dockId: "about" },
-        { elementId: "playground", dockId: "playground" },
-        { elementId: "focus", dockId: "focus" },
         { elementId: "projects", dockId: "projects" },
+        { elementId: "about", dockId: "about" },
+        { elementId: "focus", dockId: "focus" },
+        { elementId: "playground", dockId: "playground" },
         { elementId: "contact", dockId: "contact" },
       ];
 
@@ -309,7 +308,7 @@ export function PortfolioApp() {
             >
               <div className="grid items-start gap-10 lg:grid-cols-[1.25fr_0.9fr] lg:items-center lg:gap-12">
                 <div className="min-w-0">
-                  <p className="hero-stagger inline-flex items-center gap-2 font-mono text-xs text-[#9AA5B4]">
+                  <p className="hero-stagger inline-flex items-center gap-2 font-mono text-xs text-[#C2CCD9]">
                     <span
                       className="inline-block h-2 w-2 shrink-0 rounded-full bg-[#10B981]"
                       aria-hidden="true"
@@ -317,29 +316,29 @@ export function PortfolioApp() {
                     <span>{t.hero.status}</span>
                   </p>
 
-                  <h1 className="hero-stagger mt-5 text-4xl font-semibold leading-[1.08] tracking-tight text-[#F3F6FA] sm:text-5xl lg:text-[3.25rem]">
+                  <h1 className="hero-stagger mt-5 text-4xl font-semibold leading-[1.14] tracking-[-0.025em] text-[#F3F6FA] sm:text-5xl lg:text-[3.25rem]">
                     {t.hero.name}
                   </h1>
                   <p className="hero-stagger mt-4 max-w-[46ch] text-lg font-medium leading-snug text-[#F3F6FA] sm:text-xl">
                     {t.hero.headline}
                   </p>
-                  <p className="hero-stagger mt-4 max-w-[60ch] text-base leading-[1.75] text-[#9AA5B4]">
+                  <p className="hero-stagger mt-4 max-w-[60ch] text-base leading-[1.75] text-[#C2CCD9]">
                     {t.hero.bio}
                   </p>
 
                   <div className="hero-stagger mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
                     <MagneticButton
-                      href="#about"
+                      href="#projects"
                       className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-[#F3F6FA] px-5 text-sm font-semibold text-[#07090D] transition-colors hover:bg-[#38BDF8]"
                     >
                       <span>{t.hero.primaryCta}</span>
                       <ArrowDown className="h-4 w-4" aria-hidden="true" />
                     </MagneticButton>
                     <MagneticButton
-                      href="#playground"
+                      href="#contact"
                       className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md border border-white/15 bg-[#0E1219] px-5 text-sm font-semibold text-[#F3F6FA] transition-colors hover:border-[#38BDF8]/60"
                     >
-                      <Terminal
+                      <Mail
                         className="h-4 w-4 text-[#38BDF8]"
                         aria-hidden="true"
                       />
@@ -368,13 +367,13 @@ export function PortfolioApp() {
                         {t.hero.idCard.title}
                       </h2>
 
-                      <dl className="mt-3 divide-y divide-white/10">
+                      <dl className="mt-3 divide-y divide-white/15">
                         {t.hero.idCard.fields.map((item, idx) => (
                           <div
                             key={idx}
                             className="flex flex-col gap-1 py-2.5 first:pt-0"
                           >
-                            <dt className="font-mono text-xs text-[#8492A6]">
+                            <dt className="font-mono text-xs text-[#A3B1C4]">
                               {item.label}
                             </dt>
                             <dd className="text-sm font-medium text-[#F3F6FA]">
@@ -384,7 +383,7 @@ export function PortfolioApp() {
                         ))}
 
                         <div className="flex flex-col gap-1 pt-2.5">
-                          <dt className="font-mono text-xs text-[#8492A6]">
+                          <dt className="font-mono text-xs text-[#A3B1C4]">
                             {t.hero.idCard.emailLabel}
                           </dt>
                           <dd>
@@ -402,7 +401,7 @@ export function PortfolioApp() {
                         </div>
 
                         <div className="flex flex-col gap-1 pt-2.5">
-                          <dt className="font-mono text-xs text-[#8492A6]">
+                          <dt className="font-mono text-xs text-[#A3B1C4]">
                             {t.hero.idCard.zaloLabel}
                           </dt>
                           <dd>
@@ -426,7 +425,7 @@ export function PortfolioApp() {
                         </div>
 
                         <div className="flex flex-col gap-1 pt-2.5">
-                          <dt className="font-mono text-xs text-[#8492A6]">
+                          <dt className="font-mono text-xs text-[#A3B1C4]">
                             {t.hero.idCard.githubLabel}
                           </dt>
                           <dd>
@@ -446,7 +445,7 @@ export function PortfolioApp() {
                         </div>
                       </dl>
 
-                      <p className="mt-3 hidden border-t border-white/10 pt-3 font-mono text-xs text-[#8492A6] md:block">
+                      <p className="mt-3 hidden border-t border-white/15 pt-3 font-mono text-xs text-[#A3B1C4] md:block">
                         {t.hero.idCard.hint}
                       </p>
                     </aside>
@@ -455,8 +454,46 @@ export function PortfolioApp() {
               </div>
             </section>
 
-            {/* Section 01: About + Interactive 3D Flip Principle Cards */}
-            <section id="about" className="border-t border-white/10">
+            {/* Section 01: Selected Production Work (ChốtMẫu Interactive Card + Preview) */}
+            <section id="projects" className="border-t border-white/12">
+              <div className="reveal-section mx-auto max-w-[1080px] px-5 py-16 sm:px-8 sm:py-24">
+                <div className="grid gap-8 lg:grid-cols-[240px_1fr] lg:gap-12">
+                  <div className="min-w-0">
+                    <p className="font-mono text-xs font-semibold text-[#38BDF8]">
+                      {t.projects.index} · {t.projects.label}
+                    </p>
+                    <h2 className="mt-2.5 text-2xl font-semibold tracking-tight text-[#F3F6FA] sm:text-[1.75rem]">
+                      {t.projects.title}
+                    </h2>
+                    <p className="mt-3 text-sm leading-relaxed text-[#C2CCD9]">
+                      {t.projects.intro}
+                    </p>
+                  </div>
+
+                  <div className="min-w-0">
+                    <FeaturedProject data={t.projects.featured} />
+
+                    <div className="mt-6">
+                      <a
+                        href={t.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-[#F3F6FA] underline decoration-white/25 underline-offset-4 transition-colors hover:text-[#38BDF8] hover:decoration-[#38BDF8]"
+                      >
+                        <span>{t.projects.moreOnGithubLabel}</span>
+                        <ArrowUpRight
+                          className="h-4 w-4 shrink-0"
+                          aria-hidden="true"
+                        />
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            {/* Section 02: About + Interactive 3D Flip Principle Cards */}
+            <section id="about" className="border-t border-white/12">
               <div className="reveal-section mx-auto max-w-[1080px] px-5 py-16 sm:px-8 sm:py-24">
                 <div className="grid gap-8 lg:grid-cols-[240px_1fr] lg:gap-12">
                   <div className="min-w-0">
@@ -469,7 +506,7 @@ export function PortfolioApp() {
                   </div>
 
                   <div className="min-w-0">
-                    <div className="max-w-[65ch] space-y-4 text-base leading-[1.75] text-[#9AA5B4]">
+                    <div className="max-w-[65ch] space-y-4 text-base leading-[1.75] text-[#C2CCD9]">
                       {t.about.paragraphs.map((paragraph, idx) => (
                         <p key={idx}>{paragraph}</p>
                       ))}
@@ -487,36 +524,8 @@ export function PortfolioApp() {
               </div>
             </section>
 
-            {/* Section 02: Interactive Personal Terminal */}
-            <section id="playground" className="border-t border-white/10">
-              <div className="reveal-section mx-auto max-w-[1080px] px-5 py-16 sm:px-8 sm:py-24">
-                <div className="grid gap-8 lg:grid-cols-[240px_1fr] lg:gap-12">
-                  <div className="min-w-0">
-                    <p className="font-mono text-xs font-semibold text-[#38BDF8]">
-                      {t.playground.index} · {t.playground.label}
-                    </p>
-                    <h2 className="mt-2.5 text-2xl font-semibold tracking-tight text-[#F3F6FA] sm:text-[1.75rem]">
-                      {t.playground.title}
-                    </h2>
-                    <p className="mt-3 text-sm leading-relaxed text-[#9AA5B4]">
-                      {t.playground.subtitle}
-                    </p>
-                  </div>
-
-                  <div className="min-w-0">
-                    <PersonalTerminal
-                      data={t.playground}
-                      locale={locale}
-                      onToggleLocale={handleToggleLocale}
-                      onJumpSection={handleJumpSection}
-                    />
-                  </div>
-                </div>
-              </div>
-            </section>
-
             {/* Section 03: Engineering Focus & Interactive Stack Lab */}
-            <section id="focus" className="border-t border-white/10">
+            <section id="focus" className="border-t border-white/12">
               <div className="reveal-section mx-auto max-w-[1080px] px-5 py-16 sm:px-8 sm:py-24">
                 <div className="grid gap-8 lg:grid-cols-[240px_1fr] lg:gap-12">
                   <div className="min-w-0">
@@ -535,46 +544,36 @@ export function PortfolioApp() {
               </div>
             </section>
 
-            {/* Section 04: Selected Production Work (ChốtMẫu Interactive Card) */}
-            <section id="projects" className="border-t border-white/10">
+            {/* Section 04: Interactive Personal Terminal */}
+            <section id="playground" className="border-t border-white/12">
               <div className="reveal-section mx-auto max-w-[1080px] px-5 py-16 sm:px-8 sm:py-24">
                 <div className="grid gap-8 lg:grid-cols-[240px_1fr] lg:gap-12">
                   <div className="min-w-0">
                     <p className="font-mono text-xs font-semibold text-[#38BDF8]">
-                      {t.projects.index} · {t.projects.label}
+                      {t.playground.index} · {t.playground.label}
                     </p>
                     <h2 className="mt-2.5 text-2xl font-semibold tracking-tight text-[#F3F6FA] sm:text-[1.75rem]">
-                      {t.projects.title}
+                      {t.playground.title}
                     </h2>
-                    <p className="mt-3 text-sm leading-relaxed text-[#9AA5B4]">
-                      {t.projects.intro}
+                    <p className="mt-3 text-sm leading-relaxed text-[#C2CCD9]">
+                      {t.playground.subtitle}
                     </p>
                   </div>
 
                   <div className="min-w-0">
-                    <FeaturedProject data={t.projects.featured} />
-
-                    <div className="mt-6">
-                      <a
-                        href={t.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-[#F3F6FA] underline decoration-white/20 underline-offset-4 transition-colors hover:text-[#38BDF8] hover:decoration-[#38BDF8]"
-                      >
-                        <span>{t.projects.moreOnGithubLabel}</span>
-                        <ArrowUpRight
-                          className="h-4 w-4 shrink-0"
-                          aria-hidden="true"
-                        />
-                      </a>
-                    </div>
+                    <PersonalTerminal
+                      data={t.playground}
+                      locale={locale}
+                      onToggleLocale={handleToggleLocale}
+                      onJumpSection={handleJumpSection}
+                    />
                   </div>
                 </div>
               </div>
             </section>
 
             {/* Section 05: Contact */}
-            <section id="contact" className="border-t border-white/10">
+            <section id="contact" className="border-t border-white/12">
               <div className="reveal-section mx-auto max-w-[1080px] px-5 py-16 sm:px-8 sm:py-24">
                 <div className="grid gap-8 lg:grid-cols-[240px_1fr] lg:gap-12">
                   <div className="min-w-0">
@@ -590,7 +589,7 @@ export function PortfolioApp() {
                     <p className="max-w-[60ch] text-base leading-[1.75] text-[#F3F6FA]">
                       {t.contact.body}
                     </p>
-                    <p className="mt-3 max-w-[60ch] text-sm leading-relaxed text-[#9AA5B4]">
+                    <p className="mt-3 max-w-[60ch] text-sm leading-relaxed text-[#C2CCD9]">
                       {t.contact.note}
                     </p>
 
@@ -622,10 +621,10 @@ export function PortfolioApp() {
                       />
                     </div>
 
-                    <dl className="mt-10 grid gap-5 border-t border-white/10 pt-6 sm:grid-cols-2 lg:grid-cols-4">
+                    <dl className="mt-10 grid gap-5 border-t border-white/15 pt-6 sm:grid-cols-2 lg:grid-cols-4">
                       {t.contact.meta.map((item, idx) => (
                         <div key={idx} className="min-w-0">
-                          <dt className="font-mono text-xs text-[#8492A6]">
+                          <dt className="font-mono text-xs text-[#A3B1C4]">
                             {item.label}
                           </dt>
                           <dd className="mt-1">
@@ -663,19 +662,19 @@ export function PortfolioApp() {
             </section>
           </main>
 
-          <footer className="border-t border-white/10 bg-[#07090D]/90 pb-24">
-            <div className="mx-auto flex max-w-[1080px] flex-col justify-between gap-4 px-5 py-8 text-xs text-[#9AA5B4] sm:flex-row sm:items-center sm:px-8">
+          <footer className="border-t border-white/15 bg-[#07090D]/90 pb-24">
+            <div className="mx-auto flex max-w-[1080px] flex-col justify-between gap-4 px-5 py-8 text-xs text-[#C2CCD9] sm:flex-row sm:items-center sm:px-8">
               <p className="font-medium text-[#F3F6FA]">{t.footer.copyright}</p>
 
               <div className="flex flex-wrap items-center gap-4">
                 <button
                   type="button"
                   onClick={() => setEffectsEnabled((prev) => !prev)}
-                  className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-md border border-white/10 bg-[#0E1219] px-3 font-mono text-xs text-[#9AA5B4] transition-colors hover:border-[#38BDF8]/40 hover:text-[#F3F6FA]"
+                  className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-md border border-white/15 bg-[#0E1219] px-3 font-mono text-xs text-[#C2CCD9] transition-colors hover:border-[#38BDF8]/40 hover:text-[#F3F6FA]"
                 >
                   <SlidersHorizontal
                     className={`h-3.5 w-3.5 ${
-                      effectsEnabled ? "text-[#10B981]" : "text-[#8492A6]"
+                      effectsEnabled ? "text-[#10B981]" : "text-[#A3B1C4]"
                     }`}
                     aria-hidden="true"
                   />
@@ -715,7 +714,7 @@ export function PortfolioApp() {
 
                 <a
                   href="#top"
-                  className="inline-flex min-h-11 items-center gap-1 font-medium text-[#9AA5B4] transition-colors hover:text-[#F3F6FA]"
+                  className="inline-flex min-h-11 items-center gap-1 font-medium text-[#C2CCD9] transition-colors hover:text-[#F3F6FA]"
                 >
                   <span>{t.footer.backToTop}</span>
                   <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />

@@ -134,20 +134,20 @@ export function CommandPalette({
         onSelect: () => jump("#top"),
       },
       {
+        id: "sec-projects",
+        group: "sections",
+        label: content.nav.projects,
+        hint: "#projects",
+        icon: "section",
+        onSelect: () => jump("#projects"),
+      },
+      {
         id: "sec-about",
         group: "sections",
         label: content.nav.about,
         hint: "#about",
         icon: "section",
         onSelect: () => jump("#about"),
-      },
-      {
-        id: "sec-playground",
-        group: "sections",
-        label: content.nav.playground,
-        hint: "#playground",
-        icon: "section",
-        onSelect: () => jump("#playground"),
       },
       {
         id: "sec-focus",
@@ -158,12 +158,12 @@ export function CommandPalette({
         onSelect: () => jump("#focus"),
       },
       {
-        id: "sec-projects",
+        id: "sec-playground",
         group: "sections",
-        label: content.nav.projects,
-        hint: "#projects",
+        label: content.nav.playground,
+        hint: "#playground",
         icon: "section",
-        onSelect: () => jump("#projects"),
+        onSelect: () => jump("#playground"),
       },
       {
         id: "sec-contact",
@@ -300,7 +300,7 @@ export function CommandPalette({
       return copied ? (
         <Check className="h-4 w-4 text-[#10B981]" aria-hidden="true" />
       ) : (
-        <Copy className="h-4 w-4 text-[#9AA5B4]" aria-hidden="true" />
+        <Copy className="h-4 w-4 text-[#C2CCD9]" aria-hidden="true" />
       );
     }
     if (item.icon === "email")
@@ -316,7 +316,7 @@ export function CommandPalette({
       return (
         <ArrowUpRight className="h-4 w-4 text-[#38BDF8]" aria-hidden="true" />
       );
-    return <Hash className="h-4 w-4 text-[#8492A6]" aria-hidden="true" />;
+    return <Hash className="h-4 w-4 text-[#A3B1C4]" aria-hidden="true" />;
   }
 
   const activeOptionId = orderedFiltered[activeIndex]
@@ -327,7 +327,7 @@ export function CommandPalette({
     if (groupItems.length === 0) return null;
     return (
       <div className="py-1">
-        <p className="px-3 py-1 font-mono text-xs font-medium text-[#8492A6]">
+        <p className="px-3 py-1 font-mono text-xs font-medium text-[#A3B1C4]">
           {groupLabel}
         </p>
         <div className="space-y-1">
@@ -347,7 +347,7 @@ export function CommandPalette({
                 className={`flex min-h-11 w-full cursor-pointer items-center justify-between gap-3 rounded-lg px-3 py-2 text-left text-sm transition-colors ${
                   active
                     ? "bg-[#38BDF8]/12 text-[#F3F6FA]"
-                    : "text-[#9AA5B4] hover:bg-white/5 hover:text-[#F3F6FA]"
+                    : "text-[#C2CCD9] hover:bg-white/5 hover:text-[#F3F6FA]"
                 }`}
               >
                 <span className="flex items-center gap-2.5">
@@ -355,7 +355,7 @@ export function CommandPalette({
                   <span>{item.label}</span>
                 </span>
                 {item.hint && (
-                  <span className="font-mono text-xs text-[#8492A6]">
+                  <span className="font-mono text-xs text-[#A3B1C4]">
                     {item.hint}
                   </span>
                 )}
@@ -390,7 +390,7 @@ export function CommandPalette({
             onClick={(event) => event.stopPropagation()}
             className="w-full max-w-lg overflow-hidden rounded-xl border border-white/15 bg-[#0E1219] shadow-2xl shadow-black/70"
           >
-            <div className="flex items-center gap-2.5 border-b border-white/10 px-4 py-2.5 focus-within:ring-2 focus-within:ring-inset focus-within:ring-[#38BDF8]">
+            <div className="flex items-center gap-2.5 border-b border-white/15 px-4 py-2.5 focus-within:ring-2 focus-within:ring-inset focus-within:ring-[#38BDF8]">
               <Search
                 className="h-4 w-4 shrink-0 text-[#38BDF8]"
                 aria-hidden="true"
@@ -407,13 +407,13 @@ export function CommandPalette({
                 onKeyDown={handleInputKeyDown}
                 placeholder={content.palette.placeholder}
                 aria-label={content.palette.placeholder}
-                className="min-h-11 min-w-0 flex-1 bg-transparent text-base text-[#F3F6FA] placeholder:text-[#8492A6] focus:outline-none sm:text-sm"
+                className="min-h-11 min-w-0 flex-1 bg-transparent text-base text-[#F3F6FA] placeholder:text-[#A3B1C4] focus:outline-none sm:text-sm"
               />
               <button
                 type="button"
                 onClick={onClose}
                 aria-label={content.palette.closeLabel}
-                className="inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-md border border-white/10 bg-white/5 text-[#9AA5B4] hover:text-[#F3F6FA]"
+                className="inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-md border border-white/15 bg-white/5 text-[#C2CCD9] hover:text-[#F3F6FA]"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -426,7 +426,7 @@ export function CommandPalette({
               className="max-h-[360px] overflow-y-auto p-2"
             >
               {orderedFiltered.length === 0 ? (
-                <p className="px-3 py-6 text-center text-xs text-[#8492A6]">
+                <p className="px-3 py-6 text-center text-xs text-[#A3B1C4]">
                   {content.palette.empty}
                 </p>
               ) : (

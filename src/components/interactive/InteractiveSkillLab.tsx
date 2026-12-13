@@ -78,14 +78,14 @@ export function InteractiveSkillLab({ data }: InteractiveSkillLabProps) {
                   <span className="font-mono text-xs font-semibold text-[#38BDF8]">
                     {area.number}
                   </span>
-                  <span className="font-mono text-xs text-[#8492A6]">
+                  <span className="font-mono text-xs text-[#A3B1C4]">
                     {area.tag}
                   </span>
                 </div>
                 <h3 className="mt-3 text-base font-semibold leading-snug text-[#F3F6FA]">
                   {area.title}
                 </h3>
-                <p className="mt-2.5 text-xs leading-[1.7] text-[#9AA5B4]">
+                <p className="mt-2.5 text-sm leading-[1.65] text-[#C2CCD9]">
                   {area.detail}
                 </p>
               </div>
@@ -95,19 +95,19 @@ export function InteractiveSkillLab({ data }: InteractiveSkillLabProps) {
       </div>
 
       {/* Interactive Stack Explorer */}
-      <div className="rounded-xl border border-white/10 bg-[#0E1219]/90 p-5 sm:p-6">
+      <div className="rounded-xl border border-white/15 bg-[#0E1219]/90 p-5 sm:p-6">
         <div>
           <h3 className="text-sm font-semibold text-[#F3F6FA]">
             {data.labTitle}
           </h3>
-          <p className="mt-1 text-xs text-[#9AA5B4]">{data.labHint}</p>
+          <p className="mt-1 text-sm text-[#C2CCD9]">{data.labHint}</p>
         </div>
 
         {/* Category Tabs */}
         <div
           role="tablist"
           aria-label={data.labTitle}
-          className="mt-5 flex flex-wrap gap-1.5 rounded-lg border border-white/10 bg-[#07090D] p-1"
+          className="mt-5 flex flex-wrap gap-1.5 rounded-lg border border-white/15 bg-[#07090D] p-1"
         >
           {data.categories.map((category, index) => {
             const active = category.id === activeCategory.id;
@@ -128,7 +128,7 @@ export function InteractiveSkillLab({ data }: InteractiveSkillLabProps) {
                 className={`relative min-h-11 cursor-pointer rounded-md px-3.5 text-xs font-medium transition-colors ${
                   active
                     ? "text-[#07090D]"
-                    : "text-[#9AA5B4] hover:text-[#F3F6FA]"
+                    : "text-[#C2CCD9] hover:text-[#F3F6FA]"
                 }`}
               >
                 {active && (
@@ -166,7 +166,7 @@ export function InteractiveSkillLab({ data }: InteractiveSkillLabProps) {
                   className={`min-h-11 cursor-pointer rounded-md border px-3 font-mono text-xs transition-colors ${
                     selected
                       ? "border-[#38BDF8] bg-[#38BDF8]/12 font-semibold text-[#38BDF8]"
-                      : "border-white/10 bg-[#141A24] text-[#9AA5B4] hover:border-white/25 hover:text-[#F3F6FA]"
+                      : "border-white/15 bg-[#141A24] text-[#C2CCD9] hover:border-white/30 hover:text-[#F3F6FA]"
                   }`}
                 >
                   {tool.name}
@@ -178,7 +178,7 @@ export function InteractiveSkillLab({ data }: InteractiveSkillLabProps) {
           {/* Active Tool Inspector */}
           <div
             aria-live="polite"
-            className="mt-5 rounded-lg border border-white/10 bg-[#07090D]/80 p-4 sm:p-5"
+            className="mt-5 rounded-lg border border-white/15 bg-[#07090D]/80 p-4 sm:p-5"
           >
             <AnimatePresence mode="wait">
               <motion.div
@@ -192,7 +192,7 @@ export function InteractiveSkillLab({ data }: InteractiveSkillLabProps) {
                   <p className="font-mono text-sm font-semibold text-[#38BDF8]">
                     {activeTool.name}
                   </p>
-                  <span className="rounded border border-white/10 bg-[#141A24] px-2.5 py-1 font-mono text-xs text-[#10B981]">
+                  <span className="rounded border border-white/15 bg-[#141A24] px-2.5 py-1 font-mono text-xs text-[#10B981]">
                     {activeTool.context}
                   </span>
                 </div>

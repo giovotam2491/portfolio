@@ -28,9 +28,9 @@ export function InteractiveFlipPrinciples({
   }
 
   return (
-    <div className="mt-10 border-t border-white/10 pt-8">
+    <div className="mt-10 border-t border-white/15 pt-8">
       <h3 className="text-sm font-semibold text-[#F3F6FA]">{title}</h3>
-      <p className="mt-1 text-xs text-[#8492A6]">{hint}</p>
+      <p className="mt-1 text-xs text-[#A3B1C4]">{hint}</p>
 
       <div className="mt-4 grid gap-4 md:grid-cols-3">
         {principles.map((item) => {
@@ -53,12 +53,12 @@ export function InteractiveFlipPrinciples({
                     ? undefined
                     : { transformStyle: "preserve-3d" }
                 }
-                className="relative grid min-h-[224px] w-full"
+                className="relative grid min-h-[240px] w-full"
               >
                 {/* Front Face */}
                 <div
                   aria-hidden={isFlipped}
-                  className={`backface-hidden flip-front col-start-1 row-start-1 flex flex-col justify-between rounded-xl border border-white/10 bg-[#0E1219]/90 p-5 transition-colors group-hover:border-[#38BDF8]/40 ${
+                  className={`backface-hidden flip-front col-start-1 row-start-1 flex flex-col justify-between rounded-xl border border-white/15 bg-[#0E1219]/90 p-5 transition-colors group-hover:border-[#38BDF8]/40 ${
                     shouldReduceMotion && isFlipped ? "hidden" : ""
                   }`}
                 >
@@ -67,7 +67,7 @@ export function InteractiveFlipPrinciples({
                       <span className="font-mono text-xs font-semibold text-[#38BDF8]">
                         {item.index}
                       </span>
-                      <span className="inline-flex items-center gap-1 font-mono text-xs text-[#8492A6] transition-colors group-hover:text-[#38BDF8]">
+                      <span className="inline-flex items-center gap-1 font-mono text-xs text-[#A3B1C4] transition-colors group-hover:text-[#38BDF8]">
                         <RotateCw className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>{flipHint}</span>
                       </span>
@@ -76,12 +76,12 @@ export function InteractiveFlipPrinciples({
                     <h4 className="mt-3 text-base font-semibold leading-snug text-[#F3F6FA]">
                       {item.title}
                     </h4>
-                    <p className="mt-2 text-xs leading-relaxed text-[#9AA5B4]">
+                    <p className="mt-2 text-sm leading-[1.65] text-[#C2CCD9]">
                       {item.summary}
                     </p>
                   </div>
 
-                  <p className="mt-4 border-t border-white/10 pt-3 font-mono text-xs text-[#8492A6]">
+                  <p className="mt-4 border-t border-white/15 pt-3 font-mono text-xs text-[#A3B1C4]">
                     {item.proofTag}
                   </p>
                 </div>
@@ -108,7 +108,7 @@ export function InteractiveFlipPrinciples({
                       </span>
                     </div>
 
-                    <p className="mt-3 text-xs leading-[1.7] text-[#F3F6FA]">
+                    <p className="mt-3 text-sm leading-[1.65] text-[#F3F6FA]">
                       {item.detail}
                     </p>
                   </div>

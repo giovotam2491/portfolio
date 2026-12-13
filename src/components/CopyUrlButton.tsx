@@ -50,7 +50,7 @@ export function CopyUrlButton({
       {copied ? (
         <Check className="h-4 w-4 text-[#10B981]" aria-hidden="true" />
       ) : (
-        <Copy className="h-4 w-4 text-[#9AA5B4]" aria-hidden="true" />
+        <Copy className="h-4 w-4 text-[#C2CCD9]" aria-hidden="true" />
       )}
       <span aria-live="polite">{copied ? copiedLabel : label}</span>
     </motion.button>

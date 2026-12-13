@@ -1,9 +1,11 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { ArrowRight } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import type { PortfolioContent } from "@/lib/content";
 import { SpotlightTiltCard } from "./interactive/SpotlightTiltCard";
+import { ChotMauPreview } from "./interactive/ChotMauPreview";
 
 interface FeaturedProjectProps {
   data: PortfolioContent["projects"]["featured"];
@@ -66,7 +68,7 @@ export function FeaturedProject({ data }: FeaturedProjectProps) {
         <div
           role="tablist"
           aria-label={data.name}
-          className="inline-flex w-full shrink-0 rounded-lg border border-white/10 bg-[#07090D] p-1 sm:w-auto"
+          className="inline-flex w-full shrink-0 rounded-lg border border-white/15 bg-[#07090D] p-1 sm:w-auto"
         >
           {tabs.map((tab, index) => {
             const active = activeTab === tab.id;
@@ -87,7 +89,7 @@ export function FeaturedProject({ data }: FeaturedProjectProps) {
                 className={`relative min-h-11 flex-1 cursor-pointer rounded-md px-4 text-xs font-semibold transition-colors sm:flex-initial ${
                   active
                     ? "text-[#07090D]"
-                    : "text-[#9AA5B4] hover:text-[#F3F6FA]"
+                    : "text-[#C2CCD9] hover:text-[#F3F6FA]"
                 }`}
               >
                 {active && (
@@ -120,17 +122,19 @@ export function FeaturedProject({ data }: FeaturedProjectProps) {
               exit={{ opacity: 0, y: -4 }}
               transition={{ duration: 0.16 }}
             >
-              <p className="max-w-[65ch] text-sm leading-[1.75] text-[#9AA5B4]">
+              <p className="max-w-[65ch] text-sm leading-[1.75] text-[#C2CCD9]">
                 {data.summary}
               </p>
 
-              <div className="mt-6 grid gap-5 border-t border-white/10 pt-5 sm:grid-cols-3">
+              <ChotMauPreview preview={data.preview} />
+
+              <div className="mt-6 grid gap-5 border-t border-white/15 pt-5 sm:grid-cols-3">
                 {data.highlights.map((item, idx) => (
                   <div key={idx}>
                     <h4 className="text-sm font-semibold text-[#F3F6FA]">
                       {item.title}
                     </h4>
-                    <p className="mt-1.5 text-xs leading-relaxed text-[#9AA5B4]">
+                    <p className="mt-1.5 text-sm leading-relaxed text-[#C2CCD9]">
                       {item.detail}
                     </p>
                   </div>
@@ -146,7 +150,7 @@ export function FeaturedProject({ data }: FeaturedProjectProps) {
               transition={{ duration: 0.16 }}
               className="space-y-5"
             >
-              <p className="font-mono text-xs text-[#9AA5B4]">
+              <p className="font-mono text-xs text-[#C2CCD9]">
                 {data.architectureHint}
               </p>
 
@@ -163,12 +167,12 @@ export function FeaturedProject({ data }: FeaturedProjectProps) {
                       className={`flex min-h-[76px] cursor-pointer flex-col justify-between rounded-lg border p-3.5 text-left transition-colors ${
                         selected
                           ? "border-[#38BDF8] bg-[#38BDF8]/10"
-                          : "border-white/10 bg-[#07090D]/80 hover:border-white/25"
+                          : "border-white/15 bg-[#07090D]/80 hover:border-white/30"
                       }`}
                     >
                       <span
                         className={`font-mono text-xs font-semibold ${
-                          selected ? "text-[#38BDF8]" : "text-[#8492A6]"
+                          selected ? "text-[#38BDF8]" : "text-[#A3B1C4]"
                         }`}
                       >
                         {node.step}
@@ -177,7 +181,7 @@ export function FeaturedProject({ data }: FeaturedProjectProps) {
                         <p className="text-xs font-semibold text-[#F3F6FA]">
                           {node.title}
                         </p>
-                        <p className="mt-0.5 font-mono text-xs text-[#9AA5B4]">
+                        <p className="mt-0.5 font-mono text-xs text-[#C2CCD9]">
                           {node.short}
                         </p>
                       </div>
@@ -188,7 +192,7 @@ export function FeaturedProject({ data }: FeaturedProjectProps) {
 
               <div
                 aria-live="polite"
-                className="rounded-lg border border-white/10 bg-[#07090D]/80 p-4"
+                className="rounded-lg border border-white/15 bg-[#07090D]/80 p-4"
               >
                 <AnimatePresence mode="wait">
                   <motion.div
@@ -206,7 +210,7 @@ export function FeaturedProject({ data }: FeaturedProjectProps) {
                         {currentStep.tech}
                       </span>
                     </div>
-                    <p className="mt-2 text-xs leading-relaxed text-[#F3F6FA]">
+                    <p className="mt-2.5 text-sm leading-relaxed text-[#F3F6FA]">
                       {currentStep.detail}
                     </p>
                   </motion.div>
@@ -217,24 +221,22 @@ export function FeaturedProject({ data }: FeaturedProjectProps) {
         </AnimatePresence>
       </div>
 
-      <div className="mt-6 border-t border-white/10 pt-5">
-        <p className="font-mono text-xs text-[#8492A6]">{data.stackLabel}</p>
-        <dl className="mt-3 grid gap-3 sm:grid-cols-2">
-          {data.stackGroups.map((group, idx) => (
-            <div
-              key={idx}
-              className="rounded-lg border border-white/10 bg-[#07090D]/60 p-3.5"
-            >
-              <dt className="font-mono text-xs font-semibold text-[#38BDF8]">
-                {group.group}
-              </dt>
-              <dd className="mt-1.5 font-mono text-xs leading-relaxed text-[#9AA5B4]">
-                {group.items.join(" · ")}
-              </dd>
-            </div>
-          ))}
-        </dl>
-        <p className="mt-4 font-mono text-xs text-[#8492A6]">{data.demoNote}</p>
+      <div className="mt-6 border-t border-white/15 pt-5">
+        <p className="font-mono text-xs text-[#A3B1C4]">{data.stackLabel}</p>
+        <p className="mt-2 font-mono text-xs leading-relaxed text-[#C2CCD9]">
+          {data.stackSummary}
+        </p>
+
+        <div className="mt-5 flex flex-col gap-3 border-t border-white/15 pt-4 sm:flex-row sm:items-center sm:justify-between">
+          <p className="font-mono text-xs text-[#A3B1C4]">{data.demoNote}</p>
+          <a
+            href="#contact"
+            className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-md border border-[#38BDF8]/50 bg-[#38BDF8]/10 px-4 text-xs font-semibold text-[#38BDF8] transition-colors hover:bg-[#38BDF8] hover:text-[#07090D]"
+          >
+            <span>{data.walkthroughCta}</span>
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </a>
+        </div>
       </div>
     </SpotlightTiltCard>
   );
