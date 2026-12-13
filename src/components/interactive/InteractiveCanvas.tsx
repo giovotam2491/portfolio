@@ -30,21 +30,24 @@ export function InteractiveCanvas({ enabled }: InteractiveCanvasProps) {
     const canvas = canvasRef.current;
     if (!canvas || !enabled) return;
 
-    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (motionQuery.matches) return;
-
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
     let rafId = 0;
+    let isRunning = false;
     let width = window.innerWidth;
     let height = window.innerHeight;
+    let lastWidth = 0;
+    let lastHeight = 0;
+    let lastTime = performance.now();
     let particles: Particle[] = [];
     const ripples: Ripple[] = [];
     const pointer = { x: -9999, y: -9999, active: false };
 
     function initParticles() {
-      const count = width < 768 ? 28 : 52;
+      const count = width < 768 ? 26 : 48;
       particles = Array.from({ length: count }, (_, index) => ({
         x: Math.random() * width,
         y: Math.random() * height,
@@ -55,45 +58,82 @@ export function InteractiveCanvas({ enabled }: InteractiveCanvasProps) {
       }));
     }
 
-    function resize() {
+    function applySize(reinit: boolean) {
       if (!canvas || !ctx) return;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = window.innerWidth;
-      height = window.innerHeight;
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       canvas.style.width = `${width}px`;
       canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      initParticles();
+      lastWidth = width;
+      lastHeight = height;
+
+      if (reinit) {
+        initParticles();
+      } else {
+        for (const p of particles) {
+          p.x = Math.min(p.x, width);
+          p.y = Math.min(p.y, height);
+        }
+      }
+    }
+
+    function onResize() {
+      const nextWidth = window.innerWidth;
+      const nextHeight = window.innerHeight;
+      // Ignore small height shifts from mobile browser address bars
+      if (
+        nextWidth === lastWidth &&
+        Math.abs(nextHeight - lastHeight) < 160
+      ) {
+        return;
+      }
+      const widthChanged = nextWidth !== lastWidth;
+      width = nextWidth;
+      height = nextHeight;
+      applySize(widthChanged);
     }
 
     function onPointerMove(event: PointerEvent) {
+      if (event.pointerType !== "mouse") return;
       pointer.x = event.clientX;
       pointer.y = event.clientY;
       pointer.active = true;
     }
 
-    function onPointerLeave() {
+    function onPointerInactive() {
       pointer.active = false;
     }
 
     function onPointerDown(event: PointerEvent) {
+      if (motionQuery.matches) return;
+      if (
+        event.target instanceof Element &&
+        event.target.closest("button, a, input, [role='tab'], [role='dialog']")
+      ) {
+        return;
+      }
+      if (ripples.length >= 10) {
+        ripples.shift();
+      }
       ripples.push({
         x: event.clientX,
         y: event.clientY,
         radius: 6,
-        maxRadius: width < 768 ? 90 : 130,
-        alpha: 0.42,
+        maxRadius: width < 768 ? 88 : 128,
+        alpha: 0.4,
       });
     }
 
-    function drawFrame() {
-      if (!ctx) return;
-      if (document.visibilityState === "hidden") {
-        rafId = window.requestAnimationFrame(drawFrame);
+    function drawFrame(now: number) {
+      if (!ctx || motionQuery.matches || document.visibilityState === "hidden") {
+        isRunning = false;
         return;
       }
+
+      const dt = Math.min((now - lastTime) / 16.667, 2);
+      lastTime = now;
 
       ctx.clearRect(0, 0, width, height);
 
@@ -110,15 +150,15 @@ export function InteractiveCanvas({ enabled }: InteractiveCanvasProps) {
           const distSq = dx * dx + dy * dy;
           if (distSq > 4 && distSq < pointerDistSq) {
             const dist = Math.sqrt(distSq);
-            const force = ((150 - dist) / 150) * 0.045;
+            const force = ((150 - dist) / 150) * 0.045 * dt;
             p.vx += (dx / dist) * force;
             p.vy += (dy / dist) * force;
           }
         }
 
-        // Gentle damping and base drift clamping
-        p.vx *= 0.992;
-        p.vy *= 0.992;
+        const damp = Math.pow(0.992, dt);
+        p.vx *= damp;
+        p.vy *= damp;
         const speed = Math.hypot(p.vx, p.vy);
         if (speed > 1.2) {
           p.vx = (p.vx / speed) * 1.2;
@@ -128,22 +168,21 @@ export function InteractiveCanvas({ enabled }: InteractiveCanvasProps) {
           p.vy += (Math.random() - 0.5) * 0.03;
         }
 
-        p.x += p.vx;
-        p.y += p.vy;
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
 
         if (p.x < 0) p.x = width;
         else if (p.x > width) p.x = 0;
         if (p.y < 0) p.y = height;
         else if (p.y > height) p.y = 0;
 
-        // Connect neighboring particles
         for (let j = i + 1; j < particles.length; j++) {
           const q = particles[j];
           const dx = p.x - q.x;
           const dy = p.y - q.y;
           const dSq = dx * dx + dy * dy;
           if (dSq < linkDistSq) {
-            const alpha = (1 - Math.sqrt(dSq) / linkDist) * 0.16;
+            const alpha = (1 - Math.sqrt(dSq) / linkDist) * 0.14;
             ctx.strokeStyle = `rgba(56, 189, 248, ${alpha.toFixed(3)})`;
             ctx.lineWidth = 1;
             ctx.beginPath();
@@ -154,18 +193,17 @@ export function InteractiveCanvas({ enabled }: InteractiveCanvasProps) {
         }
 
         ctx.fillStyle = p.isSignal
-          ? "rgba(16, 185, 129, 0.55)"
-          : "rgba(56, 189, 248, 0.48)";
+          ? "rgba(16, 185, 129, 0.52)"
+          : "rgba(56, 189, 248, 0.44)";
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      // Draw expanding touch/click ripples
       for (let i = ripples.length - 1; i >= 0; i--) {
         const r = ripples[i];
-        r.radius += 2.6;
-        r.alpha *= 0.94;
+        r.radius += 2.6 * dt;
+        r.alpha *= Math.pow(0.94, dt);
         if (r.alpha < 0.02 || r.radius >= r.maxRadius) {
           ripples.splice(i, 1);
           continue;
@@ -180,29 +218,63 @@ export function InteractiveCanvas({ enabled }: InteractiveCanvasProps) {
       rafId = window.requestAnimationFrame(drawFrame);
     }
 
-    function handleMotionChange() {
-      if (motionQuery.matches) {
+    function startLoop() {
+      if (isRunning || motionQuery.matches || document.visibilityState === "hidden") {
+        return;
+      }
+      isRunning = true;
+      lastTime = performance.now();
+      rafId = window.requestAnimationFrame(drawFrame);
+    }
+
+    function stopLoop() {
+      if (isRunning) {
         window.cancelAnimationFrame(rafId);
-        ctx?.clearRect(0, 0, width, height);
+        isRunning = false;
       }
     }
 
-    resize();
-    rafId = window.requestAnimationFrame(drawFrame);
+    function onMotionChange() {
+      if (motionQuery.matches) {
+        stopLoop();
+        ripples.length = 0;
+        ctx?.clearRect(0, 0, width, height);
+      } else {
+        if (particles.length === 0) applySize(true);
+        startLoop();
+      }
+    }
 
-    window.addEventListener("resize", resize);
+    function onVisibilityChange() {
+      if (document.visibilityState === "hidden") {
+        stopLoop();
+      } else {
+        startLoop();
+      }
+    }
+
+    applySize(true);
+    startLoop();
+
+    window.addEventListener("resize", onResize);
     window.addEventListener("pointermove", onPointerMove, { passive: true });
-    window.addEventListener("pointerleave", onPointerLeave);
+    window.addEventListener("pointerleave", onPointerInactive);
+    window.addEventListener("pointerup", onPointerInactive);
+    window.addEventListener("pointercancel", onPointerInactive);
     window.addEventListener("pointerdown", onPointerDown, { passive: true });
-    motionQuery.addEventListener("change", handleMotionChange);
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    motionQuery.addEventListener("change", onMotionChange);
 
     return () => {
-      window.cancelAnimationFrame(rafId);
-      window.removeEventListener("resize", resize);
+      stopLoop();
+      window.removeEventListener("resize", onResize);
       window.removeEventListener("pointermove", onPointerMove);
-      window.removeEventListener("pointerleave", onPointerLeave);
+      window.removeEventListener("pointerleave", onPointerInactive);
+      window.removeEventListener("pointerup", onPointerInactive);
+      window.removeEventListener("pointercancel", onPointerInactive);
       window.removeEventListener("pointerdown", onPointerDown);
-      motionQuery.removeEventListener("change", handleMotionChange);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+      motionQuery.removeEventListener("change", onMotionChange);
     };
   }, [enabled]);
 

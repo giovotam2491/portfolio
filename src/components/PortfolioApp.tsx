@@ -1,7 +1,13 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowDown, ArrowUp, ArrowUpRight, Sparkles, Terminal } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowUp,
+  ArrowUpRight,
+  SlidersHorizontal,
+  Terminal,
+} from "lucide-react";
 import { MotionConfig } from "motion/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -22,6 +28,7 @@ import { CommandPalette } from "./interactive/CommandPalette";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger, useGSAP);
+  ScrollTrigger.config({ ignoreMobileResize: true });
 }
 
 const STORAGE_KEY = "ntt-portfolio-locale";
@@ -90,32 +97,51 @@ export function PortfolioApp() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
-  // GSAP Hero staggered entrance, ScrollTrigger reveals, progress scrub, and active section spy
+  // Ensure Contact activates when scrolled to bottom on tall viewports
+  useEffect(() => {
+    function onScrollBottomCheck() {
+      const doc = document.documentElement;
+      if (window.scrollY <= 80) {
+        setActiveSection("top");
+      } else if (
+        window.innerHeight + window.scrollY >=
+        doc.scrollHeight - 48
+      ) {
+        setActiveSection("contact");
+      }
+    }
+
+    window.addEventListener("scroll", onScrollBottomCheck, { passive: true });
+    return () => window.removeEventListener("scroll", onScrollBottomCheck);
+  }, []);
+
+  // GSAP Hero micro-entrance, ScrollTrigger reveals, progress scrub, and active section spy
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         gsap.from(".hero-stagger", {
-          y: 16,
-          opacity: 0,
-          duration: 0.55,
-          stagger: 0.08,
-          ease: "power3.out",
+          y: 10,
+          opacity: 0.92,
+          duration: 0.4,
+          stagger: 0.06,
+          ease: "power2.out",
           clearProps: "transform,opacity",
         });
 
         gsap.utils.toArray<HTMLElement>(".reveal-section").forEach((el) => {
           gsap.from(el, {
-            y: 20,
+            y: 18,
             opacity: 0,
-            duration: 0.55,
+            duration: 0.5,
             ease: "power2.out",
             clearProps: "transform,opacity",
             scrollTrigger: {
               trigger: el,
               start: "top 88%",
               once: true,
+              fastScrollEnd: true,
             },
           });
         });
@@ -134,30 +160,31 @@ export function PortfolioApp() {
         }
       });
 
-      const sectionIds = [
-        "top",
-        "about",
-        "playground",
-        "focus",
-        "projects",
-        "contact",
+      const sections = [
+        { elementId: "hero", dockId: "top" },
+        { elementId: "about", dockId: "about" },
+        { elementId: "playground", dockId: "playground" },
+        { elementId: "focus", dockId: "focus" },
+        { elementId: "projects", dockId: "projects" },
+        { elementId: "contact", dockId: "contact" },
       ];
-      sectionIds.forEach((id) => {
-        const el = document.getElementById(id);
+
+      sections.forEach(({ elementId, dockId }) => {
+        const el = document.getElementById(elementId);
         if (!el) return;
         ScrollTrigger.create({
           trigger: el,
           start: "top 45%",
           end: "bottom 45%",
-          onEnter: () => setActiveSection(id),
-          onEnterBack: () => setActiveSection(id),
+          onEnter: () => setActiveSection(dockId),
+          onEnterBack: () => setActiveSection(dockId),
         });
       });
     },
     { scope: containerRef }
   );
 
-  // Recalculate ScrollTrigger offsets after language text changes
+  // Recalculate ScrollTrigger offsets after font load, language change, or inner height shifts
   useEffect(() => {
     const id = window.requestAnimationFrame(() => {
       ScrollTrigger.refresh();
@@ -165,13 +192,49 @@ export function PortfolioApp() {
     return () => window.cancelAnimationFrame(id);
   }, [locale]);
 
+  useEffect(() => {
+    let active = true;
+    document.fonts?.ready.then(() => {
+      if (active) ScrollTrigger.refresh();
+    });
+
+    const node = containerRef.current;
+    if (!node || typeof ResizeObserver === "undefined") {
+      return () => {
+        active = false;
+      };
+    }
+
+    let timeoutId = 0;
+    const observer = new ResizeObserver(() => {
+      window.clearTimeout(timeoutId);
+      timeoutId = window.setTimeout(() => {
+        if (active) ScrollTrigger.refresh();
+      }, 140);
+    });
+    observer.observe(node);
+
+    return () => {
+      active = false;
+      window.clearTimeout(timeoutId);
+      observer.disconnect();
+    };
+  }, []);
+
   const handleLocaleChange = useCallback((next: Locale) => {
     setLocale(next);
     document.documentElement.lang = next;
     try {
       window.localStorage.setItem(STORAGE_KEY, next);
+      const url = new URL(window.location.href);
+      if (next === "en") {
+        url.searchParams.set("lang", "en");
+      } else {
+        url.searchParams.delete("lang");
+      }
+      window.history.replaceState(null, "", url.toString());
     } catch {
-      // Ignore storage write errors.
+      // Ignore storage or history errors.
     }
   }, []);
 
@@ -182,7 +245,10 @@ export function PortfolioApp() {
   const handleJumpSection = useCallback((id: string) => {
     const el = document.getElementById(id);
     if (el) {
-      el.scrollIntoView({ behavior: "smooth" });
+      const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+      el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
     }
   }, []);
 
@@ -214,15 +280,15 @@ export function PortfolioApp() {
         {/* Subtle dot-grid backdrop + interactive pointer/ripple canvas */}
         <div
           aria-hidden="true"
-          className="bg-tech-grid pointer-events-none fixed inset-0 z-0 opacity-65"
+          className="bg-tech-grid pointer-events-none fixed inset-0 z-0 opacity-30"
         />
         <InteractiveCanvas enabled={effectsEnabled} />
 
-        {/* Scroll progress bar */}
+        {/* Single-hue scroll progress bar */}
         <div
           ref={progressBarRef}
           aria-hidden="true"
-          className="fixed left-0 right-0 top-0 z-50 h-[2px] origin-left scale-x-0 bg-gradient-to-r from-[#2563EB] to-[#38BDF8]"
+          className="fixed left-0 right-0 top-0 z-50 h-[2px] origin-left scale-x-0 bg-[#38BDF8]"
         />
 
         <div className="relative z-10 flex min-h-dvh flex-col">
@@ -235,21 +301,21 @@ export function PortfolioApp() {
 
           <main id="main-content" className="flex-1">
             {/* Hero: Personal Introduction + Interactive 3D ID Card */}
-            <section className="mx-auto max-w-[1080px] px-5 pb-16 pt-12 sm:px-8 sm:pb-24 sm:pt-20">
-              <div className="grid items-start gap-10 lg:grid-cols-[1.25fr_0.9fr] lg:gap-12">
+            <section
+              id="hero"
+              className="mx-auto max-w-[1080px] px-5 pb-16 pt-12 sm:px-8 sm:pb-24 sm:pt-20"
+            >
+              <div className="grid items-start gap-10 lg:grid-cols-[1.25fr_0.9fr] lg:items-center lg:gap-12">
                 <div>
-                  <p className="hero-stagger inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#0E1219]/90 px-3 py-1.5 font-mono text-xs text-[#9AA5B4]">
-                    <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
-                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#10B981] opacity-75" />
-                      <span className="relative inline-flex h-2 w-2 rounded-full bg-[#10B981]" />
-                    </span>
-                    <ScrambleText text={t.hero.status} />
+                  <p className="hero-stagger inline-flex items-center gap-2 font-mono text-xs text-[#9AA5B4]">
+                    <span
+                      className="inline-block h-2 w-2 shrink-0 rounded-full bg-[#10B981]"
+                      aria-hidden="true"
+                    />
+                    <span>{t.hero.status}</span>
                   </p>
 
-                  <p className="hero-stagger mt-6 text-base font-medium text-[#9AA5B4] sm:text-lg">
-                    {t.hero.greeting}
-                  </p>
-                  <h1 className="hero-stagger mt-1.5 text-4xl font-semibold leading-[1.08] tracking-tight text-[#F3F6FA] sm:text-5xl lg:text-[3.35rem]">
+                  <h1 className="hero-stagger mt-5 text-4xl font-semibold leading-[1.08] tracking-tight text-[#F3F6FA] sm:text-5xl lg:text-[3.25rem]">
                     {t.hero.name}
                   </h1>
                   <p className="hero-stagger mt-4 max-w-[46ch] text-lg font-medium leading-snug text-[#F3F6FA] sm:text-xl">
@@ -262,14 +328,14 @@ export function PortfolioApp() {
                   <div className="hero-stagger mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
                     <MagneticButton
                       href="#about"
-                      className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-md bg-[#2563EB] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#1D4ED8]"
+                      className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-[#F3F6FA] px-5 text-sm font-semibold text-[#07090D] transition-colors hover:bg-[#38BDF8]"
                     >
                       <span>{t.hero.primaryCta}</span>
                       <ArrowDown className="h-4 w-4" aria-hidden="true" />
                     </MagneticButton>
                     <MagneticButton
                       href="#playground"
-                      className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-md border border-white/15 bg-[#0E1219] px-5 text-sm font-semibold text-[#F3F6FA] transition-colors hover:border-[#38BDF8]/60"
+                      className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md border border-white/15 bg-[#0E1219] px-5 text-sm font-semibold text-[#F3F6FA] transition-colors hover:border-[#38BDF8]/60"
                     >
                       <Terminal
                         className="h-4 w-4 text-[#38BDF8]"
@@ -285,25 +351,28 @@ export function PortfolioApp() {
                   <SpotlightTiltCard maxTilt={6} className="p-6">
                     <aside aria-label={t.hero.idCard.title}>
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="rounded border border-[#38BDF8]/30 bg-[#38BDF8]/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#38BDF8]">
-                          {t.hero.idCard.badge}
+                        <span className="rounded border border-[#38BDF8]/30 bg-[#38BDF8]/10 px-2.5 py-0.5 font-mono text-xs font-medium text-[#38BDF8]">
+                          <ScrambleText text={t.hero.idCard.badge} />
                         </span>
-                        <span className="font-mono text-[11px] text-[#10B981]">
+                        <span
+                          aria-label={t.hero.idCard.localTimeLabel}
+                          className="font-mono text-xs text-[#10B981]"
+                        >
                           {hcmTime}
                         </span>
                       </div>
 
-                      <h2 className="mt-4 font-mono text-xs font-semibold uppercase tracking-wider text-[#9AA5B4]">
+                      <h2 className="mt-4 text-sm font-semibold text-[#F3F6FA]">
                         {t.hero.idCard.title}
                       </h2>
 
                       <dl className="mt-3 divide-y divide-white/10">
-                        {t.hero.idCard.fields.map((item) => (
+                        {t.hero.idCard.fields.map((item, idx) => (
                           <div
-                            key={item.label}
+                            key={idx}
                             className="flex flex-col gap-1 py-2.5 first:pt-0"
                           >
-                            <dt className="font-mono text-[11px] text-[#647082]">
+                            <dt className="font-mono text-xs text-[#8492A6]">
                               {item.label}
                             </dt>
                             <dd className="text-sm font-medium text-[#F3F6FA]">
@@ -313,7 +382,7 @@ export function PortfolioApp() {
                         ))}
 
                         <div className="flex flex-col gap-1 pt-2.5">
-                          <dt className="font-mono text-[11px] text-[#647082]">
+                          <dt className="font-mono text-xs text-[#8492A6]">
                             {t.hero.idCard.githubLabel}
                           </dt>
                           <dd>
@@ -321,7 +390,7 @@ export function PortfolioApp() {
                               href={t.githubUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex min-h-[36px] items-center gap-1 break-all font-mono text-xs font-semibold text-[#38BDF8] hover:underline"
+                              className="inline-flex min-h-11 items-center gap-1 break-all font-mono text-xs font-semibold text-[#38BDF8] hover:underline"
                             >
                               <span>{t.githubHandle}</span>
                               <ArrowUpRight
@@ -333,7 +402,7 @@ export function PortfolioApp() {
                         </div>
                       </dl>
 
-                      <p className="mt-3 border-t border-white/10 pt-3 font-mono text-[11px] text-[#647082]">
+                      <p className="mt-3 hidden border-t border-white/10 pt-3 font-mono text-xs text-[#8492A6] md:block">
                         {t.hero.idCard.hint}
                       </p>
                     </aside>
@@ -348,10 +417,7 @@ export function PortfolioApp() {
                 <div className="grid gap-8 lg:grid-cols-[240px_1fr] lg:gap-12">
                   <div>
                     <p className="font-mono text-xs font-semibold text-[#38BDF8]">
-                      {t.about.index}
-                    </p>
-                    <p className="mt-1 font-mono text-xs font-medium uppercase tracking-wider text-[#647082]">
-                      {t.about.label}
+                      {t.about.index} · {t.about.label}
                     </p>
                     <h2 className="mt-2.5 text-2xl font-semibold tracking-tight text-[#F3F6FA] sm:text-[1.75rem]">
                       {t.about.title}
@@ -360,13 +426,14 @@ export function PortfolioApp() {
 
                   <div>
                     <div className="max-w-[65ch] space-y-4 text-base leading-[1.75] text-[#9AA5B4]">
-                      {t.about.paragraphs.map((paragraph) => (
-                        <p key={paragraph}>{paragraph}</p>
+                      {t.about.paragraphs.map((paragraph, idx) => (
+                        <p key={idx}>{paragraph}</p>
                       ))}
                     </div>
 
                     <InteractiveFlipPrinciples
                       title={t.about.principlesTitle}
+                      hint={t.about.principlesHint}
                       flipHint={t.about.flipHint}
                       backHint={t.about.backHint}
                       principles={t.about.principles}
@@ -382,10 +449,7 @@ export function PortfolioApp() {
                 <div className="grid gap-8 lg:grid-cols-[240px_1fr] lg:gap-12">
                   <div>
                     <p className="font-mono text-xs font-semibold text-[#38BDF8]">
-                      {t.playground.index}
-                    </p>
-                    <p className="mt-1 font-mono text-xs font-medium uppercase tracking-wider text-[#647082]">
-                      {t.playground.label}
+                      {t.playground.index} · {t.playground.label}
                     </p>
                     <h2 className="mt-2.5 text-2xl font-semibold tracking-tight text-[#F3F6FA] sm:text-[1.75rem]">
                       {t.playground.title}
@@ -413,10 +477,7 @@ export function PortfolioApp() {
                 <div className="grid gap-8 lg:grid-cols-[240px_1fr] lg:gap-12">
                   <div>
                     <p className="font-mono text-xs font-semibold text-[#38BDF8]">
-                      {t.focus.index}
-                    </p>
-                    <p className="mt-1 font-mono text-xs font-medium uppercase tracking-wider text-[#647082]">
-                      {t.focus.label}
+                      {t.focus.index} · {t.focus.label}
                     </p>
                     <h2 className="mt-2.5 text-2xl font-semibold tracking-tight text-[#F3F6FA] sm:text-[1.75rem]">
                       {t.focus.title}
@@ -436,10 +497,7 @@ export function PortfolioApp() {
                 <div className="grid gap-8 lg:grid-cols-[240px_1fr] lg:gap-12">
                   <div>
                     <p className="font-mono text-xs font-semibold text-[#38BDF8]">
-                      {t.projects.index}
-                    </p>
-                    <p className="mt-1 font-mono text-xs font-medium uppercase tracking-wider text-[#647082]">
-                      {t.projects.label}
+                      {t.projects.index} · {t.projects.label}
                     </p>
                     <h2 className="mt-2.5 text-2xl font-semibold tracking-tight text-[#F3F6FA] sm:text-[1.75rem]">
                       {t.projects.title}
@@ -457,7 +515,7 @@ export function PortfolioApp() {
                         href={t.githubUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-medium text-[#F3F6FA] underline decoration-white/20 underline-offset-4 transition-colors hover:text-[#38BDF8] hover:decoration-[#38BDF8]"
+                        className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-[#F3F6FA] underline decoration-white/20 underline-offset-4 transition-colors hover:text-[#38BDF8] hover:decoration-[#38BDF8]"
                       >
                         <span>{t.projects.moreOnGithubLabel}</span>
                         <ArrowUpRight
@@ -477,10 +535,7 @@ export function PortfolioApp() {
                 <div className="grid gap-8 lg:grid-cols-[240px_1fr] lg:gap-12">
                   <div>
                     <p className="font-mono text-xs font-semibold text-[#38BDF8]">
-                      {t.contact.index}
-                    </p>
-                    <p className="mt-1 font-mono text-xs font-medium uppercase tracking-wider text-[#647082]">
-                      {t.contact.label}
+                      {t.contact.index} · {t.contact.label}
                     </p>
                     <h2 className="mt-2.5 text-2xl font-semibold tracking-tight text-[#F3F6FA] sm:text-[1.75rem]">
                       {t.contact.title}
@@ -500,22 +555,22 @@ export function PortfolioApp() {
                         href={t.githubUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-md bg-[#2563EB] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#1D4ED8]"
+                        className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-[#F3F6FA] px-5 text-sm font-semibold text-[#07090D] transition-colors hover:bg-[#38BDF8]"
                       >
                         <span>{t.contact.githubCta}</span>
                         <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                       </MagneticButton>
                       <CopyUrlButton
-                        locale={locale}
                         label={t.contact.copyCta}
                         copiedLabel={t.contact.copiedCta}
+                        onCopy={handleCopyLink}
                       />
                     </div>
 
                     <dl className="mt-10 grid gap-6 border-t border-white/10 pt-6 sm:grid-cols-3">
-                      {t.contact.meta.map((item) => (
-                        <div key={item.label}>
-                          <dt className="font-mono text-xs text-[#647082]">
+                      {t.contact.meta.map((item, idx) => (
+                        <div key={idx}>
+                          <dt className="font-mono text-xs text-[#8492A6]">
                             {item.label}
                           </dt>
                           <dd className="mt-1 text-sm font-medium text-[#F3F6FA]">
@@ -530,7 +585,7 @@ export function PortfolioApp() {
             </section>
           </main>
 
-          <footer className="border-t border-white/10 bg-[#07090D]/90 pb-28">
+          <footer className="border-t border-white/10 bg-[#07090D]/90 pb-24">
             <div className="mx-auto flex max-w-[1080px] flex-col justify-between gap-4 px-5 py-8 text-xs text-[#9AA5B4] sm:flex-row sm:items-center sm:px-8">
               <p className="font-medium text-[#F3F6FA]">{t.footer.copyright}</p>
 
@@ -538,11 +593,11 @@ export function PortfolioApp() {
                 <button
                   type="button"
                   onClick={() => setEffectsEnabled((prev) => !prev)}
-                  className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-md border border-white/10 bg-[#0E1219] px-3 font-mono text-[11px] text-[#9AA5B4] transition-colors hover:border-[#38BDF8]/40 hover:text-[#F3F6FA]"
+                  className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-md border border-white/10 bg-[#0E1219] px-3 font-mono text-xs text-[#9AA5B4] transition-colors hover:border-[#38BDF8]/40 hover:text-[#F3F6FA]"
                 >
-                  <Sparkles
+                  <SlidersHorizontal
                     className={`h-3.5 w-3.5 ${
-                      effectsEnabled ? "text-[#10B981]" : "text-[#647082]"
+                      effectsEnabled ? "text-[#10B981]" : "text-[#8492A6]"
                     }`}
                     aria-hidden="true"
                   />
@@ -557,7 +612,7 @@ export function PortfolioApp() {
                   href={t.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[44px] items-center gap-1 font-mono font-medium text-[#F3F6FA] transition-colors hover:text-[#38BDF8]"
+                  className="inline-flex min-h-11 items-center gap-1 font-mono font-medium text-[#F3F6FA] transition-colors hover:text-[#38BDF8]"
                 >
                   <span>{t.githubHandle}</span>
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -565,7 +620,7 @@ export function PortfolioApp() {
 
                 <a
                   href="#top"
-                  className="inline-flex min-h-[44px] items-center gap-1 font-medium text-[#9AA5B4] transition-colors hover:text-[#F3F6FA]"
+                  className="inline-flex min-h-11 items-center gap-1 font-medium text-[#9AA5B4] transition-colors hover:text-[#F3F6FA]"
                 >
                   <span>{t.footer.backToTop}</span>
                   <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
@@ -585,7 +640,6 @@ export function PortfolioApp() {
           open={paletteOpen}
           onClose={() => setPaletteOpen(false)}
           content={t}
-          locale={locale}
           effectsEnabled={effectsEnabled}
           onToggleEffects={() => setEffectsEnabled((prev) => !prev)}
           onToggleLocale={handleToggleLocale}

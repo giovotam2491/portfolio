@@ -14,6 +14,7 @@ interface PersonalTerminalProps {
 
 interface TerminalEntry {
   id: string;
+  isWelcome?: boolean;
   command?: string;
   lines: string[];
   isError?: boolean;
@@ -26,8 +27,9 @@ export function PersonalTerminal({
   onToggleLocale,
   onJumpSection,
 }: PersonalTerminalProps) {
+  const nextIdRef = useRef(1);
   const [entries, setEntries] = useState<TerminalEntry[]>(() => [
-    { id: "welcome", lines: data.welcomeLines },
+    { id: "welcome-0", isWelcome: true, lines: data.welcomeLines },
   ]);
   const [input, setInput] = useState("");
   const [history, setHistory] = useState<string[]>([]);
@@ -35,12 +37,11 @@ export function PersonalTerminal({
   const logRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    setEntries((prev) => {
-      if (prev.length === 1 && prev[0].id === "welcome") {
-        return [{ id: "welcome", lines: data.welcomeLines }];
-      }
-      return prev;
-    });
+    setEntries((prev) =>
+      prev.map((entry) =>
+        entry.isWelcome ? { ...entry, lines: data.welcomeLines } : entry
+      )
+    );
   }, [data.welcomeLines, locale]);
 
   useEffect(() => {
@@ -48,6 +49,12 @@ export function PersonalTerminal({
       logRef.current.scrollTop = logRef.current.scrollHeight;
     }
   }, [entries]);
+
+  function makeId(prefix = "entry") {
+    const num = nextIdRef.current;
+    nextIdRef.current += 1;
+    return `${prefix}-${num}`;
+  }
 
   function executeCommand(raw: string) {
     const cmd = raw.trim().toLowerCase();
@@ -58,7 +65,9 @@ export function PersonalTerminal({
     setInput("");
 
     if (cmd === "clear") {
-      setEntries([{ id: `welcome-${Date.now()}`, lines: data.welcomeLines }]);
+      setEntries([
+        { id: makeId("welcome"), isWelcome: true, lines: data.welcomeLines },
+      ]);
       return;
     }
 
@@ -66,7 +75,7 @@ export function PersonalTerminal({
       setEntries((prev) => [
         ...prev,
         {
-          id: `${Date.now()}`,
+          id: makeId(),
           command: cmd,
           lines: data.responses.langSwitched,
         },
@@ -85,12 +94,15 @@ export function PersonalTerminal({
       contact: data.responses.contact,
     };
 
-    const matchedLines = validMap[cmd];
+    const matchedLines = Object.hasOwn(validMap, cmd)
+      ? validMap[cmd]
+      : undefined;
+
     if (matchedLines) {
       setEntries((prev) => [
         ...prev,
         {
-          id: `${Date.now()}`,
+          id: makeId(),
           command: cmd,
           lines: matchedLines,
           showProjectJump: cmd === "chotmau",
@@ -102,7 +114,7 @@ export function PersonalTerminal({
     setEntries((prev) => [
       ...prev,
       {
-        id: `${Date.now()}`,
+        id: makeId(),
         command: cmd,
         lines: [data.responses.unknown],
         isError: true,
@@ -131,7 +143,7 @@ export function PersonalTerminal({
   }
 
   return (
-    <div className="overflow-hidden rounded-xl border border-white/10 bg-[#0B0F16] shadow-2xl shadow-black/40">
+    <div className="overflow-hidden rounded-xl border border-white/10 bg-[#0B0F16]">
       {/* Terminal Window Bar */}
       <div className="flex items-center justify-between gap-3 border-b border-white/10 bg-[#121823] px-4 py-3">
         <div className="flex items-center gap-2">
@@ -160,22 +172,22 @@ export function PersonalTerminal({
           type="button"
           onClick={() => executeCommand("clear")}
           aria-label={data.clearLabel}
-          className="inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded border border-white/10 bg-white/5 px-2.5 font-mono text-[11px] text-[#9AA5B4] transition-colors hover:border-[#38BDF8]/40 hover:text-[#F3F6FA]"
+          className="inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-1.5 rounded-md border border-white/10 bg-white/5 px-3 font-mono text-xs text-[#9AA5B4] transition-colors hover:border-[#38BDF8]/40 hover:text-[#F3F6FA]"
         >
-          <RotateCcw className="h-3 w-3" aria-hidden="true" />
+          <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
           <span className="hidden sm:inline">{data.clearLabel}</span>
         </button>
       </div>
 
-      {/* Quick Command Chips */}
-      <div className="flex flex-wrap gap-1.5 border-b border-white/10 bg-[#0E131D] px-4 py-2.5">
+      {/* Quick Command Chips: single horizontal scroll row on mobile */}
+      <div className="flex flex-nowrap gap-1.5 overflow-x-auto border-b border-white/10 bg-[#0E131D] px-4 py-2 sm:flex-wrap">
         {data.quickCommands.map((cmd) => (
           <motion.button
             key={cmd}
             type="button"
             whileTap={{ scale: 0.95 }}
             onClick={() => executeCommand(cmd)}
-            className="min-h-[38px] cursor-pointer rounded-md border border-white/10 bg-[#141A24] px-3 font-mono text-xs text-[#9AA5B4] transition-colors hover:border-[#38BDF8]/50 hover:text-[#38BDF8]"
+            className="min-h-11 shrink-0 cursor-pointer rounded-md border border-white/10 bg-[#141A24] px-3 font-mono text-xs text-[#9AA5B4] transition-colors hover:border-[#38BDF8]/50 hover:text-[#38BDF8]"
           >
             {cmd}
           </motion.button>
@@ -193,12 +205,12 @@ export function PersonalTerminal({
             key={entry.id}
             initial={{ opacity: 0, y: 4 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.18 }}
+            transition={{ duration: 0.16 }}
             className="space-y-1"
           >
             {entry.command && (
               <p className="text-[#10B981]">
-                <span className="text-[#647082]">$ </span>
+                <span className="text-[#8492A6]">$ </span>
                 <span className="text-[#F3F6FA]">{entry.command}</span>
               </p>
             )}
@@ -216,7 +228,7 @@ export function PersonalTerminal({
               <button
                 type="button"
                 onClick={() => onJumpSection("projects")}
-                className="mt-1.5 inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded border border-[#38BDF8]/40 bg-[#38BDF8]/10 px-3 text-xs font-medium text-[#38BDF8] transition-colors hover:bg-[#38BDF8]/20"
+                className="mt-1.5 inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-md border border-[#38BDF8]/40 bg-[#38BDF8]/10 px-3 text-xs font-medium text-[#38BDF8] transition-colors hover:bg-[#38BDF8]/20"
               >
                 <span>{data.jumpProjectLabel}</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -232,7 +244,7 @@ export function PersonalTerminal({
           event.preventDefault();
           executeCommand(input);
         }}
-        className="flex items-center gap-2 border-t border-white/10 bg-[#0E131D] px-4 py-2.5 sm:px-5"
+        className="flex items-center gap-2 border-t border-white/10 bg-[#0E131D] px-4 py-2 focus-within:ring-2 focus-within:ring-inset focus-within:ring-[#38BDF8] sm:px-5"
       >
         <span
           className="font-mono text-xs font-semibold text-[#10B981]"
@@ -250,12 +262,12 @@ export function PersonalTerminal({
           autoComplete="off"
           autoCapitalize="none"
           spellCheck={false}
-          className="min-h-[42px] min-w-0 flex-1 bg-transparent font-mono text-xs text-[#F3F6FA] placeholder:text-[#647082] focus:outline-none"
+          className="min-h-11 min-w-0 flex-1 bg-transparent font-mono text-base text-[#F3F6FA] placeholder:text-[#8492A6] focus:outline-none sm:text-xs"
         />
         <motion.button
           type="submit"
           whileTap={{ scale: 0.96 }}
-          className="min-h-[40px] shrink-0 cursor-pointer rounded-md bg-[#2563EB] px-3.5 font-mono text-xs font-semibold text-white transition-colors hover:bg-[#1D4ED8]"
+          className="min-h-11 shrink-0 cursor-pointer rounded-md bg-[#F3F6FA] px-4 font-mono text-xs font-semibold text-[#07090D] transition-colors hover:bg-[#38BDF8]"
         >
           {data.runLabel}
         </motion.button>

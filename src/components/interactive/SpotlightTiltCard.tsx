@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
 import {
   motion,
   useMotionTemplate,
@@ -14,14 +14,17 @@ interface SpotlightTiltCardProps {
   children: ReactNode;
   className?: string;
   maxTilt?: number;
+  tilt?: boolean;
 }
 
 export function SpotlightTiltCard({
   children,
   className = "",
   maxTilt = 6,
+  tilt = true,
 }: SpotlightTiltCardProps) {
   const shouldReduceMotion = useReducedMotion();
+  const rectRef = useRef<DOMRect | null>(null);
 
   const normX = useMotionValue(0);
   const normY = useMotionValue(0);
@@ -38,47 +41,63 @@ export function SpotlightTiltCard({
 
   const spotlightBackground = useMotionTemplate`radial-gradient(280px circle at ${spotX}px ${spotY}px, rgba(56, 189, 248, 0.14), transparent 72%)`;
 
-  function updateCoords(clientX: number, clientY: number, rect: DOMRect) {
+  function updateCoords(
+    clientX: number,
+    clientY: number,
+    rect: DOMRect,
+    pointerType: string
+  ) {
     const localX = clientX - rect.left;
     const localY = clientY - rect.top;
     spotX.set(localX);
     spotY.set(localY);
     spotOpacity.set(1);
 
-    if (!shouldReduceMotion && rect.width > 0 && rect.height > 0) {
+    if (
+      tilt &&
+      pointerType === "mouse" &&
+      !shouldReduceMotion &&
+      rect.width > 0 &&
+      rect.height > 0
+    ) {
       normX.set(localX / rect.width - 0.5);
       normY.set(localY / rect.height - 0.5);
     }
   }
 
   function resetCoords() {
+    rectRef.current = null;
     normX.set(0);
     normY.set(0);
     spotOpacity.set(0);
   }
 
+  const applyTilt = tilt && !shouldReduceMotion;
+
   return (
-    <div className="perspective-1000">
+    <div className={applyTilt ? "perspective-1000" : undefined}>
       <motion.div
+        onPointerEnter={(event) => {
+          rectRef.current = event.currentTarget.getBoundingClientRect();
+        }}
         onPointerMove={(event) => {
-          const rect = event.currentTarget.getBoundingClientRect();
-          updateCoords(event.clientX, event.clientY, rect);
+          if (event.pointerType !== "mouse") return;
+          const rect =
+            rectRef.current ?? event.currentTarget.getBoundingClientRect();
+          rectRef.current = rect;
+          updateCoords(event.clientX, event.clientY, rect, event.pointerType);
         }}
         onPointerDown={(event) => {
-          const rect = event.currentTarget.getBoundingClientRect();
-          updateCoords(event.clientX, event.clientY, rect);
+          if (event.pointerType !== "mouse") return;
+          const rect =
+            rectRef.current ?? event.currentTarget.getBoundingClientRect();
+          rectRef.current = rect;
+          updateCoords(event.clientX, event.clientY, rect, event.pointerType);
         }}
+        onPointerUp={resetCoords}
         onPointerLeave={resetCoords}
         onPointerCancel={resetCoords}
-        style={
-          shouldReduceMotion
-            ? undefined
-            : {
-                rotateX,
-                rotateY,
-                transformStyle: "preserve-3d",
-              }
-        }
+        style={applyTilt ? { rotateX, rotateY } : undefined}
         className={`relative overflow-hidden rounded-xl border border-white/10 bg-[#0E1219]/90 transition-colors hover:border-[#38BDF8]/35 ${className}`}
       >
         <motion.div

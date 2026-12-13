@@ -23,3 +23,10 @@ next-env.d.ts
 npm-debug.log*
 yarn-debug.log*
 pnpm-debug.log*
+
+# company memory, local agent rules & knowledge graph (local only)
+AGENTS.md
+vault/
+graphify-out/
+scripts/
+__pycache__/

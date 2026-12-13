@@ -8,7 +8,8 @@ interface ScrambleTextProps {
   className?: string;
 }
 
-const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_./#";
+const GLYPHS =
+  "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_./#";
 const PRESERVED = /[\s·.,\-–—&()]/;
 
 export function ScrambleText({ text, className = "" }: ScrambleTextProps) {
@@ -24,7 +25,7 @@ export function ScrambleText({ text, className = "" }: ScrambleTextProps) {
       return;
     }
 
-    const duration = 420;
+    const duration = 380;
     const start = performance.now();
 
     function step(now: number) {
@@ -59,12 +60,9 @@ export function ScrambleText({ text, className = "" }: ScrambleTextProps) {
   }, [runScramble]);
 
   return (
-    <span
-      onMouseEnter={runScramble}
-      onClick={runScramble}
-      className={className}
-    >
-      {display}
+    <span onMouseEnter={runScramble} className={className}>
+      <span className="sr-only">{text}</span>
+      <span aria-hidden="true">{display}</span>
     </span>
   );
 }

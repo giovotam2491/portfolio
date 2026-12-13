@@ -1,18 +1,5 @@
 export type Locale = "vi" | "en";
 
-export interface TerminalCommandId {
-  id:
-    | "help"
-    | "whoami"
-    | "about"
-    | "skills"
-    | "principles"
-    | "chotmau"
-    | "contact"
-    | "lang"
-    | "clear";
-}
-
 export interface PortfolioContent {
   skipToContent: string;
   brandName: string;
@@ -25,13 +12,11 @@ export interface PortfolioContent {
     projects: string;
     contact: string;
     githubLabel: string;
-    cmdLabel: string;
-    menuOpen: string;
-    menuClose: string;
+    primaryAria: string;
+    langSwitcherAria: string;
   };
   hero: {
     status: string;
-    greeting: string;
     name: string;
     headline: string;
     bio: string;
@@ -55,6 +40,7 @@ export interface PortfolioContent {
     title: string;
     paragraphs: string[];
     principlesTitle: string;
+    principlesHint: string;
     flipHint: string;
     backHint: string;
     principles: {
@@ -62,6 +48,7 @@ export interface PortfolioContent {
       index: string;
       title: string;
       summary: string;
+      backLabel: string;
       detail: string;
       proofTag: string;
     }[];
@@ -169,6 +156,7 @@ export interface PortfolioContent {
     }[];
   };
   dock: {
+    ariaLabel: string;
     home: string;
     about: string;
     playground: string;
@@ -212,24 +200,22 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
       projects: "Dự án",
       contact: "Liên hệ",
       githubLabel: "GitHub",
-      cmdLabel: "Lệnh",
-      menuOpen: "Mở menu điều hướng",
-      menuClose: "Đóng menu điều hướng",
+      primaryAria: "Điều hướng chính",
+      langSwitcherAria: "Chuyển ngôn ngữ",
     },
     hero: {
       status: "TP. Hồ Chí Minh · Sẵn sàng cho cơ hội mới & hợp tác",
-      greeting: "Xin chào, tôi là",
-      name: "Nguyễn Tấn Tài.",
+      name: "Nguyễn Tấn Tài",
       headline:
-        "Kỹ sư sản phẩm Full-Stack & AI-Native — tôi biến ý tưởng và bản mẫu thành ứng dụng web vận hành bền vững.",
-      bio: "Hằng ngày tôi trực tiếp thiết kế kiến trúc và viết mã xuyên suốt từ giao diện, API đến cơ sở dữ liệu bằng Next.js, TypeScript, Node.js và PostgreSQL. Tôi vừa xây dựng sản phẩm web mới từ đầu, vừa chuẩn hóa các ứng dụng dựng nhanh bằng AI để sẵn sàng phục vụ người dùng thật.",
+        "Kỹ sư sản phẩm Full-Stack & AI-Native — biến ý tưởng và bản mẫu thành ứng dụng web vận hành bền vững.",
+      bio: "Tôi trực tiếp thiết kế kiến trúc và viết mã xuyên suốt từ giao diện, API đến cơ sở dữ liệu bằng Next.js, TypeScript, Node.js và PostgreSQL.",
       primaryCta: "Về tôi & Tư duy",
       secondaryCta: "Thử Terminal",
       idCard: {
-        badge: "HỒ SƠ KỸ SƯ",
+        badge: "Hồ sơ kỹ sư",
         title: "Thông số nhanh",
-        localTimeLabel: "Giờ địa phương",
-        hint: "Chạm hoặc nghiêng thẻ để xem hiệu ứng 3D",
+        localTimeLabel: "Giờ địa phương TP. Hồ Chí Minh",
+        hint: "Di chuột để nghiêng thẻ 3D",
         fields: [
           { label: "Vai trò", value: "Full-Stack & AI-Native Engineer" },
           { label: "Địa điểm", value: "TP. Hồ Chí Minh (GMT+7)" },
@@ -245,11 +231,12 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
       label: "Về tôi",
       title: "Tôi là ai và đang tập trung vào điều gì",
       paragraphs: [
-        "Tôi làm việc theo hướng kỹ sư sản phẩm toàn diện (end-to-end): từ lúc phác thảo luồng người dùng, thiết kế bảng dữ liệu cho tới khi đóng gói và đưa hệ thống lên server chạy ổn định. Điều tôi quan tâm nhất không phải là một bản demo nhìn bắt mắt trong vài phút, mà là ứng dụng có giữ được sự chính xác và tin cậy khi có người dùng và giao dịch thật hay không.",
-        "Với sự hỗ trợ của các công cụ AI hiện nay, tốc độ dựng giao diện hay bản mẫu ban đầu đã nhanh hơn rất nhiều. Nhưng phần quyết định một sản phẩm có sống được ở môi trường production hay không vẫn nằm ở nền tảng kỹ thuật: ranh giới phân quyền dữ liệu, xử lý webhook thanh toán không trùng lặp, luồng tải tệp an toàn và bộ kiểm thử để tự tin thay đổi về sau.",
-        "Hiện tôi sinh sống tại TP. Hồ Chí Minh, làm việc linh hoạt theo múi giờ Việt Nam và quốc tế. Tôi đang tìm kiếm cơ hội đồng hành dài hạn ở vị trí Full-Stack / Product Engineer (Remote hoặc tại TP. HCM), đồng thời nhận hợp tác phát triển MVP hoặc nâng cấp các codebase cần gia cố chuẩn production.",
+        "Tôi làm việc theo hướng kỹ sư sản phẩm toàn diện (end-to-end): từ lúc phác thảo luồng người dùng, thiết kế bảng dữ liệu cho tới khi đóng gói và đưa hệ thống lên server chạy ổn định. Điều tôi ưu tiên là sự chính xác và tin cậy khi ứng dụng đón người dùng và giao dịch thật.",
+        "Công cụ AI giúp dựng bản mẫu ban đầu rất nhanh, nhưng độ bền ở môi trường production vẫn nằm ở nền tảng kỹ thuật: ranh giới phân quyền dữ liệu, webhook thanh toán chống trùng lặp, stream tệp an toàn và kiểm thử tự động.",
+        "Tôi ưu tiên đồng hành dài hạn ở vị trí Full-Stack / Product Engineer (Remote hoặc làm việc trực tiếp), đồng thời nhận hợp tác xây dựng MVP từ đầu hoặc gia cố các codebase sẵn có.",
       ],
-      principlesTitle: "Cách tôi làm việc (Chạm từng thẻ để lật xem chi tiết)",
+      principlesTitle: "Cách tôi làm việc",
+      principlesHint: "Chạm từng thẻ để xem thực tế áp dụng.",
       flipHint: "Chạm để lật",
       backHint: "Chạm để quay lại",
       principles: [
@@ -258,8 +245,9 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
           index: "01",
           title: "Dữ liệu & bảo mật đi trước giao diện",
           summary: "Khóa chặt schema, giao dịch và quyền sở hữu ngay từ đầu.",
+          backLabel: "Thực tế áp dụng",
           detail:
-            "Tôi luôn chốt cấu trúc PostgreSQL, ràng buộc giao dịch và phân quyền sở hữu dữ liệu (RLS/ownership checks) trước khi nối sâu vào tầng UI.",
+            "Chốt ràng buộc bảng PostgreSQL, khóa trạng thái trong transaction, cô lập bí mật phía server và kiểm tra quyền sở hữu ở mọi route trước khi nối UI.",
           proofTag: "PostgreSQL · RLS · Server Secrets",
         },
         {
@@ -267,8 +255,9 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
           index: "02",
           title: "Mã nguồn rõ ràng, dễ bàn giao",
           summary: "TypeScript chặt chẽ kèm test tự động để team dễ tiếp quản.",
+          backLabel: "Thực tế áp dụng",
           detail:
-            "Tôi ưu tiên TypeScript chặt chẽ, tách biệt cấu trúc sạch sẽ và viết sẵn kiểm thử tự động (node:test, Playwright) để đội ngũ kế tiếp dễ tiếp quản.",
+            "Tách lớp module độc lập, không dùng kiểu any lỏng lẻo và viết sẵn bộ kiểm thử API (node:test) cùng luồng trình duyệt (Playwright) trước khi bàn giao.",
           proofTag: "TypeScript · node:test · Playwright",
         },
         {
@@ -276,8 +265,9 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
           index: "03",
           title: "Tốc độ từ AI, kiểm chứng bằng kỹ thuật",
           summary: "Dùng AI tăng tốc lát cắt, tự tay kiểm duyệt kiến trúc.",
+          backLabel: "Thực tế áp dụng",
           detail:
-            "Tôi tận dụng AI để tăng tốc triển khai các lát cắt tính năng, nhưng mọi quyết định về kiến trúc, bảo mật và hiệu năng đều được rà soát và kiểm chứng thủ công.",
+            "Khai thác AI cho các lát cắt tính năng lặp lại, đồng thời rà soát thủ công hiệu năng truy vấn, race condition thanh toán và tương thích di động.",
           proofTag: "AI-Native · Architecture Audit",
         },
       ],
@@ -289,10 +279,10 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
       subtitle:
         "Gõ lệnh hoặc chạm nhanh các nút bên dưới để khám phá hồ sơ theo cách của một kỹ sư.",
       welcomeLines: [
-        "ntt-profile v2.0 — Đang chạy trên môi trường hồ sơ cá nhân của Nguyễn Tấn Tài.",
-        "Gõ 'help' hoặc chạm các lệnh gợi ý bên dưới để xem thông tin chi tiết.",
+        "ntt-profile v2.0 — Hồ sơ tương tác của Nguyễn Tấn Tài.",
+        "Gõ 'help' hoặc chạm các lệnh gợi ý bên dưới để xem chi tiết.",
       ],
-      placeholder: "Nhập lệnh (vd: whoami, skills, chotmau)...",
+      placeholder: "Nhập lệnh (vd: whoami, chotmau)",
       runLabel: "Chạy",
       clearLabel: "Xóa màn hình",
       jumpProjectLabel: "Đi tới mục Dự án ChốtMẫu",
@@ -679,7 +669,7 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
       index: "05",
       label: "Liên hệ",
       title: "Kết nối cho công việc hoặc dự án mới",
-      body: "Tôi luôn cởi mở trao đổi về các vị trí Full-Stack / Product Engineer (Remote hoặc TP. Hồ Chí Minh), cũng như hợp tác xây dựng MVP hoặc nâng cấp ứng dụng sẵn sàng chạy thật.",
+      body: "Tôi sẵn sàng trao đổi về vai trò Full-Stack / Product Engineer toàn thời gian hoặc đồng hành phát triển MVP và nâng cấp ứng dụng chạy thật.",
       note: "Bạn có thể xem mã nguồn trực tiếp trên GitHub hoặc sao chép liên kết hồ sơ này để gửi nhanh cho đội ngũ của mình.",
       githubCta: "Mở GitHub",
       copyCta: "Sao chép link hồ sơ",
@@ -691,6 +681,7 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
       ],
     },
     dock: {
+      ariaLabel: "Thanh điều hướng nhanh",
       home: "Đầu trang",
       about: "Về tôi",
       playground: "Terminal",
@@ -701,14 +692,14 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
     },
     palette: {
       title: "Bảng điều khiển nhanh",
-      placeholder: "Tìm mục hoặc hành động...",
+      placeholder: "Tìm mục hoặc hành động",
       empty: "Không có kết quả phù hợp.",
       closeLabel: "Đóng",
       effectsOn: "Hiệu ứng nền tương tác: Đang bật (bấm để tắt)",
       effectsOff: "Hiệu ứng nền tương tác: Đang tắt (bấm để bật)",
       switchLang: "Chuyển ngôn ngữ sang English (EN)",
       copyLink: "Sao chép liên kết hồ sơ",
-      copiedLink: "Đã sao chép liên kết!",
+      copiedLink: "Đã sao chép liên kết",
       openGithub: "Mở GitHub (github.com/giovotam2491)",
       sectionsGroup: "Điều hướng nhanh",
       actionsGroup: "Hành động",
@@ -732,24 +723,22 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
       projects: "Projects",
       contact: "Contact",
       githubLabel: "GitHub",
-      cmdLabel: "Cmd",
-      menuOpen: "Open navigation menu",
-      menuClose: "Close navigation menu",
+      primaryAria: "Primary navigation",
+      langSwitcherAria: "Language switcher",
     },
     hero: {
       status: "Ho Chi Minh City · Open to roles & collaborations",
-      greeting: "Hello, I'm",
-      name: "Nguyen Tan Tai.",
+      name: "Nguyen Tan Tai",
       headline:
-        "Full-Stack & AI-Native Product Engineer — I turn product ideas and prototypes into durable web software.",
-      bio: "Every day I design architecture and write code end-to-end across UI, APIs, and databases using Next.js, TypeScript, Node.js, and PostgreSQL. I build new web products from scratch and harden AI-generated prototypes so they hold up in real production use.",
+        "Full-Stack & AI-Native Product Engineer — turning product ideas and prototypes into durable web software.",
+      bio: "I design architecture and write code end-to-end across UI, APIs, and databases using Next.js, TypeScript, Node.js, and PostgreSQL.",
       primaryCta: "About & Mindset",
       secondaryCta: "Try Terminal",
       idCard: {
-        badge: "ENGINEER PROFILE",
+        badge: "Engineer profile",
         title: "Quick Telemetry",
-        localTimeLabel: "Local time",
-        hint: "Move pointer or tap to tilt in 3D",
+        localTimeLabel: "Ho Chi Minh City local time",
+        hint: "Move pointer to tilt in 3D",
         fields: [
           { label: "Role", value: "Full-Stack & AI-Native Engineer" },
           { label: "Location", value: "Ho Chi Minh City (GMT+7)" },
@@ -765,11 +754,12 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
       label: "About",
       title: "Who I am and what I focus on",
       paragraphs: [
-        "I work as an end-to-end product engineer—moving from user flows and database schema design through API implementation, deployment, and production verification. What matters most to me isn't a quick surface demo, but software that stays accurate and dependable when real users and real transactions hit it.",
-        "AI tooling has made drafting initial screens and prototypes dramatically faster. Even so, whether a product survives production still comes down to engineering fundamentals: strict data access boundaries, idempotent payment webhooks, backpressure-safe file handling, and a clean repository a team can maintain.",
-        "I'm based in Ho Chi Minh City and collaborate across local and international timezones. I'm open to long-term Full-Stack / Product Engineer roles (Remote or Ho Chi Minh City) as well as focused partnerships to ship new MVPs or harden existing codebases.",
+        "I work as an end-to-end product engineer—moving from user flows and database schema design through API implementation, deployment, and production verification. My priority is software that stays accurate and dependable when real users and transactions hit it.",
+        "AI tools make initial screen drafts far faster, yet production durability still relies on engineering fundamentals: strict data access boundaries, idempotent payment webhooks, backpressure-safe file handling, and automated test suites.",
+        "I'm open to long-term Full-Stack / Product Engineer roles (Remote or on-site) as well as focused engagements to ship new MVPs or stabilize existing codebases.",
       ],
-      principlesTitle: "How I work (Tap any card to flip)",
+      principlesTitle: "How I work",
+      principlesHint: "Tap any card to see how I apply it in practice.",
       flipHint: "Tap to flip",
       backHint: "Tap to flip back",
       principles: [
@@ -778,8 +768,9 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
           index: "01",
           title: "Data & security before UI wiring",
           summary: "Lock down schema, transactions, and ownership boundaries first.",
+          backLabel: "In practice",
           detail:
-            "I define PostgreSQL schemas, transactional locks, and ownership boundaries (RLS and server-side checks) before building out interface layers.",
+            "Model PostgreSQL foreign keys and state locks inside transactions, keep keys strictly server-only, and enforce resource ownership checks on every endpoint before building UI.",
           proofTag: "PostgreSQL · RLS · Server Secrets",
         },
         {
@@ -787,8 +778,9 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
           index: "02",
           title: "Handover-ready TypeScript & automated checks",
           summary: "Strict typing and automated tests built for maintainability.",
+          backLabel: "In practice",
           detail:
-            "I keep repositories strictly typed, modular, and backed by automated API and browser tests (node:test, Playwright) so any engineer can step in smoothly.",
+            "Organize focused typed modules without loose escapes and ship native API suites (node:test) alongside end-to-end Playwright specs so teams inherit clean code.",
           proofTag: "TypeScript · node:test · Playwright",
         },
         {
@@ -796,8 +788,9 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
           index: "03",
           title: "AI-assisted speed paired with manual verification",
           summary: "Move fast with AI slices while auditing architecture by hand.",
+          backLabel: "In practice",
           detail:
-            "I use AI to accelerate vertical slices while reviewing architecture, edge cases, secrets isolation, and performance constraints by hand.",
+            "Accelerate repetitive feature slices with AI while personally auditing query performance, webhook race conditions, and mobile touch behavior.",
           proofTag: "AI-Native · Architecture Audit",
         },
       ],
@@ -812,7 +805,7 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
         "ntt-profile v2.0 — Interactive engineering profile for Nguyen Tan Tai.",
         "Type 'help' or tap any quick command below to inspect details.",
       ],
-      placeholder: "Type a command (e.g. whoami, skills, chotmau)...",
+      placeholder: "Type a command (e.g. whoami, chotmau)",
       runLabel: "Run",
       clearLabel: "Clear log",
       jumpProjectLabel: "Jump to ChốtMẫu Project",
@@ -1199,7 +1192,7 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
       index: "05",
       label: "Contact",
       title: "Let's talk about a role or project",
-      body: "I'm open to Full-Stack / Product Engineer roles (Remote or Ho Chi Minh City) as well as focused collaborations to build MVPs or harden production apps.",
+      body: "I'm open to full-time Full-Stack / Product Engineer roles as well as focused partnerships to build MVPs or harden production applications.",
       note: "Review my public repositories on GitHub or copy this portfolio link to share directly with your team.",
       githubCta: "Open GitHub",
       copyCta: "Copy Profile Link",
@@ -1211,6 +1204,7 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
       ],
     },
     dock: {
+      ariaLabel: "Quick navigation dock",
       home: "Top",
       about: "About",
       playground: "Terminal",
@@ -1221,14 +1215,14 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
     },
     palette: {
       title: "Quick Command Palette",
-      placeholder: "Jump to section or run an action...",
+      placeholder: "Jump to section or action",
       empty: "No matching commands.",
       closeLabel: "Close",
       effectsOn: "Interactive canvas background: On (tap to disable)",
       effectsOff: "Interactive canvas background: Off (tap to enable)",
       switchLang: "Switch language to Tiếng Việt (VI)",
       copyLink: "Copy portfolio link",
-      copiedLink: "Portfolio link copied!",
+      copiedLink: "Portfolio link copied",
       openGithub: "Open GitHub (github.com/giovotam2491)",
       sectionsGroup: "Sections",
       actionsGroup: "Actions",

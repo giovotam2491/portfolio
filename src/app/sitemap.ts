@@ -1,13 +1,10 @@
 import type { MetadataRoute } from "next";
-
-const baseUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
-  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-  : "https://nguyen-tan-tai-portfolio.vercel.app";
+import { SITE_URL } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
-      url: baseUrl,
+      url: SITE_URL,
       lastModified: new Date("2026-12-13"),
       changeFrequency: "weekly",
       priority: 1,

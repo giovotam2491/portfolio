@@ -7,6 +7,7 @@ import type { PortfolioContent } from "@/lib/content";
 
 interface InteractiveFlipPrinciplesProps {
   title: string;
+  hint: string;
   flipHint: string;
   backHint: string;
   principles: PortfolioContent["about"]["principles"];
@@ -14,6 +15,7 @@ interface InteractiveFlipPrinciplesProps {
 
 export function InteractiveFlipPrinciples({
   title,
+  hint,
   flipHint,
   backHint,
   principles,
@@ -27,21 +29,17 @@ export function InteractiveFlipPrinciples({
 
   return (
     <div className="mt-10 border-t border-white/10 pt-8">
-      <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-[#9AA5B4]">
-        {title}
-      </h3>
+      <h3 className="text-sm font-semibold text-[#F3F6FA]">{title}</h3>
+      <p className="mt-1 text-xs text-[#8492A6]">{hint}</p>
 
       <div className="mt-4 grid gap-4 md:grid-cols-3">
         {principles.map((item) => {
           const isFlipped = Boolean(flippedIds[item.id]);
 
           return (
-            <button
+            <article
               key={item.id}
-              type="button"
-              aria-pressed={isFlipped}
-              onClick={() => toggleCard(item.id)}
-              className="perspective-1000 group block w-full cursor-pointer rounded-xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8]"
+              className="perspective-1000 group relative rounded-xl"
             >
               <motion.div
                 animate={
@@ -55,12 +53,12 @@ export function InteractiveFlipPrinciples({
                     ? undefined
                     : { transformStyle: "preserve-3d" }
                 }
-                className="relative grid min-h-[225px] w-full"
+                className="relative grid min-h-[224px] w-full"
               >
                 {/* Front Face */}
                 <div
                   aria-hidden={isFlipped}
-                  className={`backface-hidden col-start-1 row-start-1 flex flex-col justify-between rounded-xl border border-white/10 bg-[#0E1219]/90 p-5 transition-colors group-hover:border-[#38BDF8]/40 ${
+                  className={`backface-hidden flip-front col-start-1 row-start-1 flex flex-col justify-between rounded-xl border border-white/10 bg-[#0E1219]/90 p-5 transition-colors group-hover:border-[#38BDF8]/40 ${
                     shouldReduceMotion && isFlipped ? "hidden" : ""
                   }`}
                 >
@@ -69,8 +67,8 @@ export function InteractiveFlipPrinciples({
                       <span className="font-mono text-xs font-semibold text-[#38BDF8]">
                         {item.index}
                       </span>
-                      <span className="inline-flex items-center gap-1 font-mono text-[11px] text-[#647082] transition-colors group-hover:text-[#38BDF8]">
-                        <RotateCw className="h-3 w-3" aria-hidden="true" />
+                      <span className="inline-flex items-center gap-1 font-mono text-xs text-[#8492A6] transition-colors group-hover:text-[#38BDF8]">
+                        <RotateCw className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>{flipHint}</span>
                       </span>
                     </div>
@@ -83,7 +81,7 @@ export function InteractiveFlipPrinciples({
                     </p>
                   </div>
 
-                  <p className="mt-4 border-t border-white/10 pt-3 font-mono text-[11px] text-[#647082]">
+                  <p className="mt-4 border-t border-white/10 pt-3 font-mono text-xs text-[#8492A6]">
                     {item.proofTag}
                   </p>
                 </div>
@@ -96,16 +94,16 @@ export function InteractiveFlipPrinciples({
                       ? isFlipped
                         ? ""
                         : "hidden"
-                      : "rotate-y-180"
+                      : "flip-back"
                   }`}
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
                       <span className="font-mono text-xs font-semibold text-[#10B981]">
-                        {item.index} · DETAIL
+                        {item.index} · {item.backLabel}
                       </span>
-                      <span className="inline-flex items-center gap-1 font-mono text-[11px] text-[#38BDF8]">
-                        <RotateCw className="h-3 w-3" aria-hidden="true" />
+                      <span className="inline-flex items-center gap-1 font-mono text-xs text-[#38BDF8]">
+                        <RotateCw className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>{backHint}</span>
                       </span>
                     </div>
@@ -115,12 +113,20 @@ export function InteractiveFlipPrinciples({
                     </p>
                   </div>
 
-                  <span className="mt-4 inline-flex w-fit rounded border border-[#38BDF8]/30 bg-[#38BDF8]/10 px-2.5 py-1 font-mono text-[11px] text-[#38BDF8]">
+                  <span className="mt-4 inline-flex w-fit rounded border border-[#38BDF8]/30 bg-[#38BDF8]/10 px-2.5 py-1 font-mono text-xs text-[#38BDF8]">
                     {item.proofTag}
                   </span>
                 </div>
               </motion.div>
-            </button>
+
+              <button
+                type="button"
+                aria-expanded={isFlipped}
+                aria-label={`${item.title} — ${isFlipped ? backHint : flipHint}`}
+                onClick={() => toggleCard(item.id)}
+                className="absolute inset-0 z-30 cursor-pointer rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8]"
+              />
+            </article>
           );
         })}
       </div>

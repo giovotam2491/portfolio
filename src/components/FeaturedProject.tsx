@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import type { PortfolioContent } from "@/lib/content";
 import { SpotlightTiltCard } from "./interactive/SpotlightTiltCard";
@@ -16,13 +16,39 @@ export function FeaturedProject({ data }: FeaturedProjectProps) {
   const [activeStep, setActiveStep] = useState<string>(
     data.architectureSteps[0]?.step ?? "01"
   );
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const currentStep =
     data.architectureSteps.find((item) => item.step === activeStep) ??
     data.architectureSteps[0];
 
+  const tabs = [
+    { id: "overview" as const, label: data.tabs.overview },
+    { id: "architecture" as const, label: data.tabs.architecture },
+  ];
+
+  function handleTabKeyDown(
+    event: React.KeyboardEvent<HTMLButtonElement>,
+    index: number
+  ) {
+    let nextIdx = -1;
+    if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+      nextIdx = index === 0 ? 1 : 0;
+    } else if (event.key === "Home") {
+      nextIdx = 0;
+    } else if (event.key === "End") {
+      nextIdx = 1;
+    }
+
+    if (nextIdx >= 0) {
+      event.preventDefault();
+      setActiveTab(tabs[nextIdx].id);
+      tabRefs.current[nextIdx]?.focus();
+    }
+  }
+
   return (
-    <SpotlightTiltCard maxTilt={3} className="p-6 sm:p-8">
+    <SpotlightTiltCard tilt={false} className="p-6 sm:p-8">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
         <div>
           <span className="inline-flex items-center rounded border border-[#38BDF8]/30 bg-[#38BDF8]/10 px-2.5 py-1 font-mono text-xs font-medium text-[#38BDF8]">
@@ -42,21 +68,23 @@ export function FeaturedProject({ data }: FeaturedProjectProps) {
           aria-label={data.name}
           className="inline-flex w-full shrink-0 rounded-lg border border-white/10 bg-[#07090D] p-1 sm:w-auto"
         >
-          {(
-            [
-              { id: "overview", label: data.tabs.overview },
-              { id: "architecture", label: data.tabs.architecture },
-            ] as const
-          ).map((tab) => {
+          {tabs.map((tab, index) => {
             const active = activeTab === tab.id;
             return (
               <button
                 key={tab.id}
+                ref={(el) => {
+                  tabRefs.current[index] = el;
+                }}
                 type="button"
                 role="tab"
+                id={`chotmau-tab-${tab.id}`}
                 aria-selected={active}
+                aria-controls={`chotmau-panel-${tab.id}`}
+                tabIndex={active ? 0 : -1}
                 onClick={() => setActiveTab(tab.id)}
-                className={`relative min-h-[40px] flex-1 cursor-pointer rounded-md px-3.5 text-xs font-semibold transition-colors sm:flex-initial ${
+                onKeyDown={(e) => handleTabKeyDown(e, index)}
+                className={`relative min-h-11 flex-1 cursor-pointer rounded-md px-4 text-xs font-semibold transition-colors sm:flex-initial ${
                   active
                     ? "text-[#07090D]"
                     : "text-[#9AA5B4] hover:text-[#F3F6FA]"
@@ -77,7 +105,12 @@ export function FeaturedProject({ data }: FeaturedProjectProps) {
         </div>
       </div>
 
-      <div className="mt-5">
+      <div
+        role="tabpanel"
+        id={`chotmau-panel-${activeTab}`}
+        aria-labelledby={`chotmau-tab-${activeTab}`}
+        className="mt-5"
+      >
         <AnimatePresence mode="wait">
           {activeTab === "overview" ? (
             <motion.div
@@ -85,15 +118,15 @@ export function FeaturedProject({ data }: FeaturedProjectProps) {
               initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -4 }}
-              transition={{ duration: 0.18 }}
+              transition={{ duration: 0.16 }}
             >
               <p className="max-w-[65ch] text-sm leading-[1.75] text-[#9AA5B4]">
                 {data.summary}
               </p>
 
               <div className="mt-6 grid gap-5 border-t border-white/10 pt-5 sm:grid-cols-3">
-                {data.highlights.map((item) => (
-                  <div key={item.title}>
+                {data.highlights.map((item, idx) => (
+                  <div key={idx}>
                     <h4 className="text-sm font-semibold text-[#F3F6FA]">
                       {item.title}
                     </h4>
@@ -110,7 +143,7 @@ export function FeaturedProject({ data }: FeaturedProjectProps) {
               initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -4 }}
-              transition={{ duration: 0.18 }}
+              transition={{ duration: 0.16 }}
               className="space-y-5"
             >
               <p className="font-mono text-xs text-[#9AA5B4]">
@@ -135,7 +168,7 @@ export function FeaturedProject({ data }: FeaturedProjectProps) {
                     >
                       <span
                         className={`font-mono text-xs font-semibold ${
-                          selected ? "text-[#38BDF8]" : "text-[#647082]"
+                          selected ? "text-[#38BDF8]" : "text-[#8492A6]"
                         }`}
                       >
                         {node.step}
@@ -144,7 +177,7 @@ export function FeaturedProject({ data }: FeaturedProjectProps) {
                         <p className="text-xs font-semibold text-[#F3F6FA]">
                           {node.title}
                         </p>
-                        <p className="mt-0.5 font-mono text-[11px] text-[#9AA5B4]">
+                        <p className="mt-0.5 font-mono text-xs text-[#9AA5B4]">
                           {node.short}
                         </p>
                       </div>
@@ -153,7 +186,10 @@ export function FeaturedProject({ data }: FeaturedProjectProps) {
                 })}
               </div>
 
-              <div className="rounded-lg border border-white/10 bg-[#07090D]/80 p-4">
+              <div
+                aria-live="polite"
+                className="rounded-lg border border-white/10 bg-[#07090D]/80 p-4"
+              >
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={currentStep.step}
@@ -166,7 +202,7 @@ export function FeaturedProject({ data }: FeaturedProjectProps) {
                       <span className="font-mono text-xs font-semibold text-[#38BDF8]">
                         {currentStep.step} · {currentStep.title}
                       </span>
-                      <span className="font-mono text-[11px] text-[#10B981]">
+                      <span className="font-mono text-xs text-[#10B981]">
                         {currentStep.tech}
                       </span>
                     </div>
@@ -182,31 +218,22 @@ export function FeaturedProject({ data }: FeaturedProjectProps) {
       </div>
 
       <div className="mt-6 border-t border-white/10 pt-5">
-        <p className="font-mono text-[11px] uppercase tracking-wider text-[#647082]">
-          {data.stackLabel}
-        </p>
-        <div className="mt-3 grid gap-4 sm:grid-cols-2">
-          {data.stackGroups.map((group) => (
+        <p className="font-mono text-xs text-[#8492A6]">{data.stackLabel}</p>
+        <dl className="mt-3 grid gap-3 sm:grid-cols-2">
+          {data.stackGroups.map((group, idx) => (
             <div
-              key={group.group}
+              key={idx}
               className="rounded-lg border border-white/10 bg-[#07090D]/60 p-3.5"
             >
-              <p className="font-mono text-[11px] font-semibold text-[#38BDF8]">
+              <dt className="font-mono text-xs font-semibold text-[#38BDF8]">
                 {group.group}
-              </p>
-              <div className="mt-2 flex flex-wrap gap-1.5">
-                {group.items.map((tech) => (
-                  <span
-                    key={tech}
-                    className="rounded border border-white/10 bg-[#141A24] px-2 py-0.5 font-mono text-[11px] text-[#9AA5B4]"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
+              </dt>
+              <dd className="mt-1.5 font-mono text-xs leading-relaxed text-[#9AA5B4]">
+                {group.items.join(" · ")}
+              </dd>
             </div>
           ))}
-        </div>
+        </dl>
       </div>
     </SpotlightTiltCard>
   );

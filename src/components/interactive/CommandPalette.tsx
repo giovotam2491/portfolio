@@ -8,17 +8,16 @@ import {
   Globe,
   Hash,
   Search,
-  Sparkles,
+  SlidersHorizontal,
   X,
 } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
-import type { Locale, PortfolioContent } from "@/lib/content";
+import type { PortfolioContent } from "@/lib/content";
 
 interface CommandPaletteProps {
   open: boolean;
   onClose: () => void;
   content: PortfolioContent;
-  locale: Locale;
   effectsEnabled: boolean;
   onToggleEffects: () => void;
   onToggleLocale: () => void;
@@ -46,25 +45,80 @@ export function CommandPalette({
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
   const [copied, setCopied] = useState(false);
+
   const inputRef = useRef<HTMLInputElement | null>(null);
+  const dialogRef = useRef<HTMLDivElement | null>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
+  const copyTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     if (!open) return;
+
+    previousFocusRef.current =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
     setQuery("");
     setActiveIndex(0);
     setCopied(false);
-    const id = window.setTimeout(() => {
+
+    const focusTimer = window.setTimeout(() => {
       inputRef.current?.focus();
-    }, 30);
-    return () => window.clearTimeout(id);
-  }, [open]);
+    }, 20);
+
+    function handleGlobalKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        onClose();
+        return;
+      }
+
+      if (event.key === "Tab" && dialogRef.current) {
+        const focusables = dialogRef.current.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), [href], input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        );
+        if (focusables.length === 0) return;
+
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    }
+
+    window.addEventListener("keydown", handleGlobalKeyDown);
+
+    return () => {
+      window.clearTimeout(focusTimer);
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+        copyTimerRef.current = null;
+      }
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", handleGlobalKeyDown);
+      previousFocusRef.current?.focus();
+    };
+  }, [open, onClose]);
 
   const items = useMemo<PaletteItem[]>(() => {
     function jump(hash: string) {
       onClose();
       const target = document.querySelector(hash);
       if (target) {
-        target.scrollIntoView({ behavior: "smooth" });
+        const reduceMotion = window.matchMedia(
+          "(prefers-reduced-motion: reduce)"
+        ).matches;
+        target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
       }
     }
 
@@ -148,7 +202,7 @@ export function CommandPalette({
           const ok = await onCopyLink();
           if (ok) {
             setCopied(true);
-            window.setTimeout(() => {
+            copyTimerRef.current = window.setTimeout(() => {
               onClose();
             }, 650);
           }
@@ -165,7 +219,15 @@ export function CommandPalette({
         },
       },
     ];
-  }, [content, copied, effectsEnabled, onClose, onCopyLink, onToggleEffects, onToggleLocale]);
+  }, [
+    content,
+    copied,
+    effectsEnabled,
+    onClose,
+    onCopyLink,
+    onToggleEffects,
+    onToggleLocale,
+  ]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -177,27 +239,28 @@ export function CommandPalette({
     );
   }, [items, query]);
 
+  const sections = filtered.filter((i) => i.group === "sections");
+  const actions = filtered.filter((i) => i.group === "actions");
+  const orderedFiltered = [...sections, ...actions];
+
   useEffect(() => {
     setActiveIndex(0);
   }, [query]);
 
-  function handleKeyDown(event: React.KeyboardEvent) {
-    if (event.key === "Escape") {
-      event.preventDefault();
-      onClose();
-      return;
-    }
-    if (filtered.length === 0) return;
+  function handleInputKeyDown(event: React.KeyboardEvent<HTMLInputElement>) {
+    if (orderedFiltered.length === 0) return;
 
     if (event.key === "ArrowDown") {
       event.preventDefault();
-      setActiveIndex((prev) => (prev + 1) % filtered.length);
+      setActiveIndex((prev) => (prev + 1) % orderedFiltered.length);
     } else if (event.key === "ArrowUp") {
       event.preventDefault();
-      setActiveIndex((prev) => (prev - 1 + filtered.length) % filtered.length);
+      setActiveIndex(
+        (prev) => (prev - 1 + orderedFiltered.length) % orderedFiltered.length
+      );
     } else if (event.key === "Enter") {
       event.preventDefault();
-      filtered[activeIndex]?.onSelect();
+      orderedFiltered[activeIndex]?.onSelect();
     }
   }
 
@@ -205,7 +268,12 @@ export function CommandPalette({
     if (item.icon === "lang")
       return <Globe className="h-4 w-4 text-[#38BDF8]" aria-hidden="true" />;
     if (item.icon === "effects")
-      return <Sparkles className="h-4 w-4 text-[#10B981]" aria-hidden="true" />;
+      return (
+        <SlidersHorizontal
+          className="h-4 w-4 text-[#10B981]"
+          aria-hidden="true"
+        />
+      );
     if (item.icon === "copy") {
       return copied ? (
         <Check className="h-4 w-4 text-[#10B981]" aria-hidden="true" />
@@ -217,7 +285,55 @@ export function CommandPalette({
       return (
         <ArrowUpRight className="h-4 w-4 text-[#38BDF8]" aria-hidden="true" />
       );
-    return <Hash className="h-4 w-4 text-[#647082]" aria-hidden="true" />;
+    return <Hash className="h-4 w-4 text-[#8492A6]" aria-hidden="true" />;
+  }
+
+  const activeOptionId = orderedFiltered[activeIndex]
+    ? `palette-opt-${orderedFiltered[activeIndex].id}`
+    : undefined;
+
+  function renderGroup(groupLabel: string, groupItems: PaletteItem[]) {
+    if (groupItems.length === 0) return null;
+    return (
+      <div className="py-1">
+        <p className="px-3 py-1 font-mono text-xs font-medium text-[#8492A6]">
+          {groupLabel}
+        </p>
+        <div className="space-y-1">
+          {groupItems.map((item) => {
+            const flatIdx = orderedFiltered.findIndex((x) => x.id === item.id);
+            const active = flatIdx === activeIndex;
+            return (
+              <button
+                key={item.id}
+                id={`palette-opt-${item.id}`}
+                type="button"
+                role="option"
+                aria-selected={active}
+                onMouseEnter={() => setActiveIndex(flatIdx)}
+                onFocus={() => setActiveIndex(flatIdx)}
+                onClick={item.onSelect}
+                className={`flex min-h-11 w-full cursor-pointer items-center justify-between gap-3 rounded-lg px-3 py-2 text-left text-sm transition-colors ${
+                  active
+                    ? "bg-[#38BDF8]/12 text-[#F3F6FA]"
+                    : "text-[#9AA5B4] hover:bg-white/5 hover:text-[#F3F6FA]"
+                }`}
+              >
+                <span className="flex items-center gap-2.5">
+                  {renderIcon(item)}
+                  <span>{item.label}</span>
+                </span>
+                {item.hint && (
+                  <span className="font-mono text-xs text-[#8492A6]">
+                    {item.hint}
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    );
   }
 
   return (
@@ -235,70 +351,58 @@ export function CommandPalette({
           className="fixed inset-0 z-50 flex items-start justify-center bg-black/70 px-4 pt-16 backdrop-blur-sm sm:pt-24"
         >
           <motion.div
+            ref={dialogRef}
             initial={{ opacity: 0, scale: 0.96, y: -8 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: -8 }}
             transition={{ duration: 0.18 }}
             onClick={(event) => event.stopPropagation()}
-            onKeyDown={handleKeyDown}
             className="w-full max-w-lg overflow-hidden rounded-xl border border-white/15 bg-[#0E1219] shadow-2xl shadow-black/70"
           >
-            <div className="flex items-center gap-2.5 border-b border-white/10 px-4 py-3">
-              <Search className="h-4 w-4 shrink-0 text-[#38BDF8]" aria-hidden="true" />
+            <div className="flex items-center gap-2.5 border-b border-white/10 px-4 py-2.5 focus-within:ring-2 focus-within:ring-inset focus-within:ring-[#38BDF8]">
+              <Search
+                className="h-4 w-4 shrink-0 text-[#38BDF8]"
+                aria-hidden="true"
+              />
               <input
                 ref={inputRef}
                 type="text"
+                role="combobox"
+                aria-expanded={open}
+                aria-controls="palette-listbox"
+                aria-activedescendant={activeOptionId}
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
+                onKeyDown={handleInputKeyDown}
                 placeholder={content.palette.placeholder}
                 aria-label={content.palette.placeholder}
-                className="min-h-[38px] min-w-0 flex-1 bg-transparent text-sm text-[#F3F6FA] placeholder:text-[#647082] focus:outline-none"
+                className="min-h-11 min-w-0 flex-1 bg-transparent text-base text-[#F3F6FA] placeholder:text-[#8492A6] focus:outline-none sm:text-sm"
               />
               <button
                 type="button"
                 onClick={onClose}
                 aria-label={content.palette.closeLabel}
-                className="inline-flex min-h-[36px] min-w-[36px] cursor-pointer items-center justify-center rounded-md border border-white/10 bg-white/5 text-[#9AA5B4] hover:text-[#F3F6FA]"
+                className="inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-md border border-white/10 bg-white/5 text-[#9AA5B4] hover:text-[#F3F6FA]"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
 
-            <div className="max-h-[340px] overflow-y-auto p-2">
-              {filtered.length === 0 ? (
-                <p className="px-3 py-6 text-center text-xs text-[#647082]">
+            <div
+              id="palette-listbox"
+              role="listbox"
+              aria-label={content.palette.title}
+              className="max-h-[360px] overflow-y-auto p-2"
+            >
+              {orderedFiltered.length === 0 ? (
+                <p className="px-3 py-6 text-center text-xs text-[#8492A6]">
                   {content.palette.empty}
                 </p>
               ) : (
-                <ul className="space-y-1">
-                  {filtered.map((item, idx) => {
-                    const active = idx === activeIndex;
-                    return (
-                      <li key={item.id}>
-                        <button
-                          type="button"
-                          onMouseEnter={() => setActiveIndex(idx)}
-                          onClick={item.onSelect}
-                          className={`flex min-h-[44px] w-full cursor-pointer items-center justify-between gap-3 rounded-lg px-3 py-2 text-left text-sm transition-colors ${
-                            active
-                              ? "bg-[#38BDF8]/12 text-[#F3F6FA]"
-                              : "text-[#9AA5B4] hover:bg-white/5 hover:text-[#F3F6FA]"
-                          }`}
-                        >
-                          <span className="flex items-center gap-2.5">
-                            {renderIcon(item)}
-                            <span>{item.label}</span>
-                          </span>
-                          {item.hint && (
-                            <span className="font-mono text-[11px] text-[#647082]">
-                              {item.hint}
-                            </span>
-                          )}
-                        </button>
-                      </li>
-                    );
-                  })}
-                </ul>
+                <>
+                  {renderGroup(content.palette.sectionsGroup, sections)}
+                  {renderGroup(content.palette.actionsGroup, actions)}
+                </>
               )}
             </div>
           </motion.div>
