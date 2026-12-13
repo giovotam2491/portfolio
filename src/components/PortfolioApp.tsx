@@ -306,7 +306,7 @@ export function PortfolioApp() {
               className="mx-auto max-w-[1080px] px-5 pb-16 pt-12 sm:px-8 sm:pb-24 sm:pt-20"
             >
               <div className="grid items-start gap-10 lg:grid-cols-[1.25fr_0.9fr] lg:items-center lg:gap-12">
-                <div>
+                <div className="min-w-0">
                   <p className="hero-stagger inline-flex items-center gap-2 font-mono text-xs text-[#9AA5B4]">
                     <span
                       className="inline-block h-2 w-2 shrink-0 rounded-full bg-[#10B981]"
@@ -347,7 +347,7 @@ export function PortfolioApp() {
                 </div>
 
                 {/* Interactive 3D Tilt Personal Telemetry Card */}
-                <div className="hero-stagger">
+                <div className="hero-stagger min-w-0">
                   <SpotlightTiltCard maxTilt={6} className="p-6">
                     <aside aria-label={t.hero.idCard.title}>
                       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -415,7 +415,7 @@ export function PortfolioApp() {
             <section id="about" className="border-t border-white/10">
               <div className="reveal-section mx-auto max-w-[1080px] px-5 py-16 sm:px-8 sm:py-24">
                 <div className="grid gap-8 lg:grid-cols-[240px_1fr] lg:gap-12">
-                  <div>
+                  <div className="min-w-0">
                     <p className="font-mono text-xs font-semibold text-[#38BDF8]">
                       {t.about.index} · {t.about.label}
                     </p>
@@ -424,7 +424,7 @@ export function PortfolioApp() {
                     </h2>
                   </div>
 
-                  <div>
+                  <div className="min-w-0">
                     <div className="max-w-[65ch] space-y-4 text-base leading-[1.75] text-[#9AA5B4]">
                       {t.about.paragraphs.map((paragraph, idx) => (
                         <p key={idx}>{paragraph}</p>
@@ -447,7 +447,7 @@ export function PortfolioApp() {
             <section id="playground" className="border-t border-white/10">
               <div className="reveal-section mx-auto max-w-[1080px] px-5 py-16 sm:px-8 sm:py-24">
                 <div className="grid gap-8 lg:grid-cols-[240px_1fr] lg:gap-12">
-                  <div>
+                  <div className="min-w-0">
                     <p className="font-mono text-xs font-semibold text-[#38BDF8]">
                       {t.playground.index} · {t.playground.label}
                     </p>
@@ -459,7 +459,7 @@ export function PortfolioApp() {
                     </p>
                   </div>
 
-                  <div>
+                  <div className="min-w-0">
                     <PersonalTerminal
                       data={t.playground}
                       locale={locale}
@@ -475,7 +475,7 @@ export function PortfolioApp() {
             <section id="focus" className="border-t border-white/10">
               <div className="reveal-section mx-auto max-w-[1080px] px-5 py-16 sm:px-8 sm:py-24">
                 <div className="grid gap-8 lg:grid-cols-[240px_1fr] lg:gap-12">
-                  <div>
+                  <div className="min-w-0">
                     <p className="font-mono text-xs font-semibold text-[#38BDF8]">
                       {t.focus.index} · {t.focus.label}
                     </p>
@@ -484,7 +484,7 @@ export function PortfolioApp() {
                     </h2>
                   </div>
 
-                  <div>
+                  <div className="min-w-0">
                     <InteractiveSkillLab data={t.focus} />
                   </div>
                 </div>
@@ -495,7 +495,7 @@ export function PortfolioApp() {
             <section id="projects" className="border-t border-white/10">
               <div className="reveal-section mx-auto max-w-[1080px] px-5 py-16 sm:px-8 sm:py-24">
                 <div className="grid gap-8 lg:grid-cols-[240px_1fr] lg:gap-12">
-                  <div>
+                  <div className="min-w-0">
                     <p className="font-mono text-xs font-semibold text-[#38BDF8]">
                       {t.projects.index} · {t.projects.label}
                     </p>
@@ -507,7 +507,7 @@ export function PortfolioApp() {
                     </p>
                   </div>
 
-                  <div>
+                  <div className="min-w-0">
                     <FeaturedProject data={t.projects.featured} />
 
                     <div className="mt-6">
@@ -533,7 +533,7 @@ export function PortfolioApp() {
             <section id="contact" className="border-t border-white/10">
               <div className="reveal-section mx-auto max-w-[1080px] px-5 py-16 sm:px-8 sm:py-24">
                 <div className="grid gap-8 lg:grid-cols-[240px_1fr] lg:gap-12">
-                  <div>
+                  <div className="min-w-0">
                     <p className="font-mono text-xs font-semibold text-[#38BDF8]">
                       {t.contact.index} · {t.contact.label}
                     </p>
@@ -542,7 +542,7 @@ export function PortfolioApp() {
                     </h2>
                   </div>
 
-                  <div>
+                  <div className="min-w-0">
                     <p className="max-w-[60ch] text-base leading-[1.75] text-[#F3F6FA]">
                       {t.contact.body}
                     </p>
