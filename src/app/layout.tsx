@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Be_Vietnam_Pro, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -24,7 +24,10 @@ const SITE_TITLE = "Nguyễn Tấn Tài — Kỹ sư Sản phẩm Full-Stack & A
 const SITE_DESCRIPTION =
   "Trang giới thiệu cá nhân của Nguyễn Tấn Tài — Kỹ sư Sản phẩm Full-Stack & AI-Native tại TP. Hồ Chí Minh. Chuyên xây dựng ứng dụng web với Next.js, TypeScript, Node.js và PostgreSQL.";
 
-const THEME_INIT_SCRIPT = `(function(){try{if(localStorage.getItem("ntt-portfolio-theme")==="dark"){document.documentElement.dataset.theme="dark";}}catch(e){}})();`;
+export const viewport: Viewport = {
+  themeColor: "#07090D",
+  colorScheme: "dark",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
@@ -55,13 +58,9 @@ export default function RootLayout({
   return (
     <html
       lang="vi"
-      className={`${beVietnamPro.variable} ${jetbrainsMono.variable}`}
-      suppressHydrationWarning
+      className={`dark ${beVietnamPro.variable} ${jetbrainsMono.variable}`}
     >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
-      </head>
-      <body className="min-h-dvh bg-[var(--bg)] text-[var(--ink)] selection:bg-[var(--accent)] selection:text-white">
+      <body className="min-h-dvh bg-[#07090D] text-[#F3F6FA] selection:bg-[#38BDF8] selection:text-[#07090D]">
         {children}
       </body>
     </html>

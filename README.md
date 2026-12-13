@@ -1,8 +1,12 @@
 # Nguyễn Tấn Tài — Personal Portfolio
 
-Bilingual (`VI` / `EN`, defaulting to `VI`) interactive personal portfolio with Light/Dark themes, built with Next.js 15 (App Router), React 19, TypeScript, and Tailwind CSS v4.
+Bilingual (`VI` / `EN`, defaulting to `VI`) Creative Developer dark-mode personal profile built with Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS v4, Motion (`motion/react`), and GSAP (`ScrollTrigger`).
 
-Includes an interactive personal bio terminal, `⌘K` / `Ctrl+K` command palette, audience perspective switcher, expandable engineering principles, focus-filtered tech stack explorer, and an interactive **ChốtMẫu** architecture flow tracer.
+## Features
+
+- **Interactive Canvas & Pointer Depth**: Subtle particle constellation with click/tap ripple feedback (`InteractiveCanvas`), 3D spotlight-tilting cards (`SpotlightTiltCard`), magnetic CTAs (`MagneticButton`), and decoded status text (`ScrambleText`).
+- **Interactive Personal Widgets**: 3D flip principle cards (`InteractiveFlipPrinciples`), live command-line profile explorer (`PersonalTerminal`), interactive stack explorer (`InteractiveSkillLab`), and ChốtMẫu 5-step architecture switcher (`FeaturedProject`).
+- **Navigation & Accessibility**: GSAP ScrollTrigger section reveals & progress bar, floating bottom navigation dock (`FloatingDock`), `⌘K` / `Ctrl+K` Command Palette (`CommandPalette`), and full `prefers-reduced-motion` support.
 
 ## Local Development
 

@@ -1,221 +1,201 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { ChevronDown, Play, Square } from "lucide-react";
+import { useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
 import type { PortfolioContent } from "@/lib/content";
-import { SpotlightCard } from "./SpotlightCard";
+import { SpotlightTiltCard } from "./interactive/SpotlightTiltCard";
 
 interface FeaturedProjectProps {
   data: PortfolioContent["projects"]["featured"];
 }
 
 export function FeaturedProject({ data }: FeaturedProjectProps) {
-  const [expanded, setExpanded] = useState(false);
-  const [activeStepIndex, setActiveStepIndex] = useState(0);
-  const [tracing, setTracing] = useState(false);
+  const [activeTab, setActiveTab] = useState<"overview" | "architecture">(
+    "overview"
+  );
+  const [activeStep, setActiveStep] = useState<string>(
+    data.architectureSteps[0]?.step ?? "01"
+  );
 
-  const steps = data.architectureSteps;
-  const activeStep = steps[activeStepIndex] ?? steps[0];
-
-  useEffect(() => {
-    if (!tracing) return;
-
-    if (
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      setTracing(false);
-      return;
-    }
-
-    const timer = window.setInterval(() => {
-      setActiveStepIndex((prev) => {
-        if (prev >= steps.length - 1) {
-          setTracing(false);
-          return prev;
-        }
-        return prev + 1;
-      });
-    }, 900);
-
-    return () => window.clearInterval(timer);
-  }, [tracing, steps.length]);
-
-  function handleToggleTrace() {
-    if (tracing) {
-      setTracing(false);
-      return;
-    }
-
-    if (
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      setActiveStepIndex((prev) => (prev + 1) % steps.length);
-      return;
-    }
-
-    setActiveStepIndex(0);
-    setTracing(true);
-  }
-
-  function handleSelectStep(idx: number) {
-    setTracing(false);
-    setActiveStepIndex(idx);
-  }
+  const currentStep =
+    data.architectureSteps.find((item) => item.step === activeStep) ??
+    data.architectureSteps[0];
 
   return (
-    <SpotlightCard
-      as="article"
-      className="lift-card rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6 hover:border-[var(--border-strong)] sm:p-8"
-    >
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="inline-flex items-center rounded border border-[var(--accent-border)] bg-[var(--accent-soft)] px-2.5 py-1 font-mono text-xs font-medium text-[var(--accent)]">
-          {data.badge}
-        </span>
-      </div>
+    <SpotlightTiltCard maxTilt={3} className="p-6 sm:p-8">
+      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
+        <div>
+          <span className="inline-flex items-center rounded border border-[#38BDF8]/30 bg-[#38BDF8]/10 px-2.5 py-1 font-mono text-xs font-medium text-[#38BDF8]">
+            {data.badge}
+          </span>
+          <h3 className="mt-4 text-2xl font-semibold tracking-tight text-[#F3F6FA]">
+            {data.name}
+          </h3>
+          <p className="mt-1.5 text-sm font-medium text-[#F3F6FA]">
+            {data.tagline}
+          </p>
+        </div>
 
-      <h3 className="mt-4 text-2xl font-semibold tracking-tight text-[var(--ink)]">
-        {data.name}
-      </h3>
-      <p className="mt-1.5 text-sm font-medium text-[var(--ink)]">
-        {data.tagline}
-      </p>
-      <p className="mt-3 max-w-[65ch] text-sm leading-[1.75] text-[var(--ink-muted)]">
-        {data.summary}
-      </p>
-
-      <div className="mt-6 grid gap-5 border-t border-[var(--border)] pt-6 sm:grid-cols-3">
-        {data.highlights.map((item) => (
-          <div key={item.title}>
-            <h4 className="text-sm font-semibold text-[var(--ink)]">
-              {item.title}
-            </h4>
-            <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-muted)]">
-              {item.detail}
-            </p>
-          </div>
-        ))}
-      </div>
-
-      <div className="mt-6 border-t border-[var(--border)] pt-5">
-        <button
-          type="button"
-          aria-expanded={expanded}
-          aria-controls="chotmau-architecture"
-          onClick={() => {
-            setExpanded((prev) => !prev);
-            if (expanded) setTracing(false);
-          }}
-          className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-md border border-[var(--border)] bg-[var(--bg)] px-4 text-xs font-semibold text-[var(--ink)] transition-colors hover:border-[var(--border-strong)]"
+        {/* Interactive Tab Switcher */}
+        <div
+          role="tablist"
+          aria-label={data.name}
+          className="inline-flex w-full shrink-0 rounded-lg border border-white/10 bg-[#07090D] p-1 sm:w-auto"
         >
-          <span>{expanded ? data.collapseLabel : data.expandLabel}</span>
-          <ChevronDown
-            className={`h-4 w-4 text-[var(--ink-muted)] transition-transform ${
-              expanded ? "rotate-180" : ""
-            }`}
-            aria-hidden="true"
-          />
-        </button>
-
-        {expanded && (
-          <div id="chotmau-architecture" className="mt-6 space-y-5">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
-                {data.architectureTitle}
-              </h4>
+          {(
+            [
+              { id: "overview", label: data.tabs.overview },
+              { id: "architecture", label: data.tabs.architecture },
+            ] as const
+          ).map((tab) => {
+            const active = activeTab === tab.id;
+            return (
               <button
+                key={tab.id}
                 type="button"
-                onClick={handleToggleTrace}
-                className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-md border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3 font-mono text-xs font-semibold text-[var(--accent)] transition-colors hover:border-[var(--accent)]"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setActiveTab(tab.id)}
+                className={`relative min-h-[40px] flex-1 cursor-pointer rounded-md px-3.5 text-xs font-semibold transition-colors sm:flex-initial ${
+                  active
+                    ? "text-[#07090D]"
+                    : "text-[#9AA5B4] hover:text-[#F3F6FA]"
+                }`}
               >
-                {tracing ? (
-                  <Square className="h-3.5 w-3.5" aria-hidden="true" />
-                ) : (
-                  <Play className="h-3.5 w-3.5" aria-hidden="true" />
+                {active && (
+                  <motion.span
+                    layoutId="chotmau-tab-pill"
+                    transition={{ type: "spring", stiffness: 360, damping: 28 }}
+                    className="absolute inset-0 rounded-md bg-[#38BDF8]"
+                    aria-hidden="true"
+                  />
                 )}
-                <span>{tracing ? data.traceStopLabel : data.traceStartLabel}</span>
+                <span className="relative z-10">{tab.label}</span>
               </button>
-            </div>
+            );
+          })}
+        </div>
+      </div>
 
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-              {steps.map((node, idx) => {
-                const isSelected = idx === activeStepIndex;
-                return (
-                  <button
-                    key={node.step}
-                    type="button"
-                    aria-pressed={isSelected}
-                    onClick={() => handleSelectStep(idx)}
-                    className={`cursor-pointer rounded-lg border p-3.5 text-left transition-colors ${
-                      isSelected
-                        ? "pulse-ring border-[var(--accent)] bg-[var(--accent-soft)]"
-                        : "border-[var(--border)] bg-[var(--bg)] hover:border-[var(--border-strong)]"
-                    }`}
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-xs font-semibold text-[var(--accent)]">
-                        {node.step}
-                      </span>
-                      {isSelected && (
-                        <span
-                          className="h-2 w-2 rounded-full bg-[var(--accent)]"
-                          aria-hidden="true"
-                        />
-                      )}
-                    </div>
-                    <p className="mt-2 text-xs font-semibold text-[var(--ink)]">
-                      {node.title}
-                    </p>
-                    <p className="mt-1 break-words font-mono text-[11px] leading-relaxed text-[var(--ink-muted)]">
-                      {node.detail}
-                    </p>
-                  </button>
-                );
-              })}
-            </div>
+      <div className="mt-5">
+        <AnimatePresence mode="wait">
+          {activeTab === "overview" ? (
+            <motion.div
+              key="overview"
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4 }}
+              transition={{ duration: 0.18 }}
+            >
+              <p className="max-w-[65ch] text-sm leading-[1.75] text-[#9AA5B4]">
+                {data.summary}
+              </p>
 
-            {activeStep && (
-              <div
-                role="region"
-                aria-live="polite"
-                className="rounded-lg border border-[var(--border)] bg-[var(--surface-muted)] p-4"
-              >
-                <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--accent)]">
-                  {data.activeStepLabel} · {activeStep.step} {activeStep.title}
-                </p>
-                <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-secondary)]">
-                  {activeStep.flowDetail}
-                </p>
+              <div className="mt-6 grid gap-5 border-t border-white/10 pt-5 sm:grid-cols-3">
+                {data.highlights.map((item) => (
+                  <div key={item.title}>
+                    <h4 className="text-sm font-semibold text-[#F3F6FA]">
+                      {item.title}
+                    </h4>
+                    <p className="mt-1.5 text-xs leading-relaxed text-[#9AA5B4]">
+                      {item.detail}
+                    </p>
+                  </div>
+                ))}
               </div>
-            )}
+            </motion.div>
+          ) : (
+            <motion.div
+              key="architecture"
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4 }}
+              transition={{ duration: 0.18 }}
+              className="space-y-5"
+            >
+              <p className="font-mono text-xs text-[#9AA5B4]">
+                {data.architectureHint}
+              </p>
 
-            <div>
-              <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
-                {data.stackLabel}
-              </h4>
-              <div className="mt-3 flex flex-wrap gap-1.5">
-                {data.stack.map((tech) => {
-                  const highlighted =
-                    activeStep?.relatedStack.includes(tech) ?? false;
+              <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
+                {data.architectureSteps.map((node) => {
+                  const selected = node.step === currentStep.step;
                   return (
-                    <span
-                      key={tech}
-                      className={`rounded border px-2.5 py-1 font-mono text-xs transition-colors ${
-                        highlighted
-                          ? "border-[var(--accent-border)] bg-[var(--accent-soft)] font-semibold text-[var(--accent)]"
-                          : "border-[var(--border)] bg-[var(--bg)] text-[var(--ink-muted)]"
+                    <motion.button
+                      key={node.step}
+                      type="button"
+                      whileTap={{ scale: 0.97 }}
+                      aria-pressed={selected}
+                      onClick={() => setActiveStep(node.step)}
+                      className={`flex min-h-[76px] cursor-pointer flex-col justify-between rounded-lg border p-3.5 text-left transition-colors ${
+                        selected
+                          ? "border-[#38BDF8] bg-[#38BDF8]/10"
+                          : "border-white/10 bg-[#07090D]/80 hover:border-white/25"
                       }`}
                     >
-                      {tech}
-                    </span>
+                      <span
+                        className={`font-mono text-xs font-semibold ${
+                          selected ? "text-[#38BDF8]" : "text-[#647082]"
+                        }`}
+                      >
+                        {node.step}
+                      </span>
+                      <div className="mt-2">
+                        <p className="text-xs font-semibold text-[#F3F6FA]">
+                          {node.title}
+                        </p>
+                        <p className="mt-0.5 font-mono text-[11px] text-[#9AA5B4]">
+                          {node.short}
+                        </p>
+                      </div>
+                    </motion.button>
                   );
                 })}
               </div>
-            </div>
-          </div>
-        )}
+
+              <div className="rounded-lg border border-white/10 bg-[#07090D]/80 p-4">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={currentStep.step}
+                    initial={{ opacity: 0, y: 4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -4 }}
+                    transition={{ duration: 0.16 }}
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="font-mono text-xs font-semibold text-[#38BDF8]">
+                        {currentStep.step} · {currentStep.title}
+                      </span>
+                      <span className="font-mono text-[11px] text-[#10B981]">
+                        {currentStep.tech}
+                      </span>
+                    </div>
+                    <p className="mt-2 text-xs leading-relaxed text-[#F3F6FA]">
+                      {currentStep.detail}
+                    </p>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
-    </SpotlightCard>
+
+      <div className="mt-6 border-t border-white/10 pt-4">
+        <p className="font-mono text-[11px] uppercase tracking-wider text-[#647082]">
+          {data.stackLabel}
+        </p>
+        <div className="mt-2.5 flex flex-wrap gap-1.5">
+          {data.stack.map((tech) => (
+            <span
+              key={tech}
+              className="rounded border border-white/10 bg-[#141A24] px-2.5 py-1 font-mono text-[11px] text-[#9AA5B4]"
+            >
+              {tech}
+            </span>
+          ))}
+        </div>
+      </div>
+    </SpotlightTiltCard>
   );
 }

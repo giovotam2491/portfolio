@@ -1,0 +1,129 @@
+"use client";
+
+import { useState } from "react";
+import { RotateCw } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
+import type { PortfolioContent } from "@/lib/content";
+
+interface InteractiveFlipPrinciplesProps {
+  title: string;
+  flipHint: string;
+  backHint: string;
+  principles: PortfolioContent["about"]["principles"];
+}
+
+export function InteractiveFlipPrinciples({
+  title,
+  flipHint,
+  backHint,
+  principles,
+}: InteractiveFlipPrinciplesProps) {
+  const shouldReduceMotion = useReducedMotion();
+  const [flippedIds, setFlippedIds] = useState<Record<string, boolean>>({});
+
+  function toggleCard(id: string) {
+    setFlippedIds((prev) => ({ ...prev, [id]: !prev[id] }));
+  }
+
+  return (
+    <div className="mt-10 border-t border-white/10 pt-8">
+      <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-[#9AA5B4]">
+        {title}
+      </h3>
+
+      <div className="mt-4 grid gap-4 md:grid-cols-3">
+        {principles.map((item) => {
+          const isFlipped = Boolean(flippedIds[item.id]);
+
+          return (
+            <button
+              key={item.id}
+              type="button"
+              aria-pressed={isFlipped}
+              onClick={() => toggleCard(item.id)}
+              className="perspective-1000 group block w-full cursor-pointer rounded-xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8]"
+            >
+              <motion.div
+                animate={
+                  shouldReduceMotion
+                    ? undefined
+                    : { rotateY: isFlipped ? 180 : 0 }
+                }
+                transition={{ type: "spring", stiffness: 220, damping: 24 }}
+                style={
+                  shouldReduceMotion
+                    ? undefined
+                    : { transformStyle: "preserve-3d" }
+                }
+                className="relative grid min-h-[225px] w-full"
+              >
+                {/* Front Face */}
+                <div
+                  aria-hidden={isFlipped}
+                  className={`backface-hidden col-start-1 row-start-1 flex flex-col justify-between rounded-xl border border-white/10 bg-[#0E1219]/90 p-5 transition-colors group-hover:border-[#38BDF8]/40 ${
+                    shouldReduceMotion && isFlipped ? "hidden" : ""
+                  }`}
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono text-xs font-semibold text-[#38BDF8]">
+                        {item.index}
+                      </span>
+                      <span className="inline-flex items-center gap-1 font-mono text-[11px] text-[#647082] transition-colors group-hover:text-[#38BDF8]">
+                        <RotateCw className="h-3 w-3" aria-hidden="true" />
+                        <span>{flipHint}</span>
+                      </span>
+                    </div>
+
+                    <h4 className="mt-3 text-base font-semibold leading-snug text-[#F3F6FA]">
+                      {item.title}
+                    </h4>
+                    <p className="mt-2 text-xs leading-relaxed text-[#9AA5B4]">
+                      {item.summary}
+                    </p>
+                  </div>
+
+                  <p className="mt-4 border-t border-white/10 pt-3 font-mono text-[11px] text-[#647082]">
+                    {item.proofTag}
+                  </p>
+                </div>
+
+                {/* Back Face */}
+                <div
+                  aria-hidden={!isFlipped}
+                  className={`backface-hidden col-start-1 row-start-1 flex flex-col justify-between rounded-xl border border-[#38BDF8]/45 bg-[#121926] p-5 ${
+                    shouldReduceMotion
+                      ? isFlipped
+                        ? ""
+                        : "hidden"
+                      : "rotate-y-180"
+                  }`}
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono text-xs font-semibold text-[#10B981]">
+                        {item.index} · DETAIL
+                      </span>
+                      <span className="inline-flex items-center gap-1 font-mono text-[11px] text-[#38BDF8]">
+                        <RotateCw className="h-3 w-3" aria-hidden="true" />
+                        <span>{backHint}</span>
+                      </span>
+                    </div>
+
+                    <p className="mt-3 text-xs leading-[1.7] text-[#F3F6FA]">
+                      {item.detail}
+                    </p>
+                  </div>
+
+                  <span className="mt-4 inline-flex w-fit rounded border border-[#38BDF8]/30 bg-[#38BDF8]/10 px-2.5 py-1 font-mono text-[11px] text-[#38BDF8]">
+                    {item.proofTag}
+                  </span>
+                </div>
+              </motion.div>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
